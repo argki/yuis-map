@@ -52,5 +52,13 @@ export const appTheme = createTheme({
         },
       },
     },
+    MuiInputBase: {
+      styleOverrides: {
+        // iPhone Safari のフォーカス時オートズーム（16px 未満の入力欄で発生）をアプリ全体で防ぐ
+        input: {
+          fontSize: '16px',
+        },
+      },
+    },
   },
 });

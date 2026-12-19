@@ -32,7 +32,7 @@ jobs:
           cache: "npm"
 
       - name: GitHub Pages の設定確認
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: 依存パッケージのインストール
         run: npm ci
@@ -48,7 +48,7 @@ jobs:
         run: npm run build
 
       - name: GitHub Pages 用アーティファクトのアップロード
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist
 
@@ -62,4 +62,4 @@ jobs:
     steps:
       - name: GitHub Pages へのデプロイ
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

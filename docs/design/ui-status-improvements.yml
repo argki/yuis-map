@@ -70,3 +70,9 @@
     方針: >-
       OSM 一括照合後に残った未特定スポットについて、Web 検索等で実在・営業中・閉店・閉業・解体・常設施設を確認できたものを
       `data/overrides/spot-overrides.yml` へ根拠付き（確認日＋簡潔な補足メモ）で登録し、`npm run data:import && npm run data:validate && npm run data:build` で一貫反映する。
+
+モバイルSafari等のJSONキャッシュ対策設計:
+  原因: "`public/generated/spots-index.json` が固定 URL のまま配信されていたため、デプロイ後に JS/UI だけ更新されても iPhone Safari の HTTP キャッシュに古い JSON が残存していた。"
+  対策:
+    - "`vite.config.ts` でビルド時に `public/generated/spots-index.json` の SHA-256 ハッシュ（先頭12文字）を算出し `__SPOT_INDEX_HASH__` として埋め込む。"
+    - "`src/App.tsx` で `generated/spots-index.json?v=<hash>` かつ `cache: 'no-cache'` で取得し、データ更新時に確実に最新 JSON が読み込まれるようにする。"

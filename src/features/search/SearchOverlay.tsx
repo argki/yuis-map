@@ -238,7 +238,8 @@ export function SearchOverlay({
             }}
             placeholder="駅名・場所・ドラマ名・説明文を検索"
             inputProps={{ 'aria-label': '駅名・場所・ドラマ名・説明文を検索' }}
-            sx={{ fontSize: 15 }}
+            // iPhone Safari は 16px 未満の入力欄へフォーカスするとページ全体を自動拡大するため 16px を維持する
+            sx={{ fontSize: 16 }}
           />
           {inputText.length > 0 && (
             <IconButton
