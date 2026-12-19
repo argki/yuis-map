@@ -1,6 +1,11 @@
 # 作業進捗YAML・動作確認エビデンス・PR添付用ZIPの格納先（コミット対象外）
 work/
 
+# Node.js 依存関係・ビルド出力・テストカバレッジ
+node_modules/
+dist/
+coverage/
+
 # OS・エディタ生成ファイル
 .DS_Store
 Thumbs.db

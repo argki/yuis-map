@@ -1,0 +1,414 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "コード・ブルー2 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本医科大学付属千葉北総病院",
+				"description": "◎翔陽大学附属北部病院"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.19975,
+					35.781706
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉経済大学",
+				"description": "◎翔陽大学附属北部病院の食堂 ※学生ホール"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.110119,
+					35.628819
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八千代医療センター",
+				"description": "○冴島はるかが田沢悟史に会いに行った病院(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.096747,
+					35.730036
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "関ノ沢大橋付近の大谷川",
+				"description": "○事故があった利根川河川敷(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.765908,
+					36.751503
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "BIGHOPガーデンモール印西",
+				"description": "○ドクターヘリに子供を乗せた駐車場(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.162681,
+					35.802928
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "亀田メディカルセンター",
+				"description": "○子供を転院させるためにドクターヘリが降りた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.125569,
+					35.120075
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "巣立山公園",
+				"description": "◎ドクターヘリが降りた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.966872,
+					35.980172
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "砂利採取場",
+				"description": "○藤川一男が処置をした採石場(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.390956,
+					36.517231
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "グリーンエミネンス中村古峡記念病院",
+				"description": "△藤川一男と藍沢耕作が話していた病院の屋上(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.12955,
+					35.595411
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "スキップシティ",
+				"description": "○乗客が将棋倒しになった駅の外観（ドクターヘリが降りた場所）(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.720461,
+					35.827689
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "戸田競艇場",
+				"description": "△乗客が将棋倒しになった駅の内部(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.658006,
+					35.802925
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "SORA",
+				"description": "◎白石恵が緋山美帆子と昔の男に会いに行った「スナックすれちがい」(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.124453,
+					35.714497
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "石下総合運動公園",
+				"description": "◎ドクターヘリが降りたグランド(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.934161,
+					36.110103
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ハウス・オブ・ブランセ",
+				"description": "○田沢悟史の告別式の会場(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.087369,
+					36.117311
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ユー花園下北沢本店",
+				"description": "○田沢悟史の両親が花を買った店(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.667275,
+					35.658553
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "坂道",
+				"description": "◎藍沢耕作が上った坂道(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.614794,
+					35.625392
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "白山前橋付近の善福寺川緑地公園",
+				"description": "○藍沢耕作と父親が話しながら歩いていた場所(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.6362,
+					35.685844
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "パークサイドビル",
+				"description": "○藍沢耕作の母が飛び降りたビル(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.713975,
+					35.733414
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "つくば国際会議場",
+				"description": "◎白石博文が自身の病気を白石恵に話した講演会場(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.116719,
+					36.076003
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "朝霧ジャンボリーオートキャンプ場",
+				"description": "○落石事故があった小屋(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.581178,
+					35.386864
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長池公園",
+				"description": "○冴島はるかが携帯電話で田沢悟史のメッセージを聞いていた橋(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.392081,
+					35.611264
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JP千葉南ビル",
+				"description": "○藍沢耕作が父親の藍沢誠次を訪問した予備校(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.116694,
+					35.607133
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "川場スキー場",
+				"description": "○橘啓輔と緋山美帆子と冴島はるかが治療に向かったスキー場(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.115044,
+					36.774025
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "空地",
+				"description": "○旅客機が墜落した場所(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.352594,
+					35.616419
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧八代小学校",
+				"description": "○けが人が運ばれた小学校(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.526583,
+					35.958564
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "佐倉城址公園",
+				"description": "△冴島はるかが携帯電話のメッセージを消去した公園(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.216031,
+					35.722122
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "麻生水処理センター",
+				"description": "○黒田脩二が藤川一男と電話で話していた健康診断の会場(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.495072,
+					35.5848
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "聖隷佐倉市民病院",
+				"description": "○白石恵がフライトドクターになったことを白石博文に話した病院(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.200281,
+					35.737203
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "メモリアルフォレスト多摩",
+				"description": "○藍沢耕作と祖母の絹江が藍沢誠次を見た墓地(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.447106,
+					35.600044
+				]
+			}
+		}
+	]
+}

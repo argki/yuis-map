@@ -1,0 +1,1044 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "逃げるは恥だが役に立つ ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "みなとみらいグランドセントラルタワー",
+				"description": "◎津崎平匡の会社と土屋百合の会社が入るビルの外観とエントランス"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.629294,
+					35.458694
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "バーソウルカクテル青葉台",
+				"description": "○沼田頼綱の行きつけの「バー山」の店内"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.515862,
+					35.542967
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "LAST WALTZ",
+				"description": "○「バー山」の外観"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.622476,
+					35.462882
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "恵比寿ビジネスタワー",
+				"description": "○土屋百合が勤務する化粧品会社ゴダールの内部"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.712636,
+					35.647569
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿フロントタワー",
+				"description": "○森山みくりが弁当を食べながら取材を受けていた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.689383,
+					35.696065
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Ginger’s beach",
+				"description": "○土屋百合が部下2人と食事をしていた後ろで風見涼太がもめていたレストラン(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.627039,
+					35.4683
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "プラザ栄光生鮮館 コットンハーバー店",
+				"description": "○森山みくりが買い出しに行ったスーパー(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.638283,
+					35.471108
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アンドピープル神南渋谷",
+				"description": "○森山みくりと田中安恵が契約結婚の話をしたレストラン(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700167,
+					35.661742
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "桜木町駅前の歩道橋",
+				"description": "○風見涼太が女と別れた歩道橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.631733,
+					35.450892
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "桜木町駅",
+				"description": "○森山みくりが歩いていた駅(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.631403,
+					35.451367
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "しゃぼんだま公園前の道路",
+				"description": "○森山みくりと津崎平匡がバスを降りた森山家の最寄バス停(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.588633,
+					35.56035
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カフェベローチェ西新橋店",
+				"description": "○森山みくりと津崎平匡が労働条件を確認したカフェ(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.753005,
+					35.667202
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "リーガロイヤルホテル東京",
+				"description": "○両家の顔合わせを行ったホテル(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.722436,
+					35.710483
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大岡川の北仲橋",
+				"description": "◎森山みくりと津崎平匡が顔合わせの後に歩いていた橋(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.633067,
+					35.451822
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "相模鉄道南万騎が原駅",
+				"description": "○津崎平匡が日野秀司を迎えに行った場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.526412,
+					35.452268
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "象の鼻パーク",
+				"description": "◎森山みくりと田中安恵が弁当を食べながら話していた公園(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.643292,
+					35.450025
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "グランモール公園",
+				"description": "○風見涼太が炊飯器を持っている森山みくりに声をかけた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.631467,
+					35.456961
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "MEDUSA",
+				"description": "○土屋百合が大学の同級生と飲んでいたバー(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.710181,
+					35.647236
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "金桜園",
+				"description": "○ぶどう狩りに行った「金桜園」(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.687953,
+					35.627739
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大善寺",
+				"description": "◎森山みくりと津崎平匡たちが立ち寄った寺(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.743,
+					35.657108
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八代ふるさと公園",
+				"description": "◎5人が叫んだ高台の公園(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.643747,
+					35.600348
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "酔の助神保町本店",
+				"description": "○津崎平匡と風見涼太が飲みに行った居酒屋(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.758606,
+					35.696667
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Premium Dental Care",
+				"description": "○森山みくりが行った歯科医(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.705318,
+					35.646737
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カフェオムニバス",
+				"description": "○森山みくりと土屋百合が歯の治療について話をしたカフェ(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.635842,
+					35.450017
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "みなとみらい大橋",
+				"description": "○森山みくりが風見涼太の部屋に向かって渡った橋(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.627456,
+					35.465431
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カップヌードルミュージアムパーク",
+				"description": "○森山みくりが田中安恵と会った公園(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.63845,
+					35.456567
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "立正大学学園",
+				"description": "◎森山みくりが通っていた大学(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.723633,
+					35.620356
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本丸メモリアルパーク",
+				"description": "○森山みくりが妄想の中で演説していた場所(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.632706,
+					35.453625
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京スクエアガーデン",
+				"description": "◎森山みくりが風見涼太に忘れ物を届けるのを土屋百合が見た「新みなとみらい駅」(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.768792,
+					35.676061
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ザ・ハウス白金",
+				"description": "○土屋百合が森山みくりと電話で話していた場所(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.723606,
+					35.637992
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ノートルダム横浜みなとみらい",
+				"description": "○森山みくりが田中安恵に形式的な恋人がいることを話したオープンカフェ(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.635212,
+					35.45212
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "品川シーズンテラス",
+				"description": "◎森山みくりと津崎平匡が土屋百合の前で夫婦を演じた公園(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.743222,
+					35.632625
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東急田園都市線の跨線橋",
+				"description": "○田中安恵が森山みくりに離婚したことを話した跨線橋(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.530219,
+					35.544092
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "熊猫飯店",
+				"description": "○森山みくりと田中安恵が食事をしたレストラン(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.648085,
+					35.442071
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "桂川の虎渓橋",
+				"description": "◎森山みくりと津崎平匡が渡った赤い橋(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.927889,
+					34.970583
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "竹林の小径",
+				"description": "◎森山みくりと津崎平匡が歩いた竹林(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.926167,
+					34.969833
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "宙SORA",
+				"description": "○森山みくりと津崎平匡が泊まった旅館(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.925573,
+					34.969135
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "FREEMAN CAFE",
+				"description": "○森山みくりと元カレがエスプレッソを頼んだレストラン(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7026,
+					35.661436
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "木更津市立太田中学校",
+				"description": "○森山みくりが通っていたみなと第一高等学校(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.94878,
+					35.378066
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "三島駅",
+				"description": "○津崎平匡が森山みくりにキスした駅(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.911393,
+					35.125898
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "高輪プリンツヒェンガルテン",
+				"description": "◎森山みくりが妄想の中でマッチ売りの少女になっていた場所(7) ※fait maison"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.735661,
+					35.625244
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "三省堂書店神保町本店",
+				"description": "？津崎平匡が数独の本を買った書店(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.760683,
+					35.695681
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "空店舗",
+				"description": "○田中安恵の実家の八百屋(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.849263,
+					35.705626
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八木橋百貨店",
+				"description": "○津崎平匡が森山みくりへのプレゼントを買いに行った百貨店の外観(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.381986,
+					36.146028
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "MARUGO GRANDE",
+				"description": "○風見涼太と土屋百合が森山みくりについて話をしたレストラン(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.705778,
+					35.690983
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜国際プール",
+				"description": "？森山みくりが妄想の中でインタビューに応じていた試合会場(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.593761,
+					35.565222
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "MONT横の歩道橋",
+				"description": "○森山みくりがバスに乗り、津崎平匡がバスから降りたバス停(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.485662,
+					35.553712
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "布良漁港",
+				"description": "◎森山みくりが散歩して、公民館の前で市議会議員の講演会ポスターを見つけた漁港(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.825958,
+					34.919628
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "百代橋北詰",
+				"description": "○土屋百合が酔った津崎平匡を迎えに来た場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.746798,
+					35.64243
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "目白学園",
+				"description": "○風見涼太が通っていた中学校(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.681142,
+					35.717094
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○土屋百合と風見涼太が遠回りしてドライブした道路(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.634158,
+					35.455833
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "シーフォートスクエア",
+				"description": "◎土屋百合が新商品のイベントを開いた広場(9) ※土屋百合が田島良彦と話をした公園(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.751453,
+					35.623781
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "富士ソフトビル",
+				"description": "○五十嵐杏奈が働く会社のビル(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.632089,
+					35.450311
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "銀座ベルビア館",
+				"description": "○森山みくりがpepperくんに話しかけたショッピングモール(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.766317,
+					35.674011
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都道415号線NBFプラチナタワー前横断歩道",
+				"description": "○森山みくりが津崎平匡と五十嵐杏奈を見かけて尾行した場所(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.734895,
+					35.644231
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "夢呆",
+				"description": "○五十嵐杏奈が津崎平匡を案内した蕎麦屋(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.735536,
+					35.644753
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "万里橋交差点の歩道橋",
+				"description": "○風見涼太が土屋百合に追いついた歩道橋(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.622483,
+					35.463008
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "青果大信",
+				"description": "○森山みくりがネギを買った八百屋(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.731458,
+					35.64616
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜市元町商店街",
+				"description": "○津崎平匡が叫びながら駆け抜けた商店街(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.649228,
+					35.44085
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜赤レンガ倉庫",
+				"description": "○津崎平匡が横を駆け抜けた赤レンガの建物(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.642981,
+					35.452683
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "白金タワー",
+				"description": "○土屋百合が住むマンションの外観(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.733433,
+					35.644619
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "こうかんクリニック",
+				"description": "△沼田頼綱が診察に行った病院(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.712306,
+					35.519675
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立科学博物館上野本館",
+				"description": "◎風見涼介と五十嵐杏奈、土屋百合と田島良彦が偶然会った世界遺産ラスコー展(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776431,
+					35.716344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "江戸川区五分一会館",
+				"description": "○田中安恵が森山みくりを連れて行った青年団の集まりが開かれた千木通り商店街会館(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.862672,
+					35.70439
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "さくら通り春日町商店会",
+				"description": "○森山みくりと田中安恵が歩いていた千木通り商店街(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.849569,
+					35.700582
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "信濃屋酒店",
+				"description": "○森山みくりがアンケートをお願いしに行った酒店(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.849602,
+					35.700736
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アルテリーベ横浜本店",
+				"description": "◎津崎平匡と森山みくりが食事をした高級レストラン(10,終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.642842,
+					35.446239
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "おとぎや",
+				"description": "○森山みくりが「青空市」出店の意思を確認に行った煎餅の店(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.850211,
+					35.699969
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千本桜通り商店会",
+				"description": "○森山みくりがもやもやしながら歩いていた千木通り商店街(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.851199,
+					35.698603
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ビストロヴァンブリュレ表参道",
+				"description": "○風見涼太が五十嵐杏奈と話していたレストラン(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.712547,
+					35.662389
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新芝浦南運河の百代橋（ももよはし）",
+				"description": "◎土屋百合と梅原ナツキが話しながら歩いていた橋(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.746131,
+					35.642103
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "篠原八幡神社",
+				"description": "○青空市が行われた神社(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.623399,
+					35.505255
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小池公園付近の坂道",
+				"description": "○チラシがばらまかれていた坂道(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698178,
+					35.59849
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜港大さん橋国際旅客ターミナル",
+				"description": "◎妄想の中で森山みくりと津崎平匡が挙式をあげた埠頭(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.647925,
+					35.45185
+				]
+			}
+		}
+	]
+}

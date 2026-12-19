@@ -1,0 +1,834 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "リーガル・ハイ ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ラ・ビュット・ボワゼ",
+				"description": "◎古美門家"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.664378,
+					35.603411
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立科学博物館上野本館",
+				"description": "◎裁判所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776431,
+					35.716344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東葉高速鉄道村上駅",
+				"description": "◎古美門研介が電車に乗ってきた駅(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.118419,
+					35.723733
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿オークシティ",
+				"description": "◎三木法律事務所が入るビル(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.690661,
+					35.693939
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浅草寺",
+				"description": "◎黛真知子が歩いていた寺(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.796653,
+					35.713872
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "虎幻庭",
+				"description": "◎古美門研介が顧問をしている社長とステーキを食べに行った和風レストラン(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.640486,
+					35.634844
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京国際交流館",
+				"description": "◎城西警察署(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.775269,
+					35.620411
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "市川市立里見公園",
+				"description": "◎坪倉裕一が事件のあった日ずっといたと言った公園(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.898597,
+					35.747558
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京弁護士会館",
+				"description": "◎黛真知子が挨拶に行った弁護士会館(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.753603,
+					35.674322
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "wine & bar bb.",
+				"description": "○葛西サトシが三木長一郎たちと飲んでいたクラブ(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.733975,
+					35.663725
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "みのや豆腐店",
+				"description": "○荒川ボニータの住む豆腐店(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.795442,
+					35.6874
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "洋食市場はなび",
+				"description": "○古美門研介と黛真知子がゴーストライターに話を聞いた喫茶店(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.895142,
+					35.664747
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "境川のしおかぜ歩道橋",
+				"description": "○荒川ボニータがゴーストライターに会いに行った場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.899094,
+					35.656014
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Camelot Hills",
+				"description": "◎榎戸信也が村瀬を連れだした教会(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.599689,
+					35.954722
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "一橋大学",
+				"description": "◎かつて黛真知子が相沢秀臣に出会った法科大学院(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.444494,
+					35.694078
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "FUNGO DINING 西新宿店",
+				"description": "○かつて黛真知子が相沢秀臣にバレンタインのチョコレートを渡したレストラン(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.687714,
+					35.691494
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○黛真知子が調査のためにバスに乗ったバス停(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.562586,
+					35.584319
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "木材健保会館",
+				"description": "◎本池台地区公民館(4) ※説明会の会場(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.814575,
+					35.672211
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "山野美容専門学校",
+				"description": "○マンションディベロッパーの島津エステート(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.699978,
+					35.684314
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "堀江フラワー通り商店街",
+				"description": "○マンション建設反対派住民がビラを配っていた商店街(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.891997,
+					35.661717
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "境川沿いの道",
+				"description": "？黛真知子が反対派の家を調べて歩いていた川ぞい(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.893203,
+					35.661625
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "純喫茶丘",
+				"description": "○古美門研介が女性を説得したレストラン(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7753,
+					35.708828
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "江戸川フラワーガーデン",
+				"description": "○古美門研介がウォーキング中の男性を説得した公園(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.873958,
+					35.650556
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "甘味かどや",
+				"description": "◎古美門研介が女性を説得した定食屋「かどや」(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.779622,
+					35.778478
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "境川の橋",
+				"description": "○町内会長を訪問した帰りに黛真知子が古美門研介に問いつめた橋(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.893461,
+					35.661447
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "丸政建材",
+				"description": "○古美門研介が黛真知子に嘘の説明をした「寺田工務店」(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.890608,
+					35.660689
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "松本記念音楽迎賓館",
+				"description": "◎富樫邸(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.616503,
+					35.623222
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "理容清水",
+				"description": "○古美門研介が辰巳史郎に話を聞きに行った理髪店(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.771475,
+					35.688711
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "濃飛倉庫運輸深川輸送センター営業所",
+				"description": "○古美門研介が元秘書に話を聞きに行った運送業者(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.802825,
+					35.658175
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "炉ばた",
+				"description": "○黛真知子が富樫家のお手伝いさんたちと飲みに行った店(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.757131,
+					35.664697
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "港町架道橋",
+				"description": "○沢池君江が加賀蘭丸に接触した地下道(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.757122,
+					35.653181
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アンジェロ",
+				"description": "○沢池君江と加賀蘭丸が話をしたレストラン(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.76025,
+					35.670975
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Sign霞が関",
+				"description": "○古美門研介と黛真知子が秘書に話を聞きに行ったレストラン(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.747125,
+					35.67125
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "シルビア",
+				"description": "○古美門研介と黛真知子が富樫家のお手伝いさんに話を聞いた喫茶店(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.789283,
+					35.7773
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ocomo",
+				"description": "○古美門研介と黛真知子が話を聞きに行ったもんじゃレストラン(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.792306,
+					35.711817
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "青山通り",
+				"description": "？圭子シュナイダーが黛真知子を飲みに誘った場所(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.719489,
+					35.671194
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "GASLIGHT四谷店",
+				"description": "○圭子シュナイダーと黛真知子と沢池君江が飲んでいたバー(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.723878,
+					35.687994
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "△古美門研介たちがバスを降りたバス停(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.902022,
+					36.869742
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "柴沼醤油醸造",
+				"description": "◎徳松醤油(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.174147,
+					36.091786
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旅館大野屋",
+				"description": "○徳松醤油の大広間(7) ※国の登録文化財"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.316764,
+					35.784272
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉県立房総のむら",
+				"description": "◎徳松醤油の裏口(7) ※武家屋敷"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.272547,
+					35.824369
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "松楓楼松屋",
+				"description": "○三木長一郎たちが入っていた温泉(7) ※不動の湯"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.838753,
+					36.963397
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "栃木県庁",
+				"description": "◎裁判所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.883483,
+					36.565667
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "城山展望台",
+				"description": "◎鹿児島と桜島の風景(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					130.549939,
+					31.596444
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "多摩川の堤防",
+				"description": "？かつて古美門研介が父親と話していた土手(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.428664,
+					35.667489
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "珈琲大使館虎の門店",
+				"description": "○古美門研介と黛真知子がマネジャーの梶原と話していた喫茶店(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.750375,
+					35.669275
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "クラブ愛本店",
+				"description": "○安永留美子がいたホストクラブ(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703758,
+					35.696061
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "黒森の棚田",
+				"description": "○棚田のある南モンブラン市の風景(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.541567,
+					35.896833
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "かずさアカデミアホール",
+				"description": "◎ふるさとふれあいセンター(9,10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.990131,
+					35.333594
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "cafeくじらぐも",
+				"description": "○南モンブラン市の井戸(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.439178,
+					35.763583
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "樽",
+				"description": "○古美門研介と沢池君江が話していたバー(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7641,
+					35.669128
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "須玉町と茅ヶ岳の見える丘",
+				"description": "○南モンブラン市の風景(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.416036,
+					35.775775
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京ビジネスホテル",
+				"description": "○原告団の子供が説得されたホテル(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.710519,
+					35.69365
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "珈琲タイムス",
+				"description": "○原告団の男が子供と話していた喫茶店(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702433,
+					35.690153
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東品川海上公園",
+				"description": "○古美門研介と黛真知子が仙羽化学の女性に接触した場所(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.749408,
+					35.618578
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "芝浦工業大学豊洲キャンパス",
+				"description": "？黛真知子が仙羽化学の女性と話していた病院の屋上(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.795456,
+					35.660981
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "富士ソフト秋葉原ビル",
+				"description": "○八木沼佳奈がヘッドハンティングされたフロンティアケミカルラボ(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.774067,
+					35.700328
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "喫茶銀座",
+				"description": "○黛真知子と八木沼佳奈が話していたレストラン(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.708192,
+					35.64585
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "スポーツクラブルネサンス青砥店",
+				"description": "○古美門研介が仙羽化学の社長に会いに行ったスポーツクラブ(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.857347,
+					35.747667
+				]
+			}
+		}
+	]
+}

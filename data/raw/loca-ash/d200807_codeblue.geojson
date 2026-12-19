@@ -1,0 +1,288 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "コード・ブルー ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本医科大学付属千葉北総病院",
+				"description": "◎翔陽大学附属北部病院"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.19975,
+					35.781706
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉市立青葉病院",
+				"description": "○翔陽大学附属北部病院の屋上"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.138544,
+					35.601394
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉経済大学",
+				"description": "◎翔陽大学附属北部病院の食堂 ※学生ホール"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.110119,
+					35.628819
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "龍ヶ崎飛行場",
+				"description": "◎エンディングに出てくる滑走路"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.237436,
+					35.903794
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "屏風ヶ浦",
+				"description": "○冒頭にドクターヘリが飛んでいた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.833278,
+					35.712925
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "岡田小学校",
+				"description": "○白石恵が乗ったドクターヘリが着陸した小学校(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.949244,
+					36.118131
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "茨城県利根流域下水道事務所",
+				"description": "○藍沢耕作がドクターヘリで救出に行った工場の外観(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.168981,
+					35.850086
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八木段ボール株式会社",
+				"description": "○藍沢耕作が要救助者に処置を行った工場内(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.818639,
+					35.817828
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小名浜美食ホテル",
+				"description": "○妊婦が倒れていたショッピングモール(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.904333,
+					36.945489
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "成田メモリアルパーク",
+				"description": "○三井環奈がお墓参りに行った墓地(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.325208,
+					35.805239
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長瀞キャンプ村",
+				"description": "○緋山美帆子が乗ったドクターヘリが降りた河原(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.12055,
+					36.127897
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本加工製紙高萩工場跡地",
+				"description": "◎ガス爆発がおきた工場(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.714247,
+					36.705022
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "スキップシティ",
+				"description": "◎公判中の男性（真壁）がドクターヘリに乗せられた場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.720461,
+					35.827689
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東建リーバNK深谷工場",
+				"description": "○爆発事故があった工場(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.321367,
+					36.182258
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "成田国際空港第1ターミナル",
+				"description": "○ドクターヘリが飛んでいた空港(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.385122,
+					35.764353
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "テレコムセンター",
+				"description": "◎黒田脩二の息子がエスカレータから落ちた空港のターミナルビル(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.779853,
+					35.6173
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新東名高速道路",
+				"description": "○多重事故で車が渋滞していた高速道路(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.299603,
+					34.992736
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新東名高速道路長尾川橋",
+				"description": "◎ドクターヘリが着陸した高速道路の高架橋(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.424669,
+					35.055589
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新東名高速道路の清水第3トンネル",
+				"description": "○多重事故があった神明トンネル(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.426019,
+					35.056503
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉大学西千葉キャンパス",
+				"description": "？冴島はるかが田沢悟史に会いに行った病院(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.102806,
+					35.627019
+				]
+			}
+		}
+	]
+}

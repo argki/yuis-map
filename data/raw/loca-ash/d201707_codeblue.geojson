@@ -1,0 +1,386 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "コード・ブルー3 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本医科大学付属千葉北総病院",
+				"description": "◎翔陽大学附属北部病院"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.19975,
+					35.781706
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八千代医療センター",
+				"description": "◎翔陽大学附属北部病院の中庭（廊下）"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.096747,
+					35.730036
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉経済大学",
+				"description": "◎翔陽大学附属北部病院の食堂 ※学生ホール"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.110119,
+					35.628819
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ANA 成田第一格納庫",
+				"description": "○エンディングに出てくる格納庫"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.398597,
+					35.745301
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "龍ヶ崎飛行場",
+				"description": "◎エンディングに出てくる滑走路"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.237436,
+					35.903794
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鹿沼銀座通り商店街",
+				"description": "○山車の横転事故があった「第46回かずさ七夕まつり」の会場(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.748207,
+					36.565405
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ふたば幼稚園前の空き地",
+				"description": "○ドクターヘリが降りた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.305383,
+					35.423037
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "茂原サカモト専用駐車場",
+				"description": "○灰谷俊平が治療していたスーパーの駐車場(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.296792,
+					35.426382
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "銚子マリーナ",
+				"description": "○藍沢耕作、冴島はるか、横峯あかりが駆けつけた船の落下事故のあった「石ヶ浦マリーナ」(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.8407,
+					35.704217
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "オークビレッジゴルフクラブ",
+				"description": "○ランデブーポイントとしてドクターヘリが降りた「印旛カントリークラブ」(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.173964,
+					35.289267
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旭文化の杜公園",
+				"description": "○藍沢耕作を乗せた救急車とドクターヘリが走っていた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.647221,
+					35.71554
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "覆面レストランデストロイヤー",
+				"description": "○藍沢耕作、白石恵、緋山美帆子が話していたバー「めぐり愛」(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.119362,
+					35.608393
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鎌足さくら公園",
+				"description": "○男性（秋本二郎）が倒れているという要請を受け白石恵、冴島はるか、灰谷俊平を乗せたドクターヘリが降りた「木更津森林公園」(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.994905,
+					35.345644
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "岡堰",
+				"description": "○バーベキュー中のカセットコンロが引火する事故があった印旛川の河川敷(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.048539,
+					35.931012
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "コンビニエンスとびやま",
+				"description": "○緋山美帆子がおにぎりを買ったコンビニ(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.992356,
+					35.768075
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日鉄住金物流君津 上湯江社宅前の道",
+				"description": "○名取颯馬が駆けつけた下水道工事の増水現場(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.89728,
+					35.321654
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ヨットハーバー交差点",
+				"description": "○冴島はるかを乗せた藤川一男の運転する車が走っていた場所(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.05575,
+					35.625145
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JTSコーポレーション",
+				"description": "○荷崩れ事故のあった「日の出冷凍倉庫」(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.764866,
+					35.497898
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本医科大学付属千葉北総病院のグラウンド",
+				"description": "○白石恵、灰谷俊平、雪村双葉が踏切での人身事故患者3人を治療したグラウンド(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.196447,
+					35.78283
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "京成本線臼井3号踏切",
+				"description": "○冴島はるかを乗せた藤川一男の車が停車していた踏切(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.194244,
+					35.737553
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "成田国際空港第1ターミナル",
+				"description": "◎緋山美帆子、名取颯馬、雪村双葉がドクターヘリで駆けつけた「成田空港」(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.385122,
+					35.764353
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "成田富里徳洲会病院",
+				"description": "◎緋山美帆子が緒方博嗣と待ち合わせしていた病院内のコンビニ前(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.321277,
+					35.775422
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉工業大学習志野キャンパス",
+				"description": "○緒方博嗣といた緋山美帆子の元に医局長として周産期医療センターへ戻ってこないかという電話が届いた病院の中庭(9) ※緒方博嗣が緋山美帆子にもう会うのはやめようと話した病院の中庭(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.014003,
+					35.661811
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "海発海岸",
+				"description": "○ドクターヘリが飛んでいた場所(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.99109,
+					35.021839
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "スパークルシティ木更津",
+				"description": "◎線路内の崩落事故があった千葉新都市地下鉄開通前の「蒔田中央駅」（内部）(9,終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.925094,
+					35.381167
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "TRC 八千代中央図書館・オーエンス八千代市民ギャラリー",
+				"description": "○線路内の崩落事故があった千葉新都市地下鉄開通前の「蒔田中央駅」(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.113344,
+					35.72858
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "丹生トンネル",
+				"description": "○横峯あかりと雪村双葉が患者の佐藤文彦を治療した地下トンネル(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.847006,
+					35.05932
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,652 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "リーガルハイ2 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ラ・ビュット・ボワゼ",
+				"description": "◎古美門家"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.664378,
+					35.603411
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立科学博物館上野本館",
+				"description": "◎裁判所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776431,
+					35.716344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日比谷シティ",
+				"description": "◎羽生晴樹と黛真知子がよく会っているフットサル練習場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.754325,
+					35.670322
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "仲見世",
+				"description": "○黛真知子が走っていた商店街(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.796431,
+					35.711872
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京拘置所",
+				"description": "○古美門研介と黛真知子が安藤貴和に会いに行った東京拘置所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.819594,
+					35.760342
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "虎ノ門ツインビルディング（旧新日鉱ビル）",
+				"description": "○古美門研介と黛真知子が羽生晴樹に会いに行った検察庁のロビー(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.745242,
+					35.66735
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "荒川の堤防",
+				"description": "○古美門研介と黛真知子が歩いていた土手(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.813442,
+					35.750136
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "シルビア",
+				"description": "○黛真知子が土屋秀典に話を聞いた喫茶店(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.789283,
+					35.7773
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "昭和通りの歩道橋",
+				"description": "○黛真知子が立っていた歩道橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.764044,
+					35.667128
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "隅田川の桜橋",
+				"description": "○黛真知子たちが古美門研介を探しているときに集まった橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.806292,
+					35.717653
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神宮前トーラス",
+				"description": "○羽生晴樹の法律事務所が入るビル(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706242,
+					35.666256
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "AZ.Place",
+				"description": "○羽生晴樹が鮎川光にビリヤードをしながら和解を提案したバー(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.680742,
+					35.706444
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浅草寺",
+				"description": "◎古美門研介が走っていた寺(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.796653,
+					35.713872
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○古美門研介と黛真知子が走っていた商店街(3) ※神奈川県川崎市川崎区昭和一丁目 2:川崎大師昭和通り商店街「鳥弘」との投稿あり"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.737281,
+					35.533286
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜国際プール",
+				"description": "◎黛真知子が走ってたどり着いた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.593761,
+					35.565222
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "おしお",
+				"description": "○黛真知子と熊井健悟が同窓会で再会した店(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.781503,
+					35.664036
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "三田ベルジュビル",
+				"description": "○熊井健悟がほのかに出会ったビル(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.74495,
+					35.644736
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "多摩センター駅南西の歩道橋",
+				"description": "○熊井健悟がほのかを何度も誘った歩道橋(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.424033,
+					35.623625
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Bar5517",
+				"description": "○古美門研介が調査に行ったバー(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.763575,
+					35.671517
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "宮下公園",
+				"description": "○羽生晴樹が路上ライブのコラボを提案した公園(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7018,
+					35.661878
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "CLUB DIANA",
+				"description": "○別府敏子が裁判を始めたクラブ(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.760092,
+					35.674192
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京レジャーランド秋葉原店",
+				"description": "○加賀蘭丸が依頼者の子供に接触したゲームセンター(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7719,
+					35.700725
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "エム・ベイポイント幕張",
+				"description": "◎あじさい文具(5) ※放映時は、NTT幕張ビル"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.0393,
+					35.652053
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東品川海上公園",
+				"description": "◎田向学がベンチに座って話していた河原(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.749408,
+					35.618578
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小田急電鉄はるひ野駅",
+				"description": "◎黛真知子が降りた駅(5) ※南口"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.464594,
+					35.618881
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "公公婆婆",
+				"description": "◎田向学の誕生日会に古美門研介が乗り込んだレストラン(5) ※2014年閉店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.655472,
+					35.624547
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ウェストプロムナード",
+				"description": "○黛真知子が黛素夫を見送った広場(5) ※西側の並木道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.778825,
+					35.618522
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "My Humble House Tokyo",
+				"description": "○黛真知子と羽生晴樹が食事をしたレストラン(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.765792,
+					35.673525
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "駐車場",
+				"description": "○田向学たちが集まったあじさい文具があったコインパーキング(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.800906,
+					35.724647
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京簡易保険事務センター",
+				"description": "◎愛子が働く財務省(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.741131,
+					35.652714
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浅草公園",
+				"description": "○黛真知子が泣きながら歩いていた公園(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.796064,
+					35.714575
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "レンガ坂",
+				"description": "○黛真知子と羽生晴樹が歩いていた並木道(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.423869,
+					35.620767
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "地蔵山野営場",
+				"description": "○スタジオ小春日和(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.393769,
+					35.637094
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "前沢曲家集落",
+				"description": "◎奥蟹頭の風景(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.519648,
+					37.102073
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "前沢曲家資料館",
+				"description": "◎奥蟹頭バス停(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.520456,
+					37.10225
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "前沢交流館",
+				"description": "◎赤松麻里奈の店「スナック Ropongi Naito」(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.521014,
+					37.101914
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浴風会本館",
+				"description": "○奥蟹頭の裁判所の内部(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.609586,
+					35.68165
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "最高裁判所",
+				"description": "○最高裁判所(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.743719,
+					35.680456
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京国立博物館",
+				"description": "◎最高裁判所の内部(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776208,
+					35.718511
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "喫茶トロント",
+				"description": "○黛真知子の想像の中で加賀蘭丸がコップを入れ替えた喫茶店(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.784517,
+					35.719872
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立第六小学校",
+				"description": "○黛真知子が話を聞きに行った小学校(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.427678,
+					35.684858
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神田一番街",
+				"description": "○黛真知子が男たちに襲われた商店街(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7722,
+					35.694014
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿オークシティ",
+				"description": "◎三木法律事務所が入るビル(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.690661,
+					35.693939
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "水響亭",
+				"description": "○沢地君江が古美門研介に安藤貴和の髪を届けたバー(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.761681,
+					35.670256
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "春秋苑",
+				"description": "○徳永家の墓がある墓地(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.538678,
+					35.606419
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "議事堂通り",
+				"description": "○黛真知子が羽生晴樹を見送ったバス停(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.693439,
+					35.690289
+				]
+			}
+		}
+	]
+}

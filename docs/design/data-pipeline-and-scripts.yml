@@ -11,20 +11,48 @@
     将来ソース用拡張規約: "data/raw/<source-id>/（例: data/raw/manual/, data/raw/official/）"
     原本管理台帳: data/raw/index.yml
   サービス終了対策の運用手順:
-    1: "https://loca.ash.jp/cast/argkyuix.htm から辿れるロケ地マップより KML または KMZ ファイルをエクスポートする。"
-    2: "エクスポートした未加工ファイルをそのまま data/raw/loca-ash/ へ配置する（複数ファイル可）。"
-    3: "data/raw/index.yml にファイル名・取得元URL・取得日・作品情報メモを追記する。"
-    4: "npm run data:import を実行し、data/spots/ 配下の YAML を更新する（手動補完分は data/overrides/ から自動マージ保持）。"
-    5: "npm run data:validate でスキーマ・座標・整合性を検証し、差分を確認してコミットする。"
+    1: "npm run data:fetch（初回確認時は --dry-run または --limit 1 を推奨）を実行し、loca.ash.jp から辿れる ASH 地図の公式エクスポート UI 経由で原本ファイル（標準: .geojson）を data/raw/loca-ash/ へ自動保存し、data/raw/index.yml を自動更新する。"
+    2: "必要に応じてブラウザから手動エクスポートしたファイル（GeoJSON / KML / KMZ）を data/raw/loca-ash/ へ追加配置することも可能。"
+    3: "npm run data:import を実行し、data/spots/ 配下の YAML を更新する（手動補完分は data/overrides/ から自動マージ保持）。"
+    4: "npm run data:validate でスキーマ・座標・整合性を検証し、差分を確認してコミットする。"
 
 再利用可能スクリプト構成（scripts/）:
   台帳ファイル:
     パス: scripts/catalog.yml
     役割: 全再利用可能スクリプトの名称・概要・主要引数・npm script 名を一元管理し、車輪の再発明を防ぐ。
+  スクリプト0_原本ファイル自動ダウンロードCLI:
+    ファイルパス: scripts/fetch-raw-data.ts
+    npmコマンド: "npm run data:fetch"
+    方式と安全配慮:
+      - "Playwright（実ブラウザ）で出演作品一覧ページを開き、各作品のロケ地マップ（ASH地図: view.ash.jp）の公式「エクスポート」UI を正規操作してダウンロードする。"
+      - "403 制限のある curl 等の直接取得や User-Agent 偽装によるアクセス制御回避は行わない。"
+      - "サーバー負荷配慮のため 1 作品ごとに待機間隔（デフォルト 3500ms）を設け、既存保存済みファイルはデフォルトでスキップする（途中再開・差分更新対応）。"
+    CLI引数仕様:
+      "--source <source-id>": "取得アダプタ種別（デフォルト: loca-ash）"
+      "--url <cast-url>": "取得元キャスト一覧ページ URL（デフォルト: https://loca.ash.jp/cast/argkyuix.htm。他俳優ページにもそのまま再利用可能）"
+      "--output <dir>": "原本保存先ディレクトリ（デフォルト: data/raw/loca-ash）"
+      "--index <path>": "原本管理台帳 YAML パス（デフォルト: data/raw/index.yml）"
+      "--format <geojson|kml|gpx>": "ASH地図エクスポート形式（デフォルト: geojson）"
+      "--style <with|without>": "エクスポートのスタイル有無（デフォルト: with）"
+      "--delay-ms <ms>": "作品間の待機ミリ秒（デフォルト: 3500、下限 1000ms で安全保護）"
+      "--limit <n>": "最大取得件数（動作確認用の 1 件テスト等に利用）"
+      "--work-id <id>": "特定の作品IDのみ取得（カンマ区切りまたは複数指定可）"
+      "--force": "既存ファイルが存在しても再ダウンロードして上書きする"
+      "--dry-run": "作品一覧の収集と取得予定一覧の表示のみ行い、ファイル保存・台帳更新を行わない"
+      "--headed": "ブラウザ画面を表示した状態で実行する（デバッグ・目視確認用）"
+      "--browser-channel <channel>": "使用するブラウザチャネル（例: chrome。未指定時はシステム Chrome を優先利用し、なければ Playwright Chromium を使用）"
+      "--help": "使用方法と引数一覧を表示"
+    内部処理パイプライン:
+      1_作品一覧取得: "対象キャスト一覧ページをブラウザで開き、作品テーブルから 作品ID・作品タイトル・制作年・作品種別プレフィックス・個別作品URL・ロケ地マップURL（https://loca.ash.jp/cgi/locamap.cgi?id=<作品ID>）を抽出する。"
+      2_対象フィルタと既存スキップ判定: "--work-id / --limit 適用後、出力先ファイル（<作品ID>.<format>）が既存かつ --force 未指定のものをスキップ対象として分離する。"
+      3_公式エクスポート操作: "各作品のロケ地マップ URL へ遷移して地図読み込み完了を待機し、メニュー（#m-id-18-icon）→ エクスポート（#m-id-14）→ 形式選択（select[name='format']）→ スタイル選択 → OK クリックによりダウンロードイベントを受信して <作品ID>.<format> として保存する。"
+      4_内容検証と台帳自動更新: "保存したファイルが空でないこと・GeoJSON なら JSON パース可能であることを検証し、SHA-256 ハッシュ・ファイルサイズ・地点数（GeoJSON features 件数等）・取得日・元URL を data/raw/index.yml へ冪等マージ更新する。"
+      5_エラー隔離とサマリー出力: "1作品失敗しても全体を止めずエラー記録して後続を続行し、最後に成功・スキップ・失敗件数と失敗作品ID一覧を標準出力へ報告する（失敗あり時は非ゼロ終了コード）。"
   スクリプト1_マップデータ変換CLI:
     ファイルパス: scripts/import-map-data.ts
     npmコマンド: "npm run data:import"
     対応入力形式:
+      - ".geojson（ASH地図エクスポート標準形式）"
       - ".kml（UTF-8 / Shift_JIS 自動判別または明示指定）"
       - ".kmz（fflate で ZIP 解凍し内部の .kml を自動抽出）"
       - "ディレクトリ指定による複数ファイル一括取り込み"

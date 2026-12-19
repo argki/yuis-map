@@ -1,0 +1,50 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "デジモンセイバーズ ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜港大さん橋国際旅客ターミナル",
+				"description": "◎デジモン事件の捜査組織「DATS」 ※上部の建物は実在しない"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.647925,
+					35.45185
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "フジテレビ",
+				"description": "◎球形の展望台があるフジテレビ"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.774436,
+					35.626772
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京ビッグサイト",
+				"description": "◎ビッグサイト ※のこぎり型のオブジェもある"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7941,
+					35.6298
+				]
+			}
+		}
+	]
+}

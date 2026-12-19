@@ -1,0 +1,120 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "絆～走れ奇跡の子馬 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "相馬中村神社",
+				"description": "○相馬野馬追が行われる「相馬中村神社」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.913048,
+					37.797254
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "雲雀ヶ原祭場地",
+				"description": "○相馬野馬追が行われる祭場地 ※相馬野馬追祭場地"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.959349,
+					37.624642
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "本陣山",
+				"description": "○松下雅之が佐渡義家の馬のモモコといた高台(前)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.961383,
+					37.623142
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "福島競馬場",
+				"description": "○福島競馬場(後)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.480153,
+					37.765299
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新千歳空港",
+				"description": "？松下雅之と松下将子が乗った飛行機が降り立った空港(後)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.681169,
+					42.787622
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "雲雀ヶ原祭場地横の道",
+				"description": "○松下佳世子の運転する車が走っていた場所(後)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.960344,
+					37.623825
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "県道12号線",
+				"description": "○松下雅之が運転する軽トラが走っていた場所1(後)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.761492,
+					37.693977
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浦河国道",
+				"description": "○松下雅之が運転する軽トラが走っていた場所2(後)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					142.348744,
+					42.341356
+				]
+			}
+		}
+	]
+}

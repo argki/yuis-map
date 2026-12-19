@@ -29,30 +29,33 @@
   場所検索基盤:
     メインAPI: "Geoapify Autocomplete API（クレカ不要・日次 3,000 回無料・超過時 429 で安全停止）"
     フォールバックAPI: "国土地理院住所検索 API（msearch.gsi.go.jp・API キー不要）"
-  データ変換およびスキーマ検証（WebアプリとTypeScript統一）:
+  データ取得・変換およびスキーマ検証（WebアプリとTypeScript統一）:
     スクリプト実行: "tsx 4.23.16"
+    ブラウザ自動取得: "playwright 1.66.1（ASH 地図の公式エクスポート UI を実ブラウザで操作）"
     YAML処理: "yaml 2.9.1"
     XML解析: "fast-xml-parser 5.12.1"
     KMZ展開: "fflate 0.8.4"
     スキーマ検証: "zod 4.6.7"
+    Node型定義: "@types/node 26.6.12"
   品質管理およびテスト:
-    フォーマッタおよびリンター: "@biomejs/biome 2.6.x（厳格ルール適用）"
+    フォーマッタおよびリンター: "@biomejs/biome 2.6.11（厳格ルール適用）"
     テストフレームワーク: "vitest 5.1.2"
 
 ディレクトリ構成設計:
   data:
     "data/raw/index.yml": 保管中の未加工エクスポート原本一覧と取得メタデータ台帳
-    "data/raw/loca-ash/": 全国ロケ地ガイド（loca.ash.jp）由来エクスポート原本（KML / KMZ）の保管フォルダ
+    "data/raw/loca-ash/": "全国ロケ地ガイド（loca.ash.jp）由来エクスポート原本（標準: GeoJSON、KML/GPX にも対応）の保管フォルダ"
     "data/raw/<source-id>/": 将来追加する外部情報ソース用フォルダ（ソース単位で分離）
     "data/spots/works.yml": 出演作品マスタ YAML（作品ID・タイトル・種別・時期など）
     "data/spots/spots.yml": 正規化済みロケ地スポット YAML（規模増大時は地域・ソース別分割に対応）
     "data/overrides/spot-overrides.yml": 閉店状況更新・説明補完などの手動編集オーバーライド YAML（再変換時に保持）
   scripts:
     "scripts/catalog.yml": 再利用可能スクリプトの用途・引数・実行コマンド台帳
-    "scripts/import-map-data.ts": KML / KMZ → 構造化 YAML 変換 CLI
+    "scripts/fetch-raw-data.ts": Playwright で公式エクスポート UI から原本データを自動取得・台帳登録する CLI
+    "scripts/import-map-data.ts": GeoJSON / KML / KMZ → 構造化 YAML 変換 CLI
     "scripts/validate-spots.ts": YAML スキーマ・整合性・重複検証 CLI
     "scripts/build-spot-index.ts": YAML → フロントエンド用軽量 GeoJSON / 検索インデックス生成 CLI
-    "scripts/adapters/loca-ash/": loca.ash.jp 形式向け変換アダプタ
+    "scripts/adapters/loca-ash/": loca.ash.jp 形式向け取得・変換アダプタ
     "scripts/lib/": 共通ユーティリティ（YAML I/O、テキスト正規化、距離計算、CLI 引数解析）
   src:
     "src/shared/schema/": スクリプトと Web アプリで共有する Zod スキーマ・型定義

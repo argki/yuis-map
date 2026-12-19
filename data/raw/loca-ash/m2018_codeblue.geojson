@@ -1,0 +1,162 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "コード・ブルー(映画) ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本医科大学付属千葉北総病院",
+				"description": "◎翔陽大学附属北部病院"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.19975,
+					35.781706
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "湘南国際村センター",
+				"description": "◎翔陽大学附属北部病院記念講堂 ※国際会議場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.608261,
+					35.258842
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "成田国際空港第1ターミナル",
+				"description": "◎乱気流に巻き込まれた旅客機が緊急着陸した「成田空港」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.385122,
+					35.764353
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "SHIBUYA DININGぶん楽",
+				"description": "？写真に写っていた以前、岩田彰生と富澤未知がデートに行った居酒屋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700347,
+					35.659856
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "としまえん",
+				"description": "◎写真に写っていた以前、岩田彰生と富澤未知がデートに行った遊園地"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.647581,
+					35.743061
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Anniversary.An EBISU",
+				"description": "○岩田彰生と富澤未知の結婚式が挙げた式場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.712833,
+					35.650497
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京湾アクアラインの海ほたる",
+				"description": "◎東京湾を運行していたフェリーが濃霧のため衝突する事故が起きた「海ほたる」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.874375,
+					35.464489
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "覆面レストランデストロイヤー",
+				"description": "○冴島はるかと藤川一男の結婚式の二次会が行われたバー「めぐり愛」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.119362,
+					35.608393
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "松戸市立総合医療センター",
+				"description": "○緋山美帆子が医局長として赴任した「青南周産期医療センター」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.932464,
+					35.802836
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR京葉線南船橋駅",
+				"description": "○ドクターヘリが飛んでいた場所2 ※上空から幕張方面を撮影したもの"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.995613,
+					35.682057
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神田外語大学",
+				"description": "○藍沢耕作が赴任した「トロント医科大学」 ※後ろに見えるCNタワーはCG合成"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.042908,
+					35.6579
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,890 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "鎌倉殿の13人 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "えさし藤原の郷",
+				"description": "○北条家の屋敷(1) ※清衡の館"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.188553,
+					39.195092
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "不二聖心女子学院",
+				"description": "○源頼朝が姫の姿で馬で逃げていた草原(1) ※第2オークヒル"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.895411,
+					35.180641
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "金冠山",
+				"description": "○源頼朝が姫の姿で馬で逃げていた丘(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.834237,
+					34.974871
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "西山本門寺",
+				"description": "○源頼朝と北条政子が話をしていた林の中の石段(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.564427,
+					35.237204
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "トガイ浜",
+				"description": "○三浦義村が舟で助けに来た海岸(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.821449,
+					34.614485
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "舞磯浜",
+				"description": "○源頼朝がたどり着いた安房の海(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.922203,
+					34.655083
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "十王岩",
+				"description": "○源頼朝が幕府を開いた鎌倉市を見下ろす山(1,8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.561351,
+					35.335071
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大仏切通",
+				"description": "○中世の面影を残す大仏切り通し(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.529035,
+					35.32025
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "高徳院",
+				"description": "○鎌倉大仏(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.535717,
+					35.316824
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "由比若宮（元鶴岡八幡宮）",
+				"description": "○源頼義が石清水八幡宮の祭神を祀った神社(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.552603,
+					35.312672
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "由比ケ浜",
+				"description": "○源氏とゆかりの深い鎌倉の海(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.543742,
+					35.309142
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鶴岡八幡宮",
+				"description": "○源頼朝が創建した鶴岡八幡宮(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.556139,
+					35.32565
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鶴岡八幡宮二の鳥居",
+				"description": "○鶴岡八幡宮二の鳥居(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.552694,
+					35.319719
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "北条氏邸跡",
+				"description": "○北条義時が生まれた北条氏邸跡(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.937047,
+					35.047113
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "北條寺",
+				"description": "○北条氏ゆかりの寺(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.931489,
+					35.052035
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "守山山頂展望台",
+				"description": "○北条義時と源頼朝が出会った伊豆の国市を見下ろす山(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.93845,
+					35.045166
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小室山",
+				"description": "○源頼朝の監視役を務めた伊東一族が治めた伊東市を見下ろす山(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.131177,
+					34.939629
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "物見塚公園",
+				"description": "○伊東祐親の館があった場所にある公園(2) ※伊東祐親像がある"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.100869,
+					34.965314
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "音無神社",
+				"description": "○源頼朝と八重姫を祀る社のある音無神社(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.095639,
+					34.966803
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "北条政子産湯之井戸",
+				"description": "○北条政子産湯の井戸(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.939694,
+					35.04775
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "蛭ヶ島公園",
+				"description": "○源頼朝が配流された蛭ヶ小島(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.952331,
+					35.051686
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "園城寺(三井寺)",
+				"description": "○源氏ゆかりの園城寺(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					135.852867,
+					35.013289
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "三嶋大社",
+				"description": "○源頼朝が深く崇敬した三嶋大社(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.918956,
+					35.121656
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "香山寺",
+				"description": "○山木の館の近くにある香山寺(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.965418,
+					35.056041
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "石橋山古戦場",
+				"description": "○相模湾が一望できる急斜面にある石橋山古戦場(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.140318,
+					35.221157
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "佐奈田霊社",
+				"description": "○頼朝を守るために命を落としたという武将佐奈田与一が祭られている佐奈田霊社(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.139859,
+					35.221472
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "伊豆山神社",
+				"description": "○石橋山の戦いの時、北条政子が身を隠した伊豆山神社(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.082467,
+					35.115528
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "しとどの窟",
+				"description": "○源頼朝が隠れていた洞窟(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.07623,
+					35.163489
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "源頼朝船出の浜",
+				"description": "○源頼朝が安房に向けて船を出した浜(6) ※源頼朝開帆処の碑と源頼朝船出の浜の碑がある"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.139939,
+					35.161189
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "久里浜海岸",
+				"description": "○東京湾を渡るフェリーが見える浜(6) ※源頼朝が安房に上陸した場所は諸説あり、横須賀のフェリーの映像が紹介された"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.713615,
+					35.22488
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "源頼朝上陸地",
+				"description": "○源頼朝が安房に上陸した浜(6) ※源頼朝上陸地の碑がある"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.828652,
+					35.118175
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "矢尻の井戸（源頼朝公上陸地）",
+				"description": "○源頼朝が安房に上陸した浜(6) ※源頼朝公上陸地の碑がある"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.762265,
+					34.974713
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "玉前神社",
+				"description": "○上総広常が治めた地にある玉前神社(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.360511,
+					35.376047
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉城",
+				"description": "○千葉常胤をイメージした銅像が建てられている亥鼻公園(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.1272,
+					35.604528
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉神社",
+				"description": "○千葉家の守護神・妙見菩薩を祭った千葉神社(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.123733,
+					35.611786
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "亀ケ谷坂切通",
+				"description": "○北から鎌倉に入る亀ケ谷坂(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.550013,
+					35.330121
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "寿福寺",
+				"description": "○源義朝の屋敷があった場所に建てられた、鎌倉五山の一つ寿福寺(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.549135,
+					35.324183
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鎌倉駅",
+				"description": "○小町通りの南にある鎌倉駅(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.550406,
+					35.319114
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小町通り",
+				"description": "○観光客で賑わう小町通り(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.551628,
+					35.320142
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "岩本山",
+				"description": "○源頼朝が平家の追討軍と対峙した富士川を見渡す山(9) ※張り出し展望デッキからの風景"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.628445,
+					35.177438
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "平家越",
+				"description": "○平家軍が陣を敷いたとされる場所(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.696314,
+					35.158731
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横割八幡宮",
+				"description": "○源頼朝が打倒平家を祈願したという横割八幡宮(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.658126,
+					35.148488
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八幡神社",
+				"description": "○源義経が源頼朝と会った黄瀬川沿いにある八幡神社(9) ※境内には対面石がある"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.89225,
+					35.108494
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "佐竹寺",
+				"description": "○佐竹氏の祈願所・佐竹寺(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.504667,
+					36.526028
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "太田城跡（舞鶴城跡）",
+				"description": "○佐竹氏の居城・太田城があった場所(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.520487,
+					36.546055
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "西金砂神社",
+				"description": "○佐竹氏が立てこもった西金砂山(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.451226,
+					36.65641
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "三十三間堂",
+				"description": "○後白河法皇の離宮内に平清盛の援助によって造営された仏堂(11)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					135.771747,
+					34.988089
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "六波羅蜜寺",
+				"description": "○平家一門が拠点を置いた六波羅(11)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					135.773328,
+					34.997086
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "六道珍皇寺",
+				"description": "○平清盛が火葬されたと伝わる六道珍皇寺(11)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					135.775418,
+					34.998273
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "判官塚",
+				"description": "○比企能員を祭る、判官塚(12)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.367636,
+					36.003471
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "岩殿山 正法寺",
+				"description": "○比企一族が深く帰依した寺院(12)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.362797,
+					36.002392
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "妙本寺",
+				"description": "○比企の館があった場所(12) ※祖師堂"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.555825,
+					35.317578
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "北条義時屋敷跡",
+				"description": "○江間を治めた北条義時の屋敷があった場所(13)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.933621,
+					35.054583
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "豆塚神社",
+				"description": "○北条義時が崇敬したと伝わる豆塚神社(13)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.931694,
+					35.055565
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "最誓寺",
+				"description": "○北条義時の妻となった八重により、千鶴丸の供養のために建立されたと伝わる寺(13)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.096122,
+					34.966858
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "倶利伽羅古戦場",
+				"description": "○木曽義仲が平家軍を打ち破った倶利伽羅峠(14)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					136.819403,
+					36.661664
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "埴生護国八幡宮",
+				"description": "○木曽義仲が戦勝を祈願したと伝わる埴生護国八幡宮(14)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					136.851633,
+					36.666825
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "倶利伽羅神社",
+				"description": "○木曽義仲と巴御前が牛と共に平家軍の本陣へ攻め入る屏風絵が残る倶利伽羅神社(14)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					136.774727,
+					36.663296
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "弓の清水",
+				"description": "○木曽義仲が弓で地面を突くと清水が湧き出たと伝わる泉(14)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					137.037401,
+					36.687474
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "朝夷奈切通",
+				"description": "○鎌倉と横浜を結ぶ古道(15)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.593269,
+					35.328244
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "十二所果樹園",
+				"description": "○上総広常の館があったと伝わる場所(15)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.589493,
+					35.320613
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "梶原太刀洗水",
+				"description": "○梶原景時が太刀についた上総広常の血を洗い流したと伝わる梶原太刀洗水(15)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.585754,
+					35.324932
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "上総介塔",
+				"description": "○上総広常の供養塔(15)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.597898,
+					35.329159
+				]
+			}
+		}
+	]
+}

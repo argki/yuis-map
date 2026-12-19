@@ -1,0 +1,568 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "獣になれない私たち ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "中国飯店市ヶ谷店",
+				"description": "○深海晶たちが接待で会食したレストランの内部(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.739616,
+					35.692519
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "中国飯店三田店",
+				"description": "○深海晶たちが接待で会食したレストランの外観(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.745067,
+					35.64955
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "京成小岩駅",
+				"description": "○深海晶が会社帰りに電車を降りた駅(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.883894,
+					35.742064
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ボン・ファム",
+				"description": "○深海晶が花井京谷の母親の花井千春に会ったレストラン(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.744464,
+					35.670339
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "昭和通りの歩道橋",
+				"description": "◎深海晶が花井千春からのメッセージを見た歩道橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.764044,
+					35.667128
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大森ベルポート",
+				"description": "○九十九剣児がいた空港のロビー(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.731678,
+					35.588336
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小川町駅",
+				"description": "○深海晶がタクシーを降りて地下鉄に乗った場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.766071,
+					35.694745
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "米徳",
+				"description": "○深海晶がおにぎりを買いに行った店(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.754077,
+					35.65593
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "芝山鉄道京成成田線東成田駅（旧成田空港駅）",
+				"description": "○深海晶が最終電車に乗らなかった駅(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.387182,
+					35.769718
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アートヴィレッジ大崎セントラルタワー",
+				"description": "○勝俣が根元恒星に頭を下げたビル(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.727433,
+					35.622372
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ビル",
+				"description": "○クレハのポスターが貼ってあるビル(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.678354,
+					35.606971
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "シャルール表参道",
+				"description": "○深海晶たちがバーベキューを行ったビルの屋上(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.708099,
+					35.66409
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "酔の助神保町本店",
+				"description": "○深海晶の送別会が行われた居酒屋(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.758606,
+					35.696667
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "GOOD MORNING CAFE 錦町",
+				"description": "○深海晶と花井京谷が送別会の後に閉店まで話していたカフェ(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.760897,
+					35.693316
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○深海晶と根元恒星が話していた白楽の線路沿い(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.628903,
+					35.485029
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜聖アンデレ教会",
+				"description": "○深海晶と根元恒星が訪問した白楽の教会(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.616403,
+					35.477477
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "うさぎのしっぽ恵比寿店",
+				"description": "○長門朱里が通りかかったペットショップ「うさぎのしっぽ」(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.708766,
+					35.651825
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "エム・ベイポイント幕張",
+				"description": "？根元恒星が仕事で訪問したビルのロビー(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.0393,
+					35.652053
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "京成本線お花茶屋駅",
+				"description": "○深海晶と根元恒星が電車を降りた駅(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.840173,
+					35.747601
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "リビエラ東京",
+				"description": "○深海晶が橘呉羽から花井京谷とのことを話したイベント会場(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.705273,
+					35.731228
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "タカラ湯",
+				"description": "○深海晶が出てきた銭湯(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.794237,
+					35.75591
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿センタービル",
+				"description": "○深海晶と上野発が営業先からの帰りに歩いていたビル(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.695347,
+					35.691895
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "若狭湾沿いの海岸",
+				"description": "○花井千春が中学生の頃に堤防を歩いていた海岸(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					135.746573,
+					35.509494
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "マリンステーション小浜",
+				"description": "？花井千春が結婚する前に若狭湾を見ていた高台(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					135.755853,
+					35.537322
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "学士会館",
+				"description": "○堀田が根元恒星と話していた裁判所の前(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.758961,
+					35.693292
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "つきじ治作",
+				"description": "◎深海晶と花井京谷たちが会食した料亭(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.777283,
+					35.665064
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "赤坂インターシティAIR南側の歩道",
+				"description": "○深海晶と根元恒星が5tapに向けて歩いていたイルミネーションの歩道(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.741992,
+					35.669497
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Y.Y.G. Brewery & Beer Kitchen",
+				"description": "○根元恒星と深海晶が話していた立ち飲みバー(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.696619,
+					35.686087
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "炉端焼 喜怒哀楽",
+				"description": "○花井京谷が同僚と食事をしながら話していた食堂(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.721711,
+					35.688364
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "江ノ電沿いの道",
+				"description": "○深海晶が花井家を訪問するときに歩いた道(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.516224,
+					35.304039
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "一色ロイヤルビーチ",
+				"description": "◎深海晶が花井京谷に別れ話をした海(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.576236,
+					35.264342
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大森駅東口駅前広場",
+				"description": "○陽太が財布から金を盗もうとして警察に捕まった場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.729047,
+					35.588153
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "支那そば大陸",
+				"description": "○深海晶と陽太が入ったラーメン店(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.721814,
+					35.782661
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国道16号東大宮バイパス",
+				"description": "○根元恒星と陽太がタクシーを降りて話していた道(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.651476,
+					35.960237
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR東日本大宮総合車両センター東大宮操車場",
+				"description": "○根元恒星と陽太が歩いていた跨線橋(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.630437,
+					35.948134
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "外苑東通りの曙橋",
+				"description": "◎根元恒星が架空取引のメモを渡された場所(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.723861,
+					35.692367
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "山手通り",
+				"description": "○深海晶と花井京谷が長門朱里からのメールを見た道路(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.687731,
+					35.665514
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜シーサイドライン",
+				"description": "○根元恒星が訪問した青山税務署(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.644501,
+					35.365731
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "那須高原ビール",
+				"description": "○深海晶と根元恒星がビールを飲んでいた店(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.034783,
+					37.003075
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "那須リゾートミッシェルガーデンコート",
+				"description": "◎深海晶と根元恒星が訪問した教会(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.009475,
+					37.089886
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,232 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "逃げるは恥だが役に立つSP(2021) ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ホームズさいたま中央店",
+				"description": "○森山みくりが働くホームセンター"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.623025,
+					35.899203
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜市役所",
+				"description": "○津崎平匡が働く会社が入るビル"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.634233,
+					35.450369
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "空店舗",
+				"description": "○田中安恵の実家の八百屋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.849263,
+					35.705626
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "プラタナス産婦人科クリニックながつた",
+				"description": "○クローバー産婦人科クリニック"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.494258,
+					35.524586
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鶴見警察署前交差点",
+				"description": "○森山みくりと津崎平匡が産婦人科の帰りに月を見ていた横断歩道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.681661,
+					35.508681
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜市鶴見区役所",
+				"description": "？森山みくりと津崎平匡が婚姻届を提出した役所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.682392,
+					35.508403
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大岡川の北仲橋",
+				"description": "○森山みくりと津崎平匡が役所の帰りに話した橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.633067,
+					35.451822
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "LAST WALTZ",
+				"description": "○「バー山」の外観"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.622476,
+					35.462882
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "バーソウルカクテル青葉台",
+				"description": "○「バー山」の店内"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.515862,
+					35.542967
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "スペインクラブ茅ケ崎",
+				"description": "○土屋百合と花村伊吹が食事をしていたレストラン"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.405278,
+					35.331167
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜市立みなと赤十字病院",
+				"description": "○土屋百合が診察を受けた「横浜みらい総合病院」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.664403,
+					35.436453
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "伊勢山皇大神宮",
+				"description": "○安産祈願を行った神社"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.626369,
+					35.450531
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "familiar横浜元町店",
+				"description": "○森山みくりと津崎平匡が赤ちゃん用品を買いに行った店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.650414,
+					35.441194
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "さくらみらい橋",
+				"description": "○津崎平匡がトイレットペーパーをどこで買うか迷っていた歩道橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.633392,
+					35.450158
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "塩浦海水浴場前の公園",
+				"description": "○森山みくりがメッセージを見ていた海沿いの公園 ※津崎平匡が森山みくりを道路から見た海沿いの公園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.918128,
+					34.908861
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "南房千倉大橋",
+				"description": "○森山みくりが津崎平匡と海を挟んで電話で話していた橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.942763,
+					34.923439
+				]
+			}
+		}
+	]
+}

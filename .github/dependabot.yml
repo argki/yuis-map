@@ -18,17 +18,17 @@ updates:
       - "dependencies"
       - "github-actions"
 
-  # アプリ実装で package.json を導入したら、以下のコメントを解除して有効化する
-  # - package-ecosystem: "npm"
-  #   directory: "/"
-  #   schedule:
-  #     interval: "weekly"
-  #     day: "monday"
-  #     time: "09:00"
-  #     timezone: "Asia/Tokyo"
-  #   open-pull-requests-limit: 10
-  #   commit-message:
-  #     prefix: "build"
-  #   labels:
-  #     - "dependencies"
-  #     - "npm"
+  # Node.js / TypeScript の依存パッケージを毎週最新安定版へ追従させる
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "build"
+    labels:
+      - "dependencies"
+      - "npm"

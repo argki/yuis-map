@@ -1,10 +1,469 @@
 原本データアーカイブ概要:
-  目的: >-
-    エクスポート元の外部サーバー（loca.ash.jp 等）が将来サービス終了した場合にも
-    ロケ地データを永続的に保全・再変換できるよう、未加工のエクスポートファイル（KML / KMZ 等）を保管する。
+  目的: エクスポート元の外部サーバー（loca.ash.jp 等）が将来サービス終了した場合にもロケ地データを永続的に保全・再変換できるよう、未加工のエクスポートファイル（GeoJSON / KML / GPX / KMZ 等）を保管する。
   格納ルール:
     - 全国ロケ地ガイド（https://loca.ash.jp/cast/argkyuix.htm）由来のファイルは `data/raw/loca-ash/` へ未加工のまま格納する。
     - 将来別の情報ソースを追加する場合は `data/raw/<source-id>/` ディレクトリを新設してソース単位で分離する。
     - ファイル追加・更新時は下記の「保管ファイル一覧」へ取得元URL・取得日・備考を記録する。
-
-保管ファイル一覧: []
+保管ファイル一覧:
+  - ソースID: loca-ash
+    作品ID: d200507_dragon
+    作品タイトル: ドラゴン桜(2005)
+    作品種別: ドラマ
+    制作年: 2005年07月
+    ファイルパス: data/raw/loca-ash/d200507_dragon.geojson
+    形式: geojson
+    地点数: 28
+    ファイルサイズ: 7853
+    SHA256: dc9dc390b0237bafda62e30d2828663301f4e544b2cc128bb8d9b53039fb04d5
+    取得元ページURL: https://loca.ash.jp/info/2005/d200507_dragon.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d200507_dragon
+    取得日時: 2026-12-19T17:17:03.124Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d200604_gal
+    作品タイトル: ギャルサー
+    作品種別: ドラマ
+    制作年: 2006年04月
+    ファイルパス: data/raw/loca-ash/d200604_gal.geojson
+    形式: geojson
+    地点数: 60
+    ファイルサイズ: 17668
+    SHA256: bdb27bdd066c510ae5f2323fcd0359f4662736b9c5516f48fccbe60ce8849691
+    取得元ページURL: https://loca.ash.jp/info/2006/d200604_gal.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d200604_gal
+    取得日時: 2026-12-19T17:16:57.236Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d200607_boss
+    作品タイトル: マイ☆ボス マイ☆ヒーロー
+    作品種別: ドラマ
+    制作年: 2006年07月
+    ファイルパス: data/raw/loca-ash/d200607_boss.geojson
+    形式: geojson
+    地点数: 49
+    ファイルサイズ: 14503
+    SHA256: 2637ed4728472e9c632bd9f7033c0ed1b1178fe66181f492d708d174f12cf0e3
+    取得元ページURL: https://loca.ash.jp/info/2006/d200607_boss.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d200607_boss
+    取得日時: 2026-12-19T17:16:51.301Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d200707_papamusume
+    作品タイトル: パパとムスメの7日間
+    作品種別: ドラマ
+    制作年: 2007年07月
+    ファイルパス: data/raw/loca-ash/d200707_papamusume.geojson
+    形式: geojson
+    地点数: 33
+    ファイルサイズ: 9816
+    SHA256: 7d1c0d550a18fdef263df1619a9180b775380b0afe54d6a680939f1dc8efaada
+    取得元ページURL: https://loca.ash.jp/info/2007/d200707_papamusume.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d200707_papamusume
+    取得日時: 2026-12-19T17:16:45.509Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d200807_codeblue
+    作品タイトル: コード・ブルー
+    作品種別: ドラマ
+    制作年: 2008年07月
+    ファイルパス: data/raw/loca-ash/d200807_codeblue.geojson
+    形式: geojson
+    地点数: 20
+    ファイルサイズ: 5747
+    SHA256: 493beabc82a9bbd7f59634a71ded480159bbe90dcb09eaed4d7f76d86324c1c9
+    取得元ページURL: https://loca.ash.jp/info/2008/d200807_codeblue.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d200807_codeblue
+    取得日時: 2026-12-19T17:16:39.637Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d200904_smile09
+    作品タイトル: スマイル
+    作品種別: ドラマ
+    制作年: 2009年04月
+    ファイルパス: data/raw/loca-ash/d200904_smile09.geojson
+    形式: geojson
+    地点数: 111
+    ファイルサイズ: 32158
+    SHA256: dbdd78c0ec0642897a2353baf19fae5f0e79223979712b79e7f48d5652b25ae7
+    取得元ページURL: https://loca.ash.jp/info/2009/d200904_smile09.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d200904_smile09
+    取得日時: 2026-12-19T17:16:33.806Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201001_codeblue
+    作品タイトル: コード・ブルー2
+    作品種別: ドラマ
+    制作年: 2010年01月
+    ファイルパス: data/raw/loca-ash/d201001_codeblue.geojson
+    形式: geojson
+    地点数: 29
+    ファイルサイズ: 8275
+    SHA256: 7fe669d702e97caa746ffb892b05f0a10434b4772bfc882803899a900c8aa3f4
+    取得元ページURL: https://loca.ash.jp/info/2010/d201001_codeblue.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201001_codeblue
+    取得日時: 2026-12-19T17:16:27.978Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201107_zenkaigirl
+    作品タイトル: 全開ガール
+    作品種別: ドラマ
+    制作年: 2011年07月
+    ファイルパス: data/raw/loca-ash/d201107_zenkaigirl.geojson
+    形式: geojson
+    地点数: 72
+    ファイルサイズ: 21313
+    SHA256: bdc9605420e3d78551f860596ead0bdd13dcf60b3b721fbe08e60590ae8b5ad2
+    取得元ページURL: https://loca.ash.jp/info/2011/d201107_zenkaigirl.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201107_zenkaigirl
+    取得日時: 2026-12-19T17:16:22.112Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201204_legalhigh
+    作品タイトル: リーガル・ハイ
+    作品種別: ドラマ
+    制作年: 2012年04月
+    ファイルパス: data/raw/loca-ash/d201204_legalhigh.geojson
+    形式: geojson
+    地点数: 59
+    ファイルサイズ: 16524
+    SHA256: 907fb91632b6b501ca457efccb334b795b9e616b90558d36802779915d76f886
+    取得元ページURL: https://loca.ash.jp/info/2012/d201204_legalhigh.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201204_legalhigh
+    取得日時: 2026-12-19T17:16:16.302Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201304_soratobu
+    作品タイトル: 空飛ぶ広報室
+    作品種別: ドラマ
+    制作年: 2013年04月
+    ファイルパス: data/raw/loca-ash/d201304_soratobu.geojson
+    形式: geojson
+    地点数: 54
+    ファイルサイズ: 15273
+    SHA256: 54ba316bcb97a61a51c91250dadaf24452783ac858f6a74e56e17674138eb61a
+    取得元ページURL: https://loca.ash.jp/info/2013/d201304_soratobu.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201304_soratobu
+    取得日時: 2026-12-19T17:16:10.338Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201310_legalhigh
+    作品タイトル: リーガルハイ2
+    作品種別: ドラマ
+    制作年: 2013年10月
+    ファイルパス: data/raw/loca-ash/d201310_legalhigh.geojson
+    形式: geojson
+    地点数: 46
+    ファイルサイズ: 12691
+    SHA256: dfe1cfad1b71a9e0c5e4337a60760328d1c9cba52bdf3ae38162d59d4d7e8ffb
+    取得元ページURL: https://loca.ash.jp/info/2013/d201310_legalhigh.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201310_legalhigh
+    取得日時: 2026-12-19T17:16:04.368Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201401_ssaigo
+    作品タイトル: S-最後の警官
+    作品種別: ドラマ
+    制作年: 2014年01月
+    ファイルパス: data/raw/loca-ash/d201401_ssaigo.geojson
+    形式: geojson
+    地点数: 35
+    ファイルサイズ: 9957
+    SHA256: 4ce3d99baf077b07955b2c0994ef2e9cefd4eeecd8ad20e83eaf348021a19079
+    取得元ページURL: https://loca.ash.jp/info/2014/d201401_ssaigo.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201401_ssaigo
+    取得日時: 2026-12-19T17:15:58.627Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201510_okitegami
+    作品タイトル: 掟上今日子の備忘録
+    作品種別: ドラマ
+    制作年: 2015年10月
+    ファイルパス: data/raw/loca-ash/d201510_okitegami.geojson
+    形式: geojson
+    地点数: 45
+    ファイルサイズ: 12956
+    SHA256: 1d344ff7254e34a608251cfff28fa641e64661a821431dc8a32e968bd1ce5eb6
+    取得元ページURL: https://loca.ash.jp/info/2015/d201510_okitegami.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201510_okitegami
+    取得日時: 2026-12-19T17:15:52.951Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201610_nigehaji
+    作品タイトル: 逃げるは恥だが役に立つ
+    作品種別: ドラマ
+    制作年: 2016年10月
+    ファイルパス: data/raw/loca-ash/d201610_nigehaji.geojson
+    形式: geojson
+    地点数: 74
+    ファイルサイズ: 21661
+    SHA256: 671979148108afb87531d7626ffed5cdea19c7dc1b9a6753a81e2290b78ddc65
+    取得元ページURL: https://loca.ash.jp/info/2016/d201610_nigehaji.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201610_nigehaji
+    取得日時: 2026-12-19T17:13:13.796Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201707_codeblue
+    作品タイトル: コード・ブルー3
+    作品種別: ドラマ
+    制作年: 2017年07月
+    ファイルパス: data/raw/loca-ash/d201707_codeblue.geojson
+    形式: geojson
+    地点数: 27
+    ファイルサイズ: 8657
+    SHA256: 85e80a11ca5a248dc2a9a844ff73ecfdd12adcfb0e75d5c1dce476ad66794af2
+    取得元ページURL: https://loca.ash.jp/info/2017/d201707_codeblue.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201707_codeblue
+    取得日時: 2026-12-19T17:15:47.528Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d201810_kemonare
+    作品タイトル: 獣になれない私たち
+    作品種別: ドラマ
+    制作年: 2018年10月
+    ファイルパス: data/raw/loca-ash/d201810_kemonare.geojson
+    形式: geojson
+    地点数: 40
+    ファイルサイズ: 11569
+    SHA256: cf756925ba132d3a6abf47f546a3d8ea3b40acbc828fbc5402160746617de084
+    取得元ページURL: https://loca.ash.jp/info/2018/d201810_kemonare.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d201810_kemonare
+    取得日時: 2026-12-19T17:15:41.731Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d202008_oyabaka
+    作品タイトル: 親バカ青春白書
+    作品種別: ドラマ
+    制作年: 2020年08月
+    ファイルパス: data/raw/loca-ash/d202008_oyabaka.geojson
+    形式: geojson
+    地点数: 22
+    ファイルサイズ: 6012
+    SHA256: 1e4328d7113f29be84a710acb877e9338434a126db0db0aa3e926e8a60e194c9
+    取得元ページURL: https://loca.ash.jp/info/2020/d202008_oyabaka.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d202008_oyabaka
+    取得日時: 2026-12-19T17:15:35.861Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d202104_dragon
+    作品タイトル: ドラゴン桜(2021)
+    作品種別: ドラマ
+    制作年: 2021年04月
+    ファイルパス: data/raw/loca-ash/d202104_dragon.geojson
+    形式: geojson
+    地点数: 22
+    ファイルサイズ: 6176
+    SHA256: 933cbd372eff1a9fa1a8fa05c60cd47b8c9b1b2fe677ea7830ae510dde6c4908
+    取得元ページURL: https://loca.ash.jp/info/2021/d202104_dragon.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d202104_dragon
+    取得日時: 2026-12-19T17:15:29.930Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: d202304_kyojo0
+    作品タイトル: 教場0
+    作品種別: ドラマ
+    制作年: 2023年04月
+    ファイルパス: data/raw/loca-ash/d202304_kyojo0.geojson
+    形式: geojson
+    地点数: 24
+    ファイルサイズ: 6459
+    SHA256: 6e0bedb76912b69556c8db5f97fade092721cbc3b881c234d0bd2e9aac01d642
+    取得元ページURL: https://loca.ash.jp/info/2023/d202304_kyojo0.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=d202304_kyojo0
+    取得日時: 2026-12-19T17:15:24.050Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: e2009_codeblue
+    作品タイトル: コード・ブルーSP(2009)
+    作品種別: スペシャルドラマ
+    制作年: 2009年
+    ファイルパス: data/raw/loca-ash/e2009_codeblue.geojson
+    形式: geojson
+    地点数: 4
+    ファイルサイズ: 1314
+    SHA256: fee502c5bd9fce278a74fd0fc388d26634deabd1ba5dca9e0ccba91e91c314fc
+    取得元ページURL: https://loca.ash.jp/info/2009/e2009_codeblue.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=e2009_codeblue
+    取得日時: 2026-12-19T17:15:18.359Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: e2011_ranma
+    作品タイトル: らんま1/2
+    作品種別: スペシャルドラマ
+    制作年: 2011年
+    ファイルパス: data/raw/loca-ash/e2011_ranma.geojson
+    形式: geojson
+    地点数: 7
+    ファイルサイズ: 2020
+    SHA256: 26635dab205f21ec90ce525c52f6636ad8a1c4a24b6c416836ae5109a4231540
+    取得元ページURL: https://loca.ash.jp/info/2011/e2011_ranma.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=e2011_ranma
+    取得日時: 2026-12-19T17:15:12.609Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: e2012_yukai
+    作品タイトル: もう誘拐なんてしない
+    作品種別: スペシャルドラマ
+    制作年: 2012年
+    ファイルパス: data/raw/loca-ash/e2012_yukai.geojson
+    形式: geojson
+    地点数: 15
+    ファイルサイズ: 4196
+    SHA256: 7afb560af8aef3535c9ccb6a853be0d5ab19dfd71345f73604a257a106341bc5
+    取得元ページURL: https://loca.ash.jp/info/2012/e2012_yukai.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=e2012_yukai
+    取得日時: 2026-12-19T17:15:06.914Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: e2013_legalhigh
+    作品タイトル: リーガル・ハイSP
+    作品種別: スペシャルドラマ
+    制作年: 2013年
+    ファイルパス: data/raw/loca-ash/e2013_legalhigh.geojson
+    形式: geojson
+    地点数: 8
+    ファイルサイズ: 2480
+    SHA256: c038ffe808bc69c413660d4bf74790798aeb19d08bb173d2b48b7723968acd40
+    取得元ページURL: https://loca.ash.jp/info/2013/e2013_legalhigh.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=e2013_legalhigh
+    取得日時: 2026-12-19T17:15:01.128Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: e2014_legalhigh
+    作品タイトル: リーガルハイSP(2014)
+    作品種別: スペシャルドラマ
+    制作年: 2014年
+    ファイルパス: data/raw/loca-ash/e2014_legalhigh.geojson
+    形式: geojson
+    地点数: 12
+    ファイルサイズ: 3455
+    SHA256: 30a4f177c950e1971219e28af188e07c4a5fedd7e2d5bab4e529c6317ae1ffba
+    取得元ページURL: https://loca.ash.jp/info/2014/e2014_legalhigh.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=e2014_legalhigh
+    取得日時: 2026-12-19T17:14:55.413Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: e2017_kizuna
+    作品タイトル: 絆～走れ奇跡の子馬
+    作品種別: スペシャルドラマ
+    制作年: 2017年
+    ファイルパス: data/raw/loca-ash/e2017_kizuna.geojson
+    形式: geojson
+    地点数: 8
+    ファイルサイズ: 2331
+    SHA256: b3f046226e9b0ad37ba5a9bcc38aae2e8b61206ff2c5d5aa1731e25ce85e4927
+    取得元ページURL: https://loca.ash.jp/info/2017/e2017_kizuna.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=e2017_kizuna
+    取得日時: 2026-12-19T17:14:49.665Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: e2018_codeblue
+    作品タイトル: コード・ブルーSP(2018)
+    作品種別: スペシャルドラマ
+    制作年: 2018年
+    ファイルパス: data/raw/loca-ash/e2018_codeblue.geojson
+    形式: geojson
+    地点数: 4
+    ファイルサイズ: 1201
+    SHA256: 904582dabf0e4042f3a5216ff81c9dd0f22a2d82acc0a92a94792b56da12a301
+    取得元ページURL: https://loca.ash.jp/info/2018/e2018_codeblue.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=e2018_codeblue
+    取得日時: 2026-12-19T17:14:44.143Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: e2021_nigehaji
+    作品タイトル: 逃げるは恥だが役に立つSP(2021)
+    作品種別: スペシャルドラマ
+    制作年: 2021年
+    ファイルパス: data/raw/loca-ash/e2021_nigehaji.geojson
+    形式: geojson
+    地点数: 16
+    ファイルサイズ: 4695
+    SHA256: 40d8de2bc249652d2b321e9e81056d41104147884da03de2ae464489fdbc17bc
+    取得元ページURL: https://loca.ash.jp/info/2021/e2021_nigehaji.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=e2021_nigehaji
+    取得日時: 2026-12-19T17:14:38.252Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: m2007_koizora
+    作品タイトル: 恋空(映画)
+    作品種別: 映画
+    制作年: 2007年
+    ファイルパス: data/raw/loca-ash/m2007_koizora.geojson
+    形式: geojson
+    地点数: 23
+    ファイルサイズ: 6650
+    SHA256: 24fe3fd56ec5a9966ece7f89b8c12e6b89857c7539bb2ba5b7449efa666f25c8
+    取得元ページURL: https://loca.ash.jp/info/2007/m2007_koizora.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=m2007_koizora
+    取得日時: 2026-12-19T17:14:32.451Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: m2008_furefure
+    作品タイトル: フレフレ少女
+    作品種別: 映画
+    制作年: 2008年
+    ファイルパス: data/raw/loca-ash/m2008_furefure.geojson
+    形式: geojson
+    地点数: 12
+    ファイルサイズ: 3617
+    SHA256: 0fca1aedebe03a4e1902239463215c00cf9e2a0a0ff4b789d3d05db0aa018a47
+    取得元ページURL: https://loca.ash.jp/info/2008/m2008_furefure.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=m2008_furefure
+    取得日時: 2026-12-19T17:14:26.748Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: m2015_kuchibiru
+    作品タイトル: くちびるに歌を
+    作品種別: 映画
+    制作年: 2015年
+    ファイルパス: data/raw/loca-ash/m2015_kuchibiru.geojson
+    形式: geojson
+    地点数: 20
+    ファイルサイズ: 6174
+    SHA256: 8d481615f5d3d54549d6f68ebc587c8a68a4edbb227212341ed57f6e310e4294
+    取得元ページURL: https://loca.ash.jp/info/2015/m2015_kuchibiru.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=m2015_kuchibiru
+    取得日時: 2026-12-19T17:14:20.848Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: m2018_codeblue
+    作品タイトル: コード・ブルー(映画)
+    作品種別: 映画
+    制作年: 2018年
+    ファイルパス: data/raw/loca-ash/m2018_codeblue.geojson
+    形式: geojson
+    地点数: 11
+    ファイルサイズ: 3534
+    SHA256: b66c4524ec5e017e121706c3c7c90dcb5a1e0155eed1f2ea31fa68cfa8c6f921
+    取得元ページURL: https://loca.ash.jp/info/2018/m2018_codeblue.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=m2018_codeblue
+    取得日時: 2026-12-19T17:14:15.097Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: s2006_digimon
+    作品タイトル: デジモンセイバーズ
+    作品種別: 特撮・アニメ
+    制作年: 2006年
+    ファイルパス: data/raw/loca-ash/s2006_digimon.geojson
+    形式: geojson
+    地点数: 3
+    ファイルサイズ: 990
+    SHA256: a29eeca2a1bbd328a963aa7cbf4807621e014eed4f8126faadd2ae0c63a009be
+    取得元ページURL: https://loca.ash.jp/info/2006/s2006_digimon.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=s2006_digimon
+    取得日時: 2026-12-19T17:14:09.209Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
+  - ソースID: loca-ash
+    作品ID: t2022_kamakura
+    作品タイトル: 鎌倉殿の13人
+    作品種別: 大河ドラマ
+    制作年: 2022年
+    ファイルパス: data/raw/loca-ash/t2022_kamakura.geojson
+    形式: geojson
+    地点数: 63
+    ファイルサイズ: 17472
+    SHA256: a3fa739a721b1d21f5126d8942f1371ded5572a446876a26bb3378fd967ead6d
+    取得元ページURL: https://loca.ash.jp/info/2022/t2022_kamakura.htm
+    ロケ地マップURL: https://loca.ash.jp/cgi/locamap.cgi?id=t2022_kamakura
+    取得日時: 2026-12-19T17:14:03.280Z
+    備考: "ASH地図公式エクスポート（形式: geojson, スタイル: with）"
