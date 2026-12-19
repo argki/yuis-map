@@ -1,0 +1,79 @@
+設計領域: 原本データ保管および再利用可能データ変換スクリプト設計
+作成日: "2026-12-20"
+準拠ルール:
+  - .agents/rules-yml/scripts-and-automation.yml
+  - .agents/rules-yml/coding-and-tech-policy.yml
+  - .agents/rules-yml/command-and-environment.yml
+
+原本データ保管フォルダと運用設計:
+  格納フォルダ:
+    全国ロケ地ガイド用: data/raw/loca-ash/
+    将来ソース用拡張規約: "data/raw/<source-id>/（例: data/raw/manual/, data/raw/official/）"
+    原本管理台帳: data/raw/index.yml
+  サービス終了対策の運用手順:
+    1: "https://loca.ash.jp/cast/argkyuix.htm から辿れるロケ地マップより KML または KMZ ファイルをエクスポートする。"
+    2: "エクスポートした未加工ファイルをそのまま data/raw/loca-ash/ へ配置する（複数ファイル可）。"
+    3: "data/raw/index.yml にファイル名・取得元URL・取得日・作品情報メモを追記する。"
+    4: "npm run data:import を実行し、data/spots/ 配下の YAML を更新する（手動補完分は data/overrides/ から自動マージ保持）。"
+    5: "npm run data:validate でスキーマ・座標・整合性を検証し、差分を確認してコミットする。"
+
+再利用可能スクリプト構成（scripts/）:
+  台帳ファイル:
+    パス: scripts/catalog.yml
+    役割: 全再利用可能スクリプトの名称・概要・主要引数・npm script 名を一元管理し、車輪の再発明を防ぐ。
+  スクリプト1_マップデータ変換CLI:
+    ファイルパス: scripts/import-map-data.ts
+    npmコマンド: "npm run data:import"
+    対応入力形式:
+      - ".kml（UTF-8 / Shift_JIS 自動判別または明示指定）"
+      - ".kmz（fflate で ZIP 解凍し内部の .kml を自動抽出）"
+      - "ディレクトリ指定による複数ファイル一括取り込み"
+    CLI引数仕様:
+      "--source <source-id>": "変換アダプタ種別（デフォルト: loca-ash）"
+      "--input <path>": "入力ファイルまたはフォルダ（デフォルト: data/raw/loca-ash）"
+      "--output <path>": "出力先 YAML（デフォルト: data/spots/spots.yml）"
+      "--works <path>": "作品マスタ YAML（デフォルト: data/spots/works.yml）"
+      "--overrides <path>": "手動オーバーライド YAML（デフォルト: data/overrides/spot-overrides.yml）"
+      "--dry-run": "ファイル書き込みを行わず変換件数・差分サマリー・警告のみ表示"
+      "--help": "使用方法と引数一覧を表示"
+    内部処理パイプライン:
+      1_入力収集と展開: 指定パスから KML/KMZ を決定論的ソート順で収集し、KMZ はメモリ上で解凍して XML 文字列を取得する。
+      2_XMLパース: fast-xml-parser で Document / Folder / Placemark 階層を解析する（Folder 名に作品名や区分が入る場合はコンテキスト継承）。
+      3_座標変換と検証: "`<Point><coordinates>` の「経度,緯度[,高度]」を `{ 緯度, 経度 }` へ正しく反転変換し、異常座標は警告出力してスキップまたはエラー報告する。"
+      4_説明文クレンジングとURL抽出: HTML タグを安全に除去して改行を整え、`<a href>` から参照 URL を出典情報へ抽出する。
+      5_構造化属性の自動推定:
+        営業状態推定: "説明文や名称内のキーワード（例: 閉店、閉業、営業終了、休業中、解体、取り壊し、跡地、現存せず、公園・神社・駅等）から初期ステータスを自動判定する。"
+        作品・時期推定: "ファイル名、Folder 名、説明文内の作品名パターンや西暦（例: 2016年等）を works.yml のタイトル・別名辞書と照合し、登場作品一覧へ構造化する。"
+      6_重複統合と決定論的ID生成: 同一座標（近接閾値内）かつ同一名称のスポットを 1 スポットへ統合し、登場作品一覧・出典一覧をマージする。
+      7_オーバーライド非破壊マージ: "data/overrides/spot-overrides.yml の該当 スポットID の手動編集値（営業状態・補足メモ・住所・タグ等）を優先適用する。"
+      8_検証と安定出力: Zod スキーマ検証を通したうえで、スポットID 順にソートして yaml パッケージで整形出力する（冪等性保証）。
+
+  スクリプト2_スポットデータ検証CLI:
+    ファイルパス: scripts/validate-spots.ts
+    npmコマンド: "npm run data:validate"
+    検証項目:
+      - "works.yml / spots.yml / spot-overrides.yml の Zod スキーマ厳格検証"
+      - "スポットID・作品ID の一意性および参照整合性チェック"
+      - "座標の妥当性（数値・範囲・日本国外の異常値警告）"
+      - "近接座標（例: 20m 以内）の潜在重複スポット警告"
+      - "参照 URL のスキーム安全性（http/https のみ許可）"
+
+  スクリプト3_ビルド用インデックス生成CLI:
+    ファイルパス: scripts/build-spot-index.ts
+    npmコマンド: "npm run data:build（vite build 前の prebuild フックで自動実行）"
+    処理内容:
+      - "data/spots/ 配下の YAML を読み込み、validate 済みのデータから軽量なクライアント用 JSON を生成する。"
+      - "NFKC 正規化・小文字化・ひらがな統一済みの検索インデックス用文字列を生成する。"
+      - "フィルタ UI 用の作品一覧・年代一覧・営業状態一覧・件数サマリーを事前集計する。"
+
+アダプタ分離による将来ソース拡張設計:
+  共通インターフェース: "scripts/adapters/types.ts（RawSpotRecord / MapSourceAdapter）"
+  拡張手順: >-
+    loca.ash.jp 以外のデータソース（例: CSV、GeoJSON、別サイトエクスポート）を追加する場合は、
+    `scripts/adapters/<新ソースID>/` を新規追加して `scripts/import-map-data.ts` のレジストリに登録するだけで、
+    クレンジング・重複統合・オーバーライドマージ・Zod 検証・YAML 出力パイプラインをそのまま再利用できる。
+
+テストおよび品質保証:
+  単体テスト（Vitest）:
+    - サンプル KML / KMZ フィクスチャを使った変換結果のスナップショット＆アサーションテスト
+    - 経度・緯度順序変換、HTML サニタイズ、閉店キーワード推定、複数作品マージ、オーバーライド優先適用、冪等性（2回実行で完全一致）の検証

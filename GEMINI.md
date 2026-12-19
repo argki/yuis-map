@@ -15,6 +15,7 @@
 | 開発工程の順序・判断確認・進捗管理・完了出力・エビデンス | `.agents/rules-yml/workflow-and-interaction.yml` |
 | 技術選定・UI/CSS・ライブラリ版確認・コメント・フォーマッタ | `.agents/rules-yml/coding-and-tech-policy.yml` |
 | コマンド実行・軽量仮想環境・失敗記録の参照と追記 | `.agents/rules-yml/command-and-environment.yml` |
+| 再利用可能スクリプトの設計・配置・運用・台帳管理 | `.agents/rules-yml/scripts-and-automation.yml` |
 | コミット・PR・ブランチ名・Dependabot・自動マージ | `.agents/rules-yml/git-and-github-rules.yml` |
 | コマンド実行時の過去の失敗記録と解決策 | `.agents/knowledge/command-failures.yml` |
 
@@ -42,3 +43,4 @@
 4. **時間のかかる作業と進捗管理**: 実装後の動作確認で時間がかかる可能性がある場合は事前に実行可否を確認する。時間がかかる作業全般は、着手前に `work/tasks/` 配下へ作業一覧 YAML を作成して進捗を追えるようにする。
 5. **コマンド実行の安全化**: ホスト環境を汚さない軽量仮想環境を使用し、実行前に `.agents/knowledge/command-failures.yml` を参照する。失敗時は原因と解決策を同ファイルへ追記する。
 6. **成果物とエビデンス**: 調査結果（`docs/research/`）と設計資料（`docs/design/`）は分かりやすい日本語キーの構造化 YAML で適切に分割保存する。動作確認結果・エビデンスは `work/` 配下に保存し、PR メッセージ作成と同時に添付用 ZIP にアーカイブする。
+7. **スクリプトの再利用性**: 今後の再実行や類似作業が見込まれる処理は使い捨てにせず、`.agents/rules-yml/scripts-and-automation.yml` に従って `scripts/` 配下へ再利用可能スクリプトとして整備・台帳管理する。

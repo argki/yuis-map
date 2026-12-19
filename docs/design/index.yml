@@ -2,7 +2,38 @@
   目的: アプリケーションのアーキテクチャ、画面、データモデル、インフラ・CI/CD などの設計資料を構造化 YAML で管理する。
   記述規約参照先: .agents/rules-yml/yaml-and-token-efficiency.yml
   ファイル分割方針: >-
-    設計領域ごとに適切な単位で別ファイル（例: architecture.yml, data-model.yml, ui-components.yml, deployment.yml）に分割し、
+    設計領域ごとに適切な単位で別ファイル（例: architecture.yml, data-model-yaml.yml, ui-ux-and-search.yml, deployment-and-quality.yml）に分割し、
     本ファイルへ必ず登録する。
 
-設計資料ファイル一覧: []
+設計資料ファイル一覧:
+  - ファイルパス: docs/design/architecture.yml
+    概要: システム全体アーキテクチャ、採用技術スタック（2026年12月最新安定版）、ディレクトリ構成、自動課金ゼロ・セキュリティ方針
+    参照するタイミング:
+      - プロジェクト初期構築やパッケージ導入を行うとき
+      - 全体の責務分離やディレクトリ配置を確認するとき
+
+  - ファイルパス: docs/design/data-model-yaml.yml
+    概要: 3層データ管理（原本・正規化YAML・手動オーバーライド）、作品マスタおよび検索・フィルタ最適化済みスポットYAMLスキーマ、ビルド時JSON変換設計
+    参照するタイミング:
+      - スポットYAML・作品マスタYAML・オーバーライドYAML・Zodスキーマを実装または変更するとき
+
+  - ファイルパス: docs/design/data-pipeline-and-scripts.yml
+    概要: 原本エクスポートデータ保管フォルダ（data/raw/）の運用、KML/KMZ→YAML変換・検証・ビルド前生成の再利用可能スクリプト設計とアダプタ拡張方針
+    参照するタイミング:
+      - マップデータ変換スクリプト・検証スクリプト・ビルドインデックス生成スクリプトを実装または拡張するとき
+      - 新しい情報ソースを追加するとき
+
+  - ファイルパス: docs/design/map-and-performance.yml
+    概要: MapLibre GL JS + OpenFreeMap による日本語地図表示、WebGLネイティブクラスタリングによる全縮尺可視化とスマホ軽量化設計
+    参照するタイミング:
+      - 地図表示・クラスタリング・ピン色分け・パフォーマンス最適化を実装するとき
+
+  - ファイルパス: docs/design/ui-ux-and-search.yml
+    概要: MUI v9 によるスマホ最優先（Googleマップ風）UI/UX、ボトムシート、スマホ標準地図アプリ連携、複合フィルタ、現在地・キーワード周辺検索の設計
+    参照するタイミング:
+      - 画面レイアウト、検索バー、フィルタUI、スポット概要シート、外部アプリ遷移、Geoapify/国土地理院検索連携を実装するとき
+
+  - ファイルパス: docs/design/deployment-and-quality.yml
+    概要: GitHub Pages自動デプロイ、GitHub Actions CI、環境変数運用、Biome・TypeScript厳格設定、Vitestテスト戦略、Dependabot連携設計
+    参照するタイミング:
+      - CI/CDワークフロー、環境変数、フォーマッタ、リンター、テスト基盤を整備するとき
