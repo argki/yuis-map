@@ -18,6 +18,7 @@ import {
 import { SearchOverlay } from './features/search/SearchOverlay.js';
 import { type SheetMode, SpotBottomSheet } from './features/spot-detail/SpotBottomSheet.js';
 import type { CompiledSpot, CompiledSpotIndex } from './shared/types/spot-index.js';
+import { buildSpotIndexUrl } from './shared/utils/spot-index-url.js';
 
 /**
  * Yui's Map（新垣結衣 聖地巡礼マップ）ルートコンポーネント。
@@ -47,11 +48,11 @@ export function App() {
     [],
   );
 
-  // ビルド時事前コンパイル済みの最適化 JSON を非同期取得する
+  // ビルド時事前コンパイル済みの最適化 JSON をハッシュ付き URL で非同期取得する（Safari 等の古いキャッシュ残存を防止）
   useEffect(() => {
     const controller = new AbortController();
-    const indexUrl = `${import.meta.env.BASE_URL}generated/spots-index.json`;
-    fetch(indexUrl, { signal: controller.signal })
+    const indexUrl = buildSpotIndexUrl(import.meta.env.BASE_URL, __SPOT_INDEX_HASH__);
+    fetch(indexUrl, { signal: controller.signal, cache: 'no-cache' })
       .then(async (response) => {
         if (!response.ok) {
           throw new Error(`HTTP ${response.status}`);
