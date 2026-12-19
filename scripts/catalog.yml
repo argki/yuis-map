@@ -68,3 +68,31 @@
       - "--strict-warnings（警告あり時も非ゼロ終了コードにする）"
     実行例:
       - "npm run data:validate"
+
+  - スクリプト名: build-spot-index
+    ファイルパス: scripts/build-spot-index.ts
+    npmコマンド: npm run data:build
+    用途: >-
+      data/spots/works.yml と data/spots/spots.yml を検証して読み込み、
+      検索用正規化文字列とファセット集計を事前生成した軽量 JSON
+      （public/generated/spots-index.json）を出力する（dev / build 前に自動実行）。
+    主要引数:
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--works <path>（デフォルト: data/spots/works.yml）"
+      - "--output <path>（デフォルト: public/generated/spots-index.json）"
+    実行例:
+      - "npm run data:build"
+
+  - スクリプト名: verify-app-ui
+    ファイルパス: scripts/verify-app-ui.ts
+    npmコマンド: npm run verify:ui
+    用途: >-
+      ビルド済み dist/ をローカル起動し、Playwright 実ブラウザのスマホ縦画面（390x844）で
+      地図描画・フィルタ・検索・スポット概要・標準地図アプリ連携・現在地周辺表示を自動検証し、
+      スクリーンショットと結果 YAML を work/evidence/ へ保存する。
+    主要引数:
+      - "--url <url>（既存サーバーを対象にする場合に指定）"
+      - "--port <number>（自動起動時のポート番号、デフォルト: 4173）"
+      - "--output-dir <dir>（証跡保存先ディレクトリ）"
+    実行例:
+      - "npm run verify:ui"

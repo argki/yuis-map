@@ -1,0 +1,27 @@
+/*
+ * フレームワーク標準（MUI）だけでは制御できない最小限の例外スタイルのみ定義する。
+ * 1. MapLibre GL JS の公式スタイルシート読み込み
+ * 2. モバイルブラウザのアドレスバー伸縮に対応する 100dvh フルスクリーン地図コンテナ
+ * 3. スマホでの地図操作時の不要な画面バウンス・テキスト選択防止
+ */
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* 横スクロール可能なクイックフィルタチップのスクロールバーをモバイル向けにすっきり隠す */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
