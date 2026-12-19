@@ -1,0 +1,61 @@
+# 基本 CI チェックワークフロー
+# PR が main にマージ可能な状態かを自動判定し、Ruleset の必須ステータスチェック（ci-check）として機能する。
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci-check:
+    name: ci-check
+    runs-on: ubuntu-latest
+    steps:
+      # 最新安定版 actions/checkout@v7 でリポジトリを取得する
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v7
+
+      # すべての YAML / JSON ファイルの構文エラーを検証し、構造化ドキュメントと設定の破損を防ぐ
+      - name: YAML および JSON ファイルの構文検証
+        run: |
+          python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet pyyaml
+          python3 - <<'EOF'
+          import json
+          import pathlib
+          import sys
+          import yaml
+
+          root = pathlib.Path(".")
+          errors = []
+
+          for path in sorted(root.rglob("*")):
+              if not path.is_file():
+                  continue
+              if ".git" in path.parts or "node_modules" in path.parts or "work" in path.parts:
+                  continue
+
+              suffix = path.suffix.lower()
+              try:
+                  text = path.read_text(encoding="utf-8")
+                  if suffix in (".yml", ".yaml"):
+                      yaml.safe_load(text)
+                  elif suffix == ".json":
+                      json.loads(text)
+              except Exception as exc:
+                  errors.append(f"{path}: {exc}")
+
+          if errors:
+              print("構文エラーを検出しました:", file=sys.stderr)
+              for err in errors:
+                  print(f"  - {err}", file=sys.stderr)
+              sys.exit(1)
+
+          print("すべての YAML / JSON ファイルの構文検証に成功しました。")
+          EOF

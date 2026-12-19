@@ -1,0 +1,13 @@
+# 作業進捗YAML・動作確認エビデンス・PR添付用ZIPの格納先（コミット対象外）
+work/
+
+# OS・エディタ生成ファイル
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# 環境変数・機密情報（APIキー等）
+.env
+.env.*
+!.env.example

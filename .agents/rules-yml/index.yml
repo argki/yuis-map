@@ -1,0 +1,48 @@
+目次概要:
+  説明: >-
+    yuis-map プロジェクトのルール YAML 一覧。AI エージェントはクレジット消費を抑えるため、
+    現在の作業に関係するファイルだけをこの目次から選んで読み込むこと。
+  最終更新日: "2026-12-20"
+
+ルールファイル一覧:
+  - ファイルパス: .agents/rules-yml/project-overview.yml
+    対象領域: プロジェクトの目的・背景・情報ソース・公開構成
+    読み込むタイミング:
+      - 調査・設計の着手時
+      - 機能要件や将来拡張の方針を確認したいとき
+
+  - ファイルパス: .agents/rules-yml/yaml-and-token-efficiency.yml
+    対象領域: YAML 記述規約・日本語キー設計・ファイル分割・トークン最適化
+    読み込むタイミング:
+      - YAML ファイルを新規作成または更新するとき
+      - 調査結果や設計資料の構成を決めるとき
+
+  - ファイルパス: .agents/rules-yml/workflow-and-interaction.yml
+    対象領域: 開発工程の順序制御・作業者確認・進捗管理・完了出力・エビデンスZIP化
+    読み込むタイミング:
+      - 調査・設計・実装・動作確認のいずれかを行うとき
+      - 時間のかかる作業や進捗記録が必要なとき
+
+  - ファイルパス: .agents/rules-yml/coding-and-tech-policy.yml
+    対象領域: フレームワーク選定・UI/CSS方針・ライブラリ最新版確認・コメント・フォーマッタ
+    読み込むタイミング:
+      - 技術選定・設計・実装・リファクタリング・フォーマットを行うとき
+
+  - ファイルパス: .agents/rules-yml/command-and-environment.yml
+    対象領域: 軽量仮想環境でのコマンド実行・失敗記録の参照と蓄積
+    読み込むタイミング:
+      - ターミナルコマンドを実行する前
+      - コマンド実行が失敗したとき
+
+  - ファイルパス: .agents/rules-yml/git-and-github-rules.yml
+    対象領域: コミットメッセージ・PRメッセージ・ブランチ命名・Dependabot・自動マージ
+    読み込むタイミング:
+      - コミットメッセージ・PRメッセージ・ブランチ名を提示するとき
+      - GitHub Actions や Dependabot や Ruleset を扱うとき
+
+関連ディレクトリ一覧:
+  コマンド失敗記録: .agents/knowledge/command-failures.yml
+  調査結果目次: docs/research/index.yml
+  設計資料目次: docs/design/index.yml
+  作業一時領域: work/
+  GitHub設定ガイド: .github/rulesets/setup-guide.yml

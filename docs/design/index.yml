@@ -1,0 +1,8 @@
+設計資料ディレクトリ概要:
+  目的: アプリケーションのアーキテクチャ、画面、データモデル、インフラ・CI/CD などの設計資料を構造化 YAML で管理する。
+  記述規約参照先: .agents/rules-yml/yaml-and-token-efficiency.yml
+  ファイル分割方針: >-
+    設計領域ごとに適切な単位で別ファイル（例: architecture.yml, data-model.yml, ui-components.yml, deployment.yml）に分割し、
+    本ファイルへ必ず登録する。
+
+設計資料ファイル一覧: []

@@ -1,0 +1,34 @@
+# Dependabot 設定ファイル
+# 定期的なバージョンアップおよびバグ・セキュリティアップデートの PR を自動作成する。
+# アプリケーション実装で npm 等のパッケージ管理を導入したら、該当エコシステムを追記すること。
+version: 2
+updates:
+  # GitHub Actions のバージョンを毎週最新安定版へ追従させる
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+      - "github-actions"
+
+  # アプリ実装で package.json を導入したら、以下のコメントを解除して有効化する
+  # - package-ecosystem: "npm"
+  #   directory: "/"
+  #   schedule:
+  #     interval: "weekly"
+  #     day: "monday"
+  #     time: "09:00"
+  #     timezone: "Asia/Tokyo"
+  #   open-pull-requests-limit: 10
+  #   commit-message:
+  #     prefix: "build"
+  #   labels:
+  #     - "dependencies"
+  #     - "npm"

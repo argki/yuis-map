@@ -1,0 +1,8 @@
+調査結果ディレクトリ概要:
+  目的: プロジェクトに関する技術調査・情報ソース調査・制約調査などの結果を構造化 YAML で管理する。
+  記述規約参照先: .agents/rules-yml/yaml-and-token-efficiency.yml
+  ファイル分割方針: >-
+    調査テーマごとに適切な単位で別ファイル（例: data-source-loca-ash.yml, google-maps-api.yml, framework-comparison.yml）に分割し、
+    本ファイルへ必ず登録する。
+
+調査結果ファイル一覧: []

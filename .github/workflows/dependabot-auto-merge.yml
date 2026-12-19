@@ -1,0 +1,38 @@
+# Dependabot PR 自動マージワークフロー
+# パッチ更新およびマイナー更新（セキュリティアップデート含む）に対して GitHub Auto-merge を有効化し、
+# Ruleset の必須 CI チェック（ci-check）を通過した状態であれば自動的に main へマージする。
+name: Dependabot Auto-Merge
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  pull-requests: write
+  contents: write
+
+jobs:
+  dependabot-auto-merge:
+    name: Dependabot Auto-Merge
+    runs-on: ubuntu-latest
+    # セキュリティ上の理由から Dependabot が作成した PR のみに限定する
+    if: ${{ github.actor == 'dependabot[bot]' }}
+    steps:
+      # 最新安定版 dependabot/fetch-metadata@v3 で更新種別（patch / minor / major）を取得する
+      - name: Dependabot メタデータの取得
+        id: metadata
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: "${{ secrets.GITHUB_TOKEN }}"
+
+      # 破壊的変更を含まないパッチ・マイナー更新のみ Auto-merge を有効化する
+      # メジャー更新は安全のため自動マージせず、作業者が内容を確認してマージする
+      - name: パッチ・マイナー更新の自動マージを有効化
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

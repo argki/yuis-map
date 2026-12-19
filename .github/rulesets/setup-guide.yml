@@ -1,0 +1,34 @@
+設定ガイド概要:
+  目的: >-
+    Dependabot の自動 PR 作成・必須 CI チェック通過後の自動マージを機能させるために、
+    作業者が GitHub リポジトリ画面で行う手動設定手順をまとめる。
+  対象JSONファイル: .github/rulesets/main-branch-protection.json
+
+GitHub側で必要な手動設定手順:
+  手順1_AutoMergeの有効化:
+    画面パス: Settings > General > Pull Requests
+    操作内容:
+      - 'Allow auto-merge にチェックを入れて有効化する。'
+      - 'Automatically delete head branches も有効にしておくと不要ブランチが残らず推奨。'
+
+  手順2_Dependabotセキュリティ更新の有効化:
+    画面パス: Settings > Code security（または Security > Code security and analysis）
+    操作内容:
+      - 'Dependabot alerts を有効化する。'
+      - 'Dependabot security updates を有効化する。'
+
+  手順3_Rulesetのインポート:
+    画面パス: Settings > Rules > Rulesets
+    操作内容:
+      - 'New ruleset のドロップダウンから Import a ruleset を選択する。'
+      - '.github/rulesets/main-branch-protection.json を読み込む。'
+      - '内容（対象: Default branch、CI チェック: ci-check、削除・force push 禁止、PR 必須）を確認し Create を押す。'
+    補足:
+      - '個人運用で Dependabot の PR を人手承認なしで自動マージさせるため、required_approving_review_count は 0 に設定している。'
+      - '初回は main ブランチへ初期コミットを push した後、かつ CI ワークフローが 1 回実行された後に有効にすると挙動確認しやすい。'
+      - 'もし GitHub UI のインポートで JSON の一部フィールドがエラーになる場合は、gh api repos/argki/yuis-map/rulesets --method POST --input .github/rulesets/main-branch-protection.json でも登録可能。'
+
+  手順4_GitHubPages設定_将来アプリ公開時:
+    画面パス: Settings > Pages
+    操作内容:
+      - 'Build and deployment の Source を GitHub Actions に変更する（アプリ公開ワークフロー実装時に実施）。'
