@@ -7,6 +7,7 @@ import {
   BUSINESS_STATUSES,
   type BusinessStatus,
   type DecadeBucket,
+  getBusinessStatusLabel,
   SPOT_CATEGORIES,
   type SpotCategory,
   type SpotsDocument,
@@ -68,13 +69,30 @@ export function compileSpotIndex(
     const workIdSet = new Set<string>();
     const yearSet = new Set<number>();
     const decadeSet = new Set<DecadeBucket>();
+    const nearestStation = spot.最寄り駅
+      ? {
+          name: spot.最寄り駅.駅名,
+          line: spot.最寄り駅.路線名,
+          distanceMeters: spot.最寄り駅.距離メートル,
+          walkMinutes: spot.最寄り駅.徒歩分数,
+        }
+      : null;
+
     const searchTokens: string[] = [
       spot.名称,
       ...spot.別名一覧,
       spot.所在地.都道府県 ?? '',
       spot.所在地.市区町村 ?? '',
       spot.所在地.住所 ?? '',
+      nearestStation ? nearestStation.name : '',
+      nearestStation
+        ? nearestStation.name.endsWith('駅')
+          ? nearestStation.name
+          : `${nearestStation.name}駅`
+        : '',
+      nearestStation ? nearestStation.line : '',
       spot.営業状態.ステータス,
+      getBusinessStatusLabel(spot.営業状態.ステータス),
       spot.営業状態.補足メモ ?? '',
       spot.カテゴリ,
       spot.説明,
@@ -125,6 +143,7 @@ export function compileSpotIndex(
       address: spot.所在地.住所,
       lat: spot.座標.緯度,
       lng: spot.座標.経度,
+      nearestStation,
       status: spot.営業状態.ステータス,
       statusMemo: spot.営業状態.補足メモ,
       statusCheckedAt: spot.営業状態.最終確認日,

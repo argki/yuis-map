@@ -45,6 +45,14 @@ export const BusinessStatusSchema = z.enum(BUSINESS_STATUSES);
 export type BusinessStatus = z.infer<typeof BusinessStatusSchema>;
 
 /**
+ * 営業状態ステータスの画面表示用ラベルを返す。
+ * データ上の「不明」は単体表示だと何が不明か分かりにくいため「営業状況不明」として明示する。
+ */
+export function getBusinessStatusLabel(status: BusinessStatus): string {
+  return status === '不明' ? '営業状況不明' : status;
+}
+
+/**
  * スポットの施設・ロケーション分類。
  */
 export const SPOT_CATEGORIES = [
@@ -61,6 +69,42 @@ export const SPOT_CATEGORIES = [
 
 export const SpotCategorySchema = z.enum(SPOT_CATEGORIES);
 export type SpotCategory = z.infer<typeof SpotCategorySchema>;
+
+/**
+ * スポットの最寄り駅情報（HeartRails Express API 等で事前計算・保持する）。
+ */
+export const NearestStationSchema = z.object({
+  駅名: z.string().min(1),
+  路線名: z.string().min(1),
+  距離メートル: z.number().int().min(0),
+  徒歩分数: z.number().int().min(1),
+});
+
+export type NearestStation = z.infer<typeof NearestStationSchema>;
+
+/**
+ * 距離（メートル）から標準的な徒歩所要時間（分、80m/分切り上げ・最低1分）を算出する。
+ */
+export function estimateWalkMinutes(distanceMeters: number): number {
+  return Math.max(1, Math.ceil(distanceMeters / 80));
+}
+
+/**
+ * 最寄り駅の表示用テキストを生成する。
+ * 3,000m 超は現実的な徒歩圏外のため距離表記のみとする。
+ */
+export function formatNearestStationSummary(station: {
+  readonly name: string;
+  readonly line: string;
+  readonly distanceMeters: number;
+  readonly walkMinutes: number;
+}): string {
+  const stationName = station.name.endsWith('駅') ? station.name : `${station.name}駅`;
+  if (station.distanceMeters <= 3000) {
+    return `${station.line} ${stationName}（約${station.distanceMeters}m・徒歩約${station.walkMinutes}分）`;
+  }
+  return `${station.line} ${stationName}（約${(station.distanceMeters / 1000).toFixed(1)}km）`;
+}
 
 /**
  * 外部リンクの安全性を保つため http / https のみ許可する URL スキーマ。
@@ -145,6 +189,7 @@ export const SpotRecordSchema = z.object({
     緯度: z.number().min(-90).max(90),
     経度: z.number().min(-180).max(180),
   }),
+  最寄り駅: NearestStationSchema.nullable().default(null),
   営業状態: z.object({
     ステータス: BusinessStatusSchema,
     補足メモ: z.string().min(1).nullable(),
@@ -194,6 +239,7 @@ export const SpotOverrideEntrySchema = z.object({
         .optional(),
     })
     .optional(),
+  最寄り駅: NearestStationSchema.nullable().optional(),
   カテゴリ: SpotCategorySchema.optional(),
   説明: z.string().min(1).optional(),
   検索タグ追加: z.array(z.string().min(1)).optional(),

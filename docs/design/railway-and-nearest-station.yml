@@ -1,0 +1,52 @@
+設計テーマ: OpenFreeMap線路・駅レイヤー強調および全スポット最寄り駅データ自動付与
+設計日: "2026-12-20"
+参照調査資料: docs/research/ui-status-and-railway-visibility.yml
+
+方法1_OpenFreeMap線路および駅レイヤー強調設計:
+  対象ファイル: src/features/map/mapStyle.ts
+  現状分析結果:
+    - "OpenFreeMap Liberty の鉄道レイヤー（road_major_rail, road_transit_rail, bridge_*_rail, tunnel_*_rail）は色 `#bbb`・線幅 z14=0.4px と極めて薄く、ハッチングも z14.5 未満では 0px のため視認できなかった。"
+    - "駅レイヤー（poi_transit）は `airport`/`bus`/`rail` が混在しており、大量のバス停と衝突して鉄道駅名が隠れやすく、フォントも斜体・細フチだった。"
+  スタイル強化内容:
+    鉄道路線（地上・高架）:
+      対象レイヤー: "road_major_rail, road_transit_rail, bridge_major_rail, bridge_transit_rail および各 _hatching"
+      表現: >-
+        ベース線を濃いダークネイビー/チャコール（`#334155` / transit は `#3b556e`）へ変更し、
+        線幅を z9=1.2px → z12=2.4px → z15=3.6px → z18=4.8px へ拡大。
+        ハッチングレイヤーを白の交互破線（`#ffffff`, `line-dasharray: [3.5, 3.5]`）へ変更し、
+        日本の地図で直感的に判別できる白黒交互の線路表現を実現する（`minzoom: 9`）。
+    鉄道路線（トンネル・地下）:
+      対象レイヤー: "tunnel_major_rail, tunnel_transit_rail および各 _hatching"
+      表現: "やや落ち着いたスレート色（`#64748b`）・半透明破線（`line-opacity: 0.65`）で地下鉄・トンネル区間も視認可能にする。"
+    鉄道駅専用レイヤー分離（yuis-rail-stations）:
+      手順: >-
+        既存の `poi_transit` から `class === 'rail'` を除外し、ベースマップ最上位付近へ
+        鉄道駅専用レイヤー `yuis-rail-stations`（`source: 'openmaptiles'`, `source-layer: 'poi'`,
+        `filter: ['==', ['get', 'class'], 'rail']`）を追加する。
+      視認性設定: >-
+        `minzoom: 11`、通常体または太字フォント（斜体廃止）、濃いネイビー文字（`#0f3d7a`）、
+        太い白フチ（`text-halo-width: 2.2`）、駅アイコン拡大（`icon-size: 0.9〜1.1`）、
+        高い表示優先度（`symbol-sort-key: 1`）によりバス停や一般 POI に埋もれず最寄り駅を明示する。
+
+方法3_全スポット最寄り駅データ自動付与設計:
+  データ取得元と規約準拠:
+    API: "HeartRails Express 最寄駅情報取得 API（無料・APIキー不要・商用利用可）"
+    実行タイミング: "開発・データ更新時にスクリプトで事前取得し、Webアプリ本番実行時の外部API呼び出しはゼロとする。"
+    クレジット表記: "SpotMapView.tsx の AttributionControl に `HeartRails Express` へのリンク付き帰属表記を追加する。"
+  データスキーマ拡張（src/shared/schema/spot-schema.ts）:
+    追加フィールド:
+      最寄り駅: "nullable オブジェクト（駅名, 路線名, 距離メートル, 徒歩分数）"
+    距離上限ルール: >-
+      離島や鉄道のない山間部で遠方の駅が誤表示されるのを防ぐため、直線距離 5,000m（5km）以内の駅のみを採用し、
+      それ以上離れているスポットは `null` とする。徒歩分数は 80m/分（切り上げ・最低1分）で算出する。
+  再利用可能スクリプト（scripts/enrich-nearest-stations.ts）:
+    npmコマンド: npm run data:enrich-stations
+    責務: >-
+      全スポットのうち最寄り駅未設定のスポットに対して HeartRails Express API から最寄り駅を取得し、
+      近接座標キャッシュとチェックポイント保存を用いて `data/overrides/spot-overrides.yml` へ非破壊・冪等に反映する。
+    台帳登録: "scripts/catalog.yml および package.json へ登録する。"
+  検索インデックス・UI統合:
+    検索テキスト組み込み: "`scripts/build-spot-index.ts` で「駅名」「駅名+駅」「路線名」を `searchText` へ含め、駅名入力時に外部APIなしで即座に最寄りスポットがヒットするようにする。"
+    UI表示箇所:
+      - "SearchOverlay.tsx: スポットサジェスト行に最寄り駅（例: 南大沢駅 徒歩1分）を併記する。"
+      - "SpotBottomSheet.tsx: スポット一覧および詳細画面に最寄り駅（路線名・駅名・距離・徒歩分数目安）を表示する。"

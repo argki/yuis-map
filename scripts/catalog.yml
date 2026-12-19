@@ -55,6 +55,48 @@
       - "npm run data:import -- --dry-run"
       - "npm run data:import"
 
+  - スクリプト名: enrich-spot-status
+    ファイルパス: scripts/enrich-spot-status.ts
+    npmコマンド: npm run data:enrich-status
+    用途: >-
+      data/spots/spots.yml 内で営業状態が「不明」のスポットに対し、OpenStreetMap 公式 Map API v0.6
+      （および任意で Geoapify / Overpass）による座標・名称照合、または外部調査 JSON の非破壊マージを行い、
+      特定できた営業状態を data/overrides/spot-overrides.yml へ冪等に反映する。
+    主要引数:
+      - "--provider <auto|osm-api|geoapify|overpass>（デフォルト: auto）"
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--radius <meters>（デフォルト: 130）"
+      - "--concurrency <n>（デフォルト: 3）"
+      - "--delay-ms <ms>（デフォルト: 250）"
+      - "--limit <n>（対象件数上限）"
+      - "--report <path>（未特定スポット一覧 JSON の出力先）"
+      - "--merge-json <paths>（Web調査等の結果JSONをカンマ区切り指定で非破壊マージ）"
+      - "--dry-run（ファイル更新を行わずサマリーのみ表示）"
+    実行例:
+      - "npm run data:enrich-status -- --limit 30 --dry-run"
+      - "npm run data:enrich-status -- --report work/unresolved-spots.json"
+      - "npm run data:enrich-status -- --merge-json work/web-research-batch1.json"
+
+  - スクリプト名: enrich-nearest-stations
+    ファイルパス: scripts/enrich-nearest-stations.ts
+    npmコマンド: npm run data:enrich-stations
+    用途: >-
+      data/spots/spots.yml 内の最寄り駅未設定スポットに対し、HeartRails Express API（無料・APIキー不要）で
+      最寄り駅（駅名・路線名・距離・徒歩分数）を取得し、data/overrides/spot-overrides.yml へ非破壊・冪等に保存する。
+    主要引数:
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--max-distance <m>（最寄り駅として採用する最大距離、デフォルト: 5000）"
+      - "--concurrency <n>（デフォルト: 4）"
+      - "--delay-ms <ms>（デフォルト: 120）"
+      - "--limit <n>（対象件数上限）"
+      - "--force（取得済みも再取得する）"
+      - "--dry-run（ファイル更新を行わずサマリーのみ表示）"
+    実行例:
+      - "npm run data:enrich-stations -- --limit 20 --dry-run"
+      - "npm run data:enrich-stations"
+
   - スクリプト名: validate-spots
     ファイルパス: scripts/validate-spots.ts
     npmコマンド: npm run data:validate

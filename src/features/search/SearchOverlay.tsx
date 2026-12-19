@@ -25,7 +25,8 @@ import {
   Stack,
   Typography,
 } from '@mui/material';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { getBusinessStatusLabel } from '../../shared/schema/spot-schema.js';
 import type { CompiledSpot, CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { tokenizeSearchQuery } from '../../shared/utils/search-normalize.js';
 import {
@@ -84,12 +85,28 @@ export function SearchOverlay({
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [placeSuggestions, setPlaceSuggestions] = useState<readonly PlaceSuggestion[]>([]);
   const [isSearchingPlaces, setIsSearchingPlaces] = useState(false);
+  const [hasSearchedPlaces, setHasSearchedPlaces] = useState(false);
   const [activeProvider, setActiveProvider] = useState<PlaceProviderKind>('geoapify');
   const [fallbackNotice, setFallbackNotice] = useState<string | null>(null);
+  const placeSearchAbortRef = useRef<AbortController | null>(null);
 
-  // 外部（リセットボタン等）でフィルタの keyword が変わったとき入力欄へ同期する
+  /** 進行中の外部場所検索を中断し、未検索状態へリセットする */
+  const resetPlaceSearchState = () => {
+    placeSearchAbortRef.current?.abort();
+    placeSearchAbortRef.current = null;
+    setPlaceSuggestions([]);
+    setIsSearchingPlaces(false);
+    setHasSearchedPlaces(false);
+  };
+
+  // 外部（リセットボタン等）でフィルタの keyword が変わったとき入力欄と場所検索状態を同期する
   useEffect(() => {
     setInputText(filter.keyword);
+    placeSearchAbortRef.current?.abort();
+    placeSearchAbortRef.current = null;
+    setPlaceSuggestions([]);
+    setIsSearchingPlaces(false);
+    setHasSearchedPlaces(false);
   }, [filter.keyword]);
 
   // 説明文・スポットフィルタ用キーワードは 200ms デバウンスで滑らかに反映する
@@ -104,42 +121,53 @@ export function SearchOverlay({
     };
   }, [inputText, filter.keyword, onChangeKeyword]);
 
-  // 場所検索 API（Geoapify / 国土地理院フォールバック）は 350ms デバウンス＋AbortController で無駄な通信を抑止する
+  // アンマウント時に未完了の場所検索リクエストを確実に中断する
   useEffect(() => {
+    return () => {
+      placeSearchAbortRef.current?.abort();
+    };
+  }, []);
+
+  /**
+   * 外部場所検索 API（Geoapify / 国土地理院フォールバック）は API 回数を節約するため、
+   * ユーザーが明示的に「駅・場所を検索する」操作を行ったときだけ 1 回実行する。
+   */
+  const handleTriggerPlaceSearch = () => {
     const trimmed = inputText.trim();
-    if (!dropdownOpen || trimmed.length < 2) {
-      setPlaceSuggestions([]);
-      setIsSearchingPlaces(false);
+    if (trimmed.length < 2 || isSearchingPlaces) {
       return;
     }
 
+    placeSearchAbortRef.current?.abort();
     const controller = new AbortController();
-    const timer = window.setTimeout(() => {
-      setIsSearchingPlaces(true);
-      placeSearchProvider
-        .search(trimmed, controller.signal)
-        .then((res) => {
-          setPlaceSuggestions(res.suggestions);
-          setActiveProvider(res.provider);
-          setFallbackNotice(res.fallbackNotice);
-          onPlaceProviderChange(res.provider, res.fallbackNotice);
-        })
-        .catch((error: unknown) => {
-          if (error instanceof DOMException && error.name === 'AbortError') {
-            return;
-          }
-          setPlaceSuggestions([]);
-        })
-        .finally(() => {
-          setIsSearchingPlaces(false);
-        });
-    }, 350);
+    placeSearchAbortRef.current = controller;
 
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, [inputText, dropdownOpen, placeSearchProvider, onPlaceProviderChange]);
+    setIsSearchingPlaces(true);
+    setHasSearchedPlaces(true);
+
+    placeSearchProvider
+      .search(trimmed, controller.signal)
+      .then((res) => {
+        if (controller.signal.aborted) {
+          return;
+        }
+        setPlaceSuggestions(res.suggestions);
+        setActiveProvider(res.provider);
+        setFallbackNotice(res.fallbackNotice);
+        onPlaceProviderChange(res.provider, res.fallbackNotice);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+          return;
+        }
+        setPlaceSuggestions([]);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setIsSearchingPlaces(false);
+        }
+      });
+  };
 
   // ローカル登録済みの作品候補・スポット候補を複数語 AND 条件で即時抽出する
   const localMatches = useMemo(() => {
@@ -163,13 +191,14 @@ export function SearchOverlay({
     filter.selectedStatuses.includes('閉業') &&
     filter.selectedStatuses.includes('解体・現存せず');
 
+  const trimmedInput = inputText.trim();
+  const canSearchPlaces = trimmedInput.length >= 2;
   const showDropdown =
     dropdownOpen &&
-    inputText.trim().length > 0 &&
-    (isSearchingPlaces ||
-      placeSuggestions.length > 0 ||
+    trimmedInput.length > 0 &&
+    (localMatches.matchedSpots.length > 0 ||
       localMatches.matchedWorks.length > 0 ||
-      localMatches.matchedSpots.length > 0);
+      canSearchPlaces);
 
   return (
     <ClickAwayListener onClickAway={() => setDropdownOpen(false)}>
@@ -178,18 +207,19 @@ export function SearchOverlay({
           position: 'fixed',
           top: 'calc(env(safe-area-inset-top, 0px) + 12px)',
           left: { xs: 12, sm: 16 },
-          right: { xs: 12, sm: 'auto' },
-          width: { sm: 420 },
+          right: { xs: 12, sm: 16 },
           zIndex: 1100,
           pointerEvents: 'none',
         }}
       >
-        {/* 1段目: Google マップ風の統合検索バー */}
+        {/* 1段目: Google マップ風の統合検索バー（PCでは左上にコンパクト幅 420px を維持） */}
         <Paper
           elevation={4}
           sx={{
             display: 'flex',
             alignItems: 'center',
+            width: { xs: '100%', sm: 420 },
+            maxWidth: '100%',
             px: 1,
             py: 0.5,
             borderRadius: 999,
@@ -203,6 +233,7 @@ export function SearchOverlay({
             onFocus={() => setDropdownOpen(true)}
             onChange={(event) => {
               setInputText(event.target.value);
+              resetPlaceSearchState();
               setDropdownOpen(true);
             }}
             placeholder="駅名・場所・ドラマ名・説明文を検索"
@@ -216,7 +247,7 @@ export function SearchOverlay({
               onClick={() => {
                 setInputText('');
                 onChangeKeyword('');
-                setPlaceSuggestions([]);
+                resetPlaceSearchState();
               }}
             >
               <ClearIcon fontSize="small" />
@@ -238,53 +269,53 @@ export function SearchOverlay({
           </IconButton>
         </Paper>
 
-        {/* 入力中のサジェストドロップダウン（場所周辺検索・作品・ロケ地） */}
+        {/* 入力中のサジェストドロップダウン（上: 登録ロケ地スポット・作品 / 下: 意図的操作時のみ外部場所検索） */}
         {showDropdown && (
           <Paper
             elevation={6}
             sx={{
               mt: 1,
+              width: { xs: '100%', sm: 420 },
+              maxWidth: '100%',
               maxHeight: '52dvh',
               overflowY: 'auto',
               borderRadius: 3,
               pointerEvents: 'auto',
             }}
           >
-            {/* セクション1: 場所の周辺スポット検索 */}
-            {(isSearchingPlaces || placeSuggestions.length > 0) && (
+            {/* セクション1（最優先・上段）: 登録ロケ地スポット候補 */}
+            {localMatches.matchedSpots.length > 0 && (
               <>
-                <Box
-                  sx={{
-                    px: 2,
-                    pt: 1.25,
-                    pb: 0.5,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                  }}
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ px: 2, pt: 1.25, pb: 0.5, display: 'block', fontWeight: 700 }}
                 >
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
-                    この場所の周辺スポットを表示
-                  </Typography>
-                  {isSearchingPlaces && <CircularProgress size={14} />}
-                </Box>
+                  一致する聖地スポット
+                </Typography>
                 <List dense disablePadding>
-                  {placeSuggestions.map((place) => (
+                  {localMatches.matchedSpots.map((spot) => (
                     <ListItemButton
-                      key={place.id}
+                      key={spot.id}
                       onClick={() => {
                         setDropdownOpen(false);
-                        setInputText('');
-                        onChangeKeyword('');
-                        onSelectPlace(place);
+                        onSelectSpotFromSearch(spot);
                       }}
                     >
                       <ListItemIcon sx={{ minWidth: 36 }}>
-                        <PlaceIcon color="success" fontSize="small" />
+                        <LocationOnIcon color="secondary" fontSize="small" />
                       </ListItemIcon>
                       <ListItemText
-                        primary={place.label}
-                        secondary={place.subLabel}
+                        primary={spot.name}
+                        secondary={[
+                          getBusinessStatusLabel(spot.status),
+                          spot.nearestStation
+                            ? `${spot.nearestStation.name.endsWith('駅') ? spot.nearestStation.name : `${spot.nearestStation.name}駅`}${spot.nearestStation.distanceMeters <= 3000 ? ` 徒歩約${spot.nearestStation.walkMinutes}分` : ''}`
+                            : null,
+                          spot.appearances[0]?.workTitle ?? null,
+                        ]
+                          .filter((part): part is string => Boolean(part))
+                          .join(' ・ ')}
                         slotProps={{
                           primary: { noWrap: true, sx: { fontSize: 14 } },
                           secondary: { noWrap: true, sx: { fontSize: 12 } },
@@ -293,18 +324,11 @@ export function SearchOverlay({
                     </ListItemButton>
                   ))}
                 </List>
-                <Box sx={{ px: 2, pb: 0.75 }}>
-                  <Typography variant="caption" color="text.disabled">
-                    {activeProvider === 'geoapify'
-                      ? 'Powered by Geoapify / © OpenStreetMap contributors'
-                      : (fallbackNotice ?? '住所検索モード（国土地理院）')}
-                  </Typography>
-                </Box>
-                <Divider />
+                {(localMatches.matchedWorks.length > 0 || canSearchPlaces) && <Divider />}
               </>
             )}
 
-            {/* セクション2: 作品フィルタ候補 */}
+            {/* セクション2（中段）: 作品フィルタ候補 */}
             {localMatches.matchedWorks.length > 0 && (
               <>
                 <Typography
@@ -339,58 +363,118 @@ export function SearchOverlay({
                     </ListItemButton>
                   ))}
                 </List>
-                <Divider />
+                {canSearchPlaces && <Divider />}
               </>
             )}
 
-            {/* セクション3: 登録ロケ地スポット候補 */}
-            {localMatches.matchedSpots.length > 0 && (
+            {/* セクション3（下段）: 外部場所検索（API回数節約のため明示操作時のみ実行） */}
+            {canSearchPlaces && (
               <>
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  sx={{ px: 2, pt: 1.25, pb: 0.5, display: 'block', fontWeight: 700 }}
+                <Box
+                  sx={{
+                    px: 2,
+                    pt: 1.25,
+                    pb: 0.5,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
                 >
-                  一致する聖地スポット
-                </Typography>
-                <List dense disablePadding>
-                  {localMatches.matchedSpots.map((spot) => (
-                    <ListItemButton
-                      key={spot.id}
-                      onClick={() => {
-                        setDropdownOpen(false);
-                        onSelectSpotFromSearch(spot);
-                      }}
-                    >
+                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
+                    駅名・場所から周辺スポットを探す
+                  </Typography>
+                  {isSearchingPlaces && <CircularProgress size={14} />}
+                </Box>
+
+                {!hasSearchedPlaces && (
+                  <List dense disablePadding>
+                    <ListItemButton onClick={handleTriggerPlaceSearch}>
                       <ListItemIcon sx={{ minWidth: 36 }}>
-                        <LocationOnIcon color="secondary" fontSize="small" />
+                        <PlaceIcon color="success" fontSize="small" />
                       </ListItemIcon>
                       <ListItemText
-                        primary={spot.name}
-                        secondary={`${spot.status} ・ ${spot.appearances[0]?.workTitle ?? ''}`}
+                        primary={`「${trimmedInput}」の駅・場所を検索`}
+                        secondary="スポット以外の駅名・地名から周辺を探すときに選択"
                         slotProps={{
-                          primary: { noWrap: true, sx: { fontSize: 14 } },
+                          primary: { noWrap: true, sx: { fontSize: 14, fontWeight: 600 } },
                           secondary: { noWrap: true, sx: { fontSize: 12 } },
                         }}
                       />
                     </ListItemButton>
-                  ))}
-                </List>
+                  </List>
+                )}
+
+                {hasSearchedPlaces && isSearchingPlaces && (
+                  <Box sx={{ px: 2, py: 1.25 }}>
+                    <Typography variant="body2" color="text.secondary">
+                      駅・場所を検索しています...
+                    </Typography>
+                  </Box>
+                )}
+
+                {hasSearchedPlaces && !isSearchingPlaces && placeSuggestions.length === 0 && (
+                  <Box sx={{ px: 2, py: 1.25 }}>
+                    <Typography variant="body2" color="text.secondary">
+                      「{trimmedInput}」に一致する駅・場所が見つかりませんでした。
+                    </Typography>
+                  </Box>
+                )}
+
+                {hasSearchedPlaces && !isSearchingPlaces && placeSuggestions.length > 0 && (
+                  <>
+                    <List dense disablePadding>
+                      {placeSuggestions.map((place) => (
+                        <ListItemButton
+                          key={place.id}
+                          onClick={() => {
+                            setDropdownOpen(false);
+                            setInputText('');
+                            onChangeKeyword('');
+                            onSelectPlace(place);
+                          }}
+                        >
+                          <ListItemIcon sx={{ minWidth: 36 }}>
+                            <PlaceIcon color="success" fontSize="small" />
+                          </ListItemIcon>
+                          <ListItemText
+                            primary={place.label}
+                            secondary={place.subLabel}
+                            slotProps={{
+                              primary: { noWrap: true, sx: { fontSize: 14 } },
+                              secondary: { noWrap: true, sx: { fontSize: 12 } },
+                            }}
+                          />
+                        </ListItemButton>
+                      ))}
+                    </List>
+                    <Box sx={{ px: 2, pb: 0.75 }}>
+                      <Typography variant="caption" color="text.disabled">
+                        {activeProvider === 'geoapify'
+                          ? 'Powered by Geoapify / © OpenStreetMap contributors'
+                          : (fallbackNotice ?? '住所検索モード（国土地理院）')}
+                      </Typography>
+                    </Box>
+                  </>
+                )}
               </>
             )}
           </Paper>
         )}
 
-        {/* 2段目: 横スクロールクイックフィルタチップ（スマホ親指でワンタップ切替） */}
+        {/* 2段目: クイックフィルタチップ（スマホは横スクロール、PCは幅制限を外し見切れなく表示） */}
         <Stack
           direction="row"
           spacing={1}
+          useFlexGap
           className="hide-scrollbar"
           sx={{
             mt: 1,
-            overflowX: 'auto',
             pb: 0.5,
-            pointerEvents: 'auto',
+            width: { xs: '100%', sm: 'fit-content' },
+            maxWidth: '100%',
+            flexWrap: { xs: 'nowrap', sm: 'wrap' },
+            overflowX: { xs: 'auto', sm: 'visible' },
+            pointerEvents: { xs: 'auto', sm: 'none' },
           }}
         >
           <Chip
@@ -407,16 +491,26 @@ export function SearchOverlay({
             variant={filter.origin ? 'filled' : 'outlined'}
             onClick={filter.origin ? onClearOrigin : onRequestCurrentLocation}
             onDelete={filter.origin ? onClearOrigin : undefined}
-            sx={{ bgcolor: filter.origin ? undefined : 'background.paper', boxShadow: 1 }}
+            sx={{
+              bgcolor: filter.origin ? undefined : 'background.paper',
+              boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
+            }}
           />
           <Chip
             size="small"
             icon={<StorefrontIcon />}
-            label="訪問候補のみ"
+            label="閉店・解体を除く"
             color={filter.onlyVisitable ? 'primary' : 'default'}
             variant={filter.onlyVisitable ? 'filled' : 'outlined'}
             onClick={onToggleOnlyVisitable}
-            sx={{ bgcolor: filter.onlyVisitable ? undefined : 'background.paper', boxShadow: 1 }}
+            sx={{
+              bgcolor: filter.onlyVisitable ? undefined : 'background.paper',
+              boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
+            }}
           />
           <Chip
             size="small"
@@ -425,7 +519,12 @@ export function SearchOverlay({
             color={isClosedOnlyActive ? 'primary' : 'default'}
             variant={isClosedOnlyActive ? 'filled' : 'outlined'}
             onClick={onToggleClosedOnly}
-            sx={{ bgcolor: isClosedOnlyActive ? undefined : 'background.paper', boxShadow: 1 }}
+            sx={{
+              bgcolor: isClosedOnlyActive ? undefined : 'background.paper',
+              boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
+            }}
           />
           <Chip
             size="small"
@@ -441,6 +540,8 @@ export function SearchOverlay({
             sx={{
               bgcolor: filter.selectedWorkIds.length > 0 ? undefined : 'background.paper',
               boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
             }}
           />
           <Chip
@@ -462,6 +563,8 @@ export function SearchOverlay({
                   ? undefined
                   : 'background.paper',
               boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
             }}
           />
         </Stack>
@@ -471,12 +574,16 @@ export function SearchOverlay({
           <Stack
             direction="row"
             spacing={0.75}
+            useFlexGap
             className="hide-scrollbar"
             sx={{
               mt: 0.75,
-              overflowX: 'auto',
               pb: 0.25,
-              pointerEvents: 'auto',
+              width: { xs: '100%', sm: 'fit-content' },
+              maxWidth: '100%',
+              flexWrap: { xs: 'nowrap', sm: 'wrap' },
+              overflowX: { xs: 'auto', sm: 'visible' },
+              pointerEvents: { xs: 'auto', sm: 'none' },
             }}
           >
             {RADIUS_PRESET_METERS.map((preset) => {
@@ -489,7 +596,12 @@ export function SearchOverlay({
                   color={selected ? 'secondary' : 'default'}
                   variant={selected ? 'filled' : 'outlined'}
                   onClick={() => onChangeRadius(preset.value)}
-                  sx={{ bgcolor: selected ? undefined : 'background.paper', boxShadow: 1 }}
+                  sx={{
+                    bgcolor: selected ? undefined : 'background.paper',
+                    boxShadow: 1,
+                    pointerEvents: 'auto',
+                    flexShrink: 0,
+                  }}
                 />
               );
             })}
