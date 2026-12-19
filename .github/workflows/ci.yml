@@ -81,3 +81,6 @@ jobs:
 
       - name: スポットおよび作品 YAML データの整合性検証
         run: npm run data:validate
+
+      - name: ビルド用インデックス生成および本番ビルド検証
+        run: npm run build

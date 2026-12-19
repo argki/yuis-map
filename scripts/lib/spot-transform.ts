@@ -168,7 +168,7 @@ const BUSINESS_STATUS_PRIORITY: Readonly<Record<BusinessStatus, number>> = {
 
 const DEMOLISHED_PATTERN = /解体|取り壊|取壊|跡地|現存せず|建て替え|建替え|建替|撤去|消失/;
 const CLOSED_BUSINESS_PATTERN = /閉業|廃業|閉館|閉園|閉院|閉校|営業終了|サービス終了/;
-const CLOSED_SHOP_PATTERN = /閉店/;
+const CLOSED_SHOP_PATTERN = /閉店(?!まで|後|時間|間際|前)/;
 const SUSPENDED_PATTERN = /休業中|臨時休業|休館中|改修中/;
 const STATUS_NOTE_PATTERN =
   /閉店|閉業|廃業|閉館|閉園|閉院|閉校|解体|取り壊|跡地|移転|建て替え|建替|改築|改修|休業|立入禁止|立ち入り/;

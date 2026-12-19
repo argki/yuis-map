@@ -67,6 +67,18 @@ describe('原本マップデータ変換パイプライン（GeoJSON / KML / KMZ
       statusMemo: null,
     });
 
+    // シーン説明の「閉店まで話していた」で誤って閉店扱いにならないこと
+    expect(
+      inferBusinessStatus(
+        'GOOD MORNING CAFE 錦町',
+        '深海晶と花井京谷が送別会の後に閉店まで話していたカフェ(2)',
+        [],
+      ),
+    ).toEqual({
+      status: '不明',
+      statusMemo: null,
+    });
+
     expect(inferSpotCategory('クア・アイナ渋谷宮益坂店', 'カフェ')).toBe('飲食店');
     expect(inferSpotCategory('駒沢オリンピック公園', '公園')).toBe('公園・屋外');
     expect(inferSpotCategory('日本医科大学付属千葉北総病院', '病院')).toBe('学校・病院');

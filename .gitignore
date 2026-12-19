@@ -1,10 +1,11 @@
 # 作業進捗YAML・動作確認エビデンス・PR添付用ZIPの格納先（コミット対象外）
 work/
 
-# Node.js 依存関係・ビルド出力・テストカバレッジ
+# Node.js 依存関係・ビルド出力・テストカバレッジ・ビルド時生成データ
 node_modules/
 dist/
 coverage/
+public/generated/
 
 # OS・エディタ生成ファイル
 .DS_Store

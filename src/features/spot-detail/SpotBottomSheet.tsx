@@ -1,0 +1,578 @@
+import CloseIcon from '@mui/icons-material/Close';
+import DirectionsIcon from '@mui/icons-material/Directions';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import LaunchIcon from '@mui/icons-material/Launch';
+import ListIcon from '@mui/icons-material/List';
+import MapIcon from '@mui/icons-material/Map';
+import MovieIcon from '@mui/icons-material/Movie';
+import PlaceIcon from '@mui/icons-material/Place';
+import {
+  Alert,
+  Box,
+  Button,
+  Chip,
+  Divider,
+  IconButton,
+  Link,
+  List,
+  ListItemButton,
+  ListItemText,
+  Paper,
+  Stack,
+  SwipeableDrawer,
+  Typography,
+} from '@mui/material';
+import { useState } from 'react';
+import type { BusinessStatus } from '../../shared/schema/spot-schema.js';
+import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
+import { formatDistanceLabel } from '../../shared/utils/search-normalize.js';
+import { FilterPanel } from '../filter/FilterPanel.js';
+import type { FilteredSpotItem, FilterState } from '../filter/filterSpots.js';
+import {
+  buildAppleMapsUrl,
+  buildGoogleMapsDirectionsUrl,
+  buildGoogleMapsSearchUrl,
+  isAppleMobileDevice,
+} from './externalMapLinks.js';
+
+export type SheetMode = 'closed' | 'spot' | 'list' | 'cluster' | 'filter';
+
+interface SpotBottomSheetProps {
+  readonly mode: SheetMode;
+  readonly selectedSpotItem: FilteredSpotItem | null;
+  readonly filteredItems: readonly FilteredSpotItem[];
+  readonly clusterItems: readonly FilteredSpotItem[];
+  readonly filter: FilterState;
+  readonly works: readonly CompiledWorkFacet[];
+  readonly minYear: number;
+  readonly maxYear: number;
+  readonly statusCounts: Readonly<Record<BusinessStatus, number>>;
+  readonly onChangeMode: (mode: SheetMode) => void;
+  readonly onSelectSpot: (spotId: string) => void;
+  readonly onSelectWorkFilter: (workId: string) => void;
+  readonly onUpdateFilter: (updater: (prev: FilterState) => FilterState) => void;
+  readonly onResetFilters: () => void;
+}
+
+const LIST_PAGE_SIZE = 40;
+
+function getStatusChipColor(
+  status: BusinessStatus,
+): 'success' | 'primary' | 'warning' | 'default' | 'error' {
+  switch (status) {
+    case '開店中':
+      return 'success';
+    case '常設施設・屋外':
+      return 'primary';
+    case '休業中':
+      return 'warning';
+    case '閉店':
+    case '閉業':
+    case '解体・現存せず':
+      return 'error';
+    default:
+      return 'default';
+  }
+}
+
+/**
+ * スマホ最優先の下部ボトムシート（MUI v9 SwipeableDrawer + 常設ピーキングバー）。
+ * 閉じているときは地図全面を自由にドラッグ操作でき、スポット選択・一覧表示・詳細フィルタを
+ * 片手スワイプで Google マップアプリのように切り替えられる。
+ */
+export function SpotBottomSheet({
+  mode,
+  selectedSpotItem,
+  filteredItems,
+  clusterItems,
+  filter,
+  works,
+  minYear,
+  maxYear,
+  statusCounts,
+  onChangeMode,
+  onSelectSpot,
+  onSelectWorkFilter,
+  onUpdateFilter,
+  onResetFilters,
+}: SpotBottomSheetProps) {
+  // リスト種別や件数が変わった際に自動でページネーションを初期化するキー付き状態
+  const listScopeKey = `${mode}:${filteredItems.length}:${clusterItems.length}`;
+  const [paginationState, setPaginationState] = useState<{
+    readonly scopeKey: string;
+    readonly count: number;
+  }>({ scopeKey: listScopeKey, count: LIST_PAGE_SIZE });
+
+  const visibleListCount =
+    paginationState.scopeKey === listScopeKey ? paginationState.count : LIST_PAGE_SIZE;
+
+  const showAppleMapsButton = isAppleMobileDevice();
+  const isOpen = mode !== 'closed';
+  const activeListItems = mode === 'cluster' ? clusterItems : filteredItems;
+  const visibleItems = activeListItems.slice(0, visibleListCount);
+
+  const summaryTitle = filter.origin
+    ? `${filter.origin.label}周辺${filter.radiusMeters ? ` (${formatDistanceLabel(filter.radiusMeters)}以内)` : ''}：${filteredItems.length}件`
+    : `Yui's Map 聖地スポット：${filteredItems.length}件`;
+
+  const renderSpotDetail = (item: FilteredSpotItem) => {
+    const { spot, distanceMeters } = item;
+    const googleSearchUrl = buildGoogleMapsSearchUrl(spot.lat, spot.lng);
+    const googleDirectionsUrl = buildGoogleMapsDirectionsUrl(spot.lat, spot.lng);
+    const appleMapsUrl = buildAppleMapsUrl(spot.lat, spot.lng, spot.name);
+
+    return (
+      <Stack spacing={2} sx={{ pb: 2 }}>
+        {/* ヘッダ: スポット名・営業状態・カテゴリ・距離 */}
+        <Box>
+          <Stack
+            direction="row"
+            spacing={1}
+            sx={{ justifyContent: 'space-between', alignItems: 'flex-start' }}
+          >
+            <Typography variant="h6" sx={{ fontWeight: 700, lineHeight: 1.3 }}>
+              {spot.name}
+            </Typography>
+            <IconButton
+              size="small"
+              aria-label="スポット概要を閉じる"
+              onClick={() => onChangeMode('closed')}
+            >
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          </Stack>
+
+          <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
+            <Chip
+              size="small"
+              label={spot.status}
+              color={getStatusChipColor(spot.status)}
+              variant="filled"
+            />
+            <Chip size="small" label={spot.category} variant="outlined" />
+            {distanceMeters !== null && (
+              <Chip
+                size="small"
+                icon={<PlaceIcon />}
+                label={`${filter.origin?.label ?? '基準地点'}から${formatDistanceLabel(distanceMeters)}`}
+                color="primary"
+                variant="outlined"
+              />
+            )}
+          </Stack>
+
+          {(spot.address || spot.prefecture) && (
+            <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+              {spot.address ?? `${spot.prefecture ?? ''}${spot.city ?? ''}`}
+            </Typography>
+          )}
+        </Box>
+
+        {/* 閉店・解体・立入注意等の補足メモがある場合は分かりやすく強調 */}
+        {spot.statusMemo && (
+          <Alert
+            severity={
+              spot.status === '閉店' || spot.status === '閉業' || spot.status === '解体・現存せず'
+                ? 'warning'
+                : 'info'
+            }
+            sx={{ py: 0.5 }}
+          >
+            {spot.statusMemo}
+          </Alert>
+        )}
+
+        {/* スマホ標準地図アプリ連携ボタン群 */}
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          <Button
+            component="a"
+            href={googleSearchUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="contained"
+            startIcon={<MapIcon />}
+            sx={{ flex: '1 1 140px', whiteSpace: 'nowrap' }}
+          >
+            Google マップ
+          </Button>
+          <Button
+            component="a"
+            href={googleDirectionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outlined"
+            startIcon={<DirectionsIcon />}
+            sx={{ flex: '1 1 120px', whiteSpace: 'nowrap' }}
+          >
+            ルート案内
+          </Button>
+          {showAppleMapsButton && (
+            <Button
+              component="a"
+              href={appleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="outlined"
+              color="inherit"
+              startIcon={<LaunchIcon />}
+              sx={{ flex: '1 1 140px', whiteSpace: 'nowrap' }}
+            >
+              Apple マップ
+            </Button>
+          )}
+        </Stack>
+
+        <Divider />
+
+        {/* スポット説明文（安全なプレーンテキスト・改行保持） */}
+        <Box>
+          <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 700 }}>
+            スポット概要
+          </Typography>
+          <Typography variant="body2" sx={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}>
+            {spot.description}
+          </Typography>
+        </Box>
+
+        <Divider />
+
+        {/* 登場作品一覧（タップで同作品フィルタへ即絞り込み） */}
+        <Box>
+          <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 700 }}>
+            登場作品（{spot.appearances.length}件）
+          </Typography>
+          <Stack spacing={1}>
+            {spot.appearances.map((app) => (
+              <Paper
+                key={`${app.workId ?? app.workTitle}:${app.scene ?? ''}`}
+                variant="outlined"
+                sx={{ p: 1.25, borderRadius: 2 }}
+              >
+                <Stack
+                  direction="row"
+                  spacing={0.75}
+                  useFlexGap
+                  sx={{ alignItems: 'center', flexWrap: 'wrap' }}
+                >
+                  <Chip
+                    size="small"
+                    icon={<MovieIcon />}
+                    label={app.workTitle}
+                    color="primary"
+                    variant="outlined"
+                    onClick={
+                      app.workId
+                        ? () => {
+                            onSelectWorkFilter(app.workId ?? '');
+                          }
+                        : undefined
+                    }
+                  />
+                  {app.periodLabel && (
+                    <Typography variant="caption" color="text.secondary">
+                      {app.periodLabel}
+                    </Typography>
+                  )}
+                  <Typography variant="caption" color="text.secondary">
+                    {app.workCategory}
+                  </Typography>
+                </Stack>
+                {app.scene && (
+                  <Typography variant="body2" color="text.secondary" sx={{ mt: 0.75 }}>
+                    {app.scene}
+                  </Typography>
+                )}
+              </Paper>
+            ))}
+          </Stack>
+        </Box>
+
+        {/* 出典情報 */}
+        {spot.sources.length > 0 && (
+          <>
+            <Divider />
+            <Box>
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                sx={{ fontWeight: 700, display: 'block' }}
+              >
+                データ出典
+              </Typography>
+              <Stack spacing={0.5} sx={{ mt: 0.5 }}>
+                {spot.sources.map((source) => (
+                  <Box key={`${source.sourceId}:${source.referenceUrl ?? source.fetchedDate}`}>
+                    {source.referenceUrl ? (
+                      <Link
+                        href={source.referenceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="caption"
+                        underline="hover"
+                      >
+                        {source.sourceName}（参照ページを開く）
+                      </Link>
+                    ) : (
+                      <Typography variant="caption" color="text.secondary">
+                        {source.sourceName}
+                      </Typography>
+                    )}
+                  </Box>
+                ))}
+              </Stack>
+            </Box>
+          </>
+        )}
+      </Stack>
+    );
+  };
+
+  return (
+    <>
+      {/* 画面下端の軽量ピーキングバー（閉じている間もヒット件数確認・ワンタップ展開が可能） */}
+      {!isOpen && (
+        <Paper
+          elevation={6}
+          onClick={() => onChangeMode('list')}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              onChangeMode('list');
+            }
+          }}
+          sx={{
+            position: 'fixed',
+            bottom: 0,
+            left: { xs: 0, sm: 16 },
+            right: { xs: 0, sm: 'auto' },
+            width: { sm: 420 },
+            zIndex: 1050,
+            borderTopLeftRadius: 20,
+            borderTopRightRadius: 20,
+            borderBottomLeftRadius: 0,
+            borderBottomRightRadius: 0,
+            px: 2,
+            pt: 1,
+            pb: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
+            cursor: 'pointer',
+          }}
+        >
+          <Box
+            sx={{
+              width: 36,
+              height: 4,
+              bgcolor: 'divider',
+              borderRadius: 999,
+              mx: 'auto',
+              mb: 1,
+            }}
+          />
+          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
+            <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
+              <ListIcon color="primary" fontSize="small" />
+              <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                {summaryTitle}
+              </Typography>
+            </Stack>
+            <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+              <Typography variant="caption" color="primary" sx={{ fontWeight: 600 }}>
+                一覧を見る
+              </Typography>
+              <ExpandLessIcon color="primary" fontSize="small" />
+            </Stack>
+          </Stack>
+        </Paper>
+      )}
+
+      {/* スワイプ対応ボトムシート本体（スポット概要 / スポット一覧 / クラスタ一覧 / 詳細フィルタ） */}
+      <SwipeableDrawer
+        anchor="bottom"
+        open={isOpen}
+        onOpen={() => {
+          if (mode === 'closed') {
+            onChangeMode('list');
+          }
+        }}
+        onClose={() => onChangeMode('closed')}
+        disableSwipeToOpen
+        slotProps={{
+          paper: {
+            sx: {
+              borderTopLeftRadius: 20,
+              borderTopRightRadius: 20,
+              maxHeight: mode === 'spot' ? '68dvh' : '82dvh',
+              maxWidth: { sm: 520 },
+              mx: { sm: 'auto' },
+              px: 2,
+              pt: 1,
+              pb: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
+            },
+          },
+        }}
+      >
+        {/* ドラッグハンドル */}
+        <Box
+          sx={{
+            width: 40,
+            height: 4,
+            bgcolor: 'divider',
+            borderRadius: 999,
+            mx: 'auto',
+            mb: 1.5,
+            flexShrink: 0,
+          }}
+        />
+
+        <Box sx={{ overflowY: 'auto' }}>
+          {mode === 'spot' && selectedSpotItem && renderSpotDetail(selectedSpotItem)}
+
+          {mode === 'filter' && (
+            <>
+              <Stack
+                direction="row"
+                sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}
+              >
+                <Typography variant="h6" sx={{ fontWeight: 700 }}>
+                  詳細フィルタ
+                </Typography>
+                <IconButton
+                  size="small"
+                  aria-label="詳細フィルタを閉じる"
+                  onClick={() => onChangeMode('closed')}
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </Stack>
+              <FilterPanel
+                filter={filter}
+                works={works}
+                minYear={minYear}
+                maxYear={maxYear}
+                statusCounts={statusCounts}
+                hitCount={filteredItems.length}
+                onUpdateFilter={onUpdateFilter}
+                onResetFilters={onResetFilters}
+                onApplyAndClose={() => onChangeMode('closed')}
+              />
+            </>
+          )}
+
+          {(mode === 'list' || mode === 'cluster') && (
+            <>
+              <Stack
+                direction="row"
+                sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1 }}
+              >
+                <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                  {mode === 'cluster'
+                    ? `この付近のスポット（${activeListItems.length}件）`
+                    : summaryTitle}
+                </Typography>
+                <IconButton
+                  size="small"
+                  aria-label="一覧を閉じる"
+                  onClick={() => onChangeMode('closed')}
+                >
+                  <CloseIcon fontSize="small" />
+                </IconButton>
+              </Stack>
+
+              {activeListItems.length === 0 ? (
+                <Alert severity="info" sx={{ my: 2 }}>
+                  条件に一致するスポットが見つかりませんでした。検索語やフィルタ条件を緩めてお試しください。
+                </Alert>
+              ) : (
+                <>
+                  <List dense disablePadding>
+                    {visibleItems.map((item) => (
+                      <Box key={item.spot.id}>
+                        <ListItemButton
+                          onClick={() => onSelectSpot(item.spot.id)}
+                          sx={{ px: 0.5, py: 1, borderRadius: 2 }}
+                        >
+                          <ListItemText
+                            primary={
+                              <Stack
+                                direction="row"
+                                spacing={1}
+                                sx={{ justifyContent: 'space-between', alignItems: 'center' }}
+                              >
+                                <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>
+                                  {item.spot.name}
+                                </Typography>
+                                {item.distanceMeters !== null && (
+                                  <Typography
+                                    variant="caption"
+                                    color="primary"
+                                    sx={{ fontWeight: 700, flexShrink: 0 }}
+                                  >
+                                    {formatDistanceLabel(item.distanceMeters)}
+                                  </Typography>
+                                )}
+                              </Stack>
+                            }
+                            secondary={
+                              <Stack spacing={0.5} sx={{ mt: 0.25 }}>
+                                <Stack
+                                  direction="row"
+                                  spacing={0.5}
+                                  useFlexGap
+                                  sx={{ flexWrap: 'wrap' }}
+                                >
+                                  <Chip
+                                    size="small"
+                                    label={item.spot.status}
+                                    color={getStatusChipColor(item.spot.status)}
+                                    sx={{ height: 20, fontSize: 11 }}
+                                  />
+                                  <Chip
+                                    size="small"
+                                    label={item.spot.appearances[0]?.workTitle ?? ''}
+                                    variant="outlined"
+                                    sx={{ height: 20, fontSize: 11 }}
+                                  />
+                                  {item.spot.appearances.length > 1 && (
+                                    <Typography variant="caption" color="text.secondary">
+                                      ほか{item.spot.appearances.length - 1}作品
+                                    </Typography>
+                                  )}
+                                </Stack>
+                                <Typography variant="caption" color="text.secondary" noWrap>
+                                  {item.spot.description}
+                                </Typography>
+                              </Stack>
+                            }
+                          />
+                        </ListItemButton>
+                        <Divider />
+                      </Box>
+                    ))}
+                  </List>
+
+                  {/* 大量ヒット時も段階描画で DOM 数を抑えスマホでのスクロールを軽快に保つ */}
+                  {visibleListCount < activeListItems.length && (
+                    <Box sx={{ textAlign: 'center', py: 2 }}>
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        onClick={() =>
+                          setPaginationState({
+                            scopeKey: listScopeKey,
+                            count: visibleListCount + LIST_PAGE_SIZE,
+                          })
+                        }
+                      >
+                        さらに表示（残り {activeListItems.length - visibleListCount}件）
+                      </Button>
+                    </Box>
+                  )}
+                </>
+              )}
+            </>
+          )}
+        </Box>
+      </SwipeableDrawer>
+    </>
+  );
+}

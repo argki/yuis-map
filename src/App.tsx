@@ -1,0 +1,417 @@
+import MyLocationIcon from '@mui/icons-material/MyLocation';
+import RestartAltIcon from '@mui/icons-material/RestartAlt';
+import { Alert, Box, CircularProgress, Fab, Snackbar, Stack, Tooltip } from '@mui/material';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  countActiveFilterGroups,
+  createInitialFilterState,
+  type FilteredSpotItem,
+  type FilterState,
+  filterAndRankSpots,
+} from './features/filter/filterSpots.js';
+import { type MapCameraTarget, SpotMapView } from './features/map/SpotMapView.js';
+import {
+  createPlaceSearchProvider,
+  type PlaceProviderKind,
+  type PlaceSuggestion,
+} from './features/search/placeSearchProvider.js';
+import { SearchOverlay } from './features/search/SearchOverlay.js';
+import { type SheetMode, SpotBottomSheet } from './features/spot-detail/SpotBottomSheet.js';
+import type { CompiledSpot, CompiledSpotIndex } from './shared/types/spot-index.js';
+
+/**
+ * Yui's Map（新垣結衣 聖地巡礼マップ）ルートコンポーネント。
+ * 事前コンパイル済み JSON（public/generated/spots-index.json）を非同期読み込みし、
+ * フルスクリーン地図・検索オーバーレイ・ボトムシートを統合制御する。
+ */
+export function App() {
+  const [spotIndex, setSpotIndex] = useState<CompiledSpotIndex | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [filter, setFilter] = useState<FilterState>(() => createInitialFilterState());
+  const [selectedSpotId, setSelectedSpotId] = useState<string | null>(null);
+  const [clusterSpotIds, setClusterSpotIds] = useState<readonly string[]>([]);
+  const [sheetMode, setSheetMode] = useState<SheetMode>('closed');
+  const [cameraTarget, setCameraTarget] = useState<MapCameraTarget | null>(null);
+  const [isLocating, setIsLocating] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState<string | null>(null);
+  const [usedGeoapify, setUsedGeoapify] = useState(() =>
+    Boolean(import.meta.env.VITE_GEOAPIFY_API_KEY?.trim()),
+  );
+
+  // 場所検索プロバイダ（Geoapify 優先 + 429/未設定時 国土地理院フォールバック）を 1 インスタンス保持する
+  const placeSearchProvider = useMemo(
+    () =>
+      createPlaceSearchProvider({
+        geoapifyApiKey: import.meta.env.VITE_GEOAPIFY_API_KEY,
+      }),
+    [],
+  );
+
+  // ビルド時事前コンパイル済みの最適化 JSON を非同期取得する
+  useEffect(() => {
+    const controller = new AbortController();
+    const indexUrl = `${import.meta.env.BASE_URL}generated/spots-index.json`;
+    fetch(indexUrl, { signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        return (await response.json()) as CompiledSpotIndex;
+      })
+      .then((data) => {
+        setSpotIndex(data);
+      })
+      .catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+          return;
+        }
+        setLoadError('聖地スポットデータの読み込みに失敗しました。再読み込みをお試しください。');
+      });
+    return () => {
+      controller.abort();
+    };
+  }, []);
+
+  const allSpots = spotIndex?.spots ?? [];
+  const works = spotIndex?.works ?? [];
+
+  // 複合フィルタ＋距離計算・ランキングをクライアントメモリ上で高速実行する
+  const filteredItems = useMemo(() => filterAndRankSpots(allSpots, filter), [allSpots, filter]);
+
+  const filteredSpotsOnly = useMemo(() => filteredItems.map((item) => item.spot), [filteredItems]);
+
+  const itemBySpotId = useMemo(() => {
+    const map = new Map<string, FilteredSpotItem>();
+    for (const item of filteredItems) {
+      map.set(item.spot.id, item);
+    }
+    return map;
+  }, [filteredItems]);
+
+  const selectedSpotItem = useMemo<FilteredSpotItem | null>(() => {
+    if (!selectedSpotId) {
+      return null;
+    }
+    const foundInFiltered = itemBySpotId.get(selectedSpotId);
+    if (foundInFiltered) {
+      return foundInFiltered;
+    }
+    const fallbackSpot = allSpots.find((s) => s.id === selectedSpotId);
+    return fallbackSpot ? { spot: fallbackSpot, distanceMeters: null } : null;
+  }, [selectedSpotId, itemBySpotId, allSpots]);
+
+  const clusterItems = useMemo<FilteredSpotItem[]>(() => {
+    const result: FilteredSpotItem[] = [];
+    for (const id of clusterSpotIds) {
+      const item = itemBySpotId.get(id);
+      if (item) {
+        result.push(item);
+      }
+    }
+    return result;
+  }, [clusterSpotIds, itemBySpotId]);
+
+  const activeFilterCount = countActiveFilterGroups(filter);
+
+  const handleSelectSpot = useCallback(
+    (spotId: string) => {
+      const target = allSpots.find((s) => s.id === spotId);
+      setSelectedSpotId(spotId);
+      setSheetMode('spot');
+      if (target) {
+        // ボトムシートでピンが隠れないよう下部パディングを付けて画面上半分の中央へ寄せる
+        setCameraTarget({
+          lat: target.lat,
+          lng: target.lng,
+          zoom: 15,
+          paddingBottom: 280,
+          timestamp: Date.now(),
+        });
+      }
+    },
+    [allSpots],
+  );
+
+  const handleSelectSpotFromSearch = useCallback(
+    (spot: CompiledSpot) => {
+      handleSelectSpot(spot.id);
+    },
+    [handleSelectSpot],
+  );
+
+  const handleSelectClusterLeaves = useCallback((spotIds: readonly string[]) => {
+    setClusterSpotIds(spotIds);
+    setSelectedSpotId(null);
+    setSheetMode('cluster');
+  }, []);
+
+  const handleSelectPlace = useCallback((place: PlaceSuggestion) => {
+    setFilter((prev) => ({
+      ...prev,
+      origin: {
+        type: 'place',
+        label: place.label,
+        lat: place.lat,
+        lng: place.lng,
+      },
+      radiusMeters: prev.radiusMeters ?? 3000,
+    }));
+    setSelectedSpotId(null);
+    setSheetMode('list');
+    setCameraTarget({
+      lat: place.lat,
+      lng: place.lng,
+      zoom: 13.5,
+      paddingBottom: 220,
+      timestamp: Date.now(),
+    });
+  }, []);
+
+  const handleRequestCurrentLocation = useCallback(() => {
+    if (typeof navigator === 'undefined' || !navigator.geolocation) {
+      setSnackbarMessage('お使いのブラウザでは現在地取得に対応していません。');
+      return;
+    }
+    setIsLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        setIsLocating(false);
+        setFilter((prev) => ({
+          ...prev,
+          origin: {
+            type: 'current',
+            label: '現在地',
+            lat: latitude,
+            lng: longitude,
+            accuracyMeters: accuracy,
+          },
+          radiusMeters: prev.radiusMeters ?? 3000,
+        }));
+        setSelectedSpotId(null);
+        setSheetMode('list');
+        setCameraTarget({
+          lat: latitude,
+          lng: longitude,
+          zoom: 13.5,
+          paddingBottom: 220,
+          timestamp: Date.now(),
+        });
+      },
+      (error) => {
+        setIsLocating(false);
+        if (error.code === error.PERMISSION_DENIED) {
+          setSnackbarMessage(
+            '位置情報の利用が許可されませんでした。ブラウザ設定をご確認ください。',
+          );
+        } else if (error.code === error.TIMEOUT) {
+          setSnackbarMessage('現在地の取得がタイムアウトしました。もう一度お試しください。');
+        } else {
+          setSnackbarMessage('現在地を取得できませんでした。通信・GPS状態をご確認ください。');
+        }
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10_000,
+        maximumAge: 60_000,
+      },
+    );
+  }, []);
+
+  const handleResetFilters = useCallback(() => {
+    setFilter(createInitialFilterState());
+    setSelectedSpotId(null);
+    setSnackbarMessage('フィルタ条件をリセットしました。');
+  }, []);
+
+  const handlePlaceProviderChange = useCallback(
+    (provider: PlaceProviderKind, notice: string | null) => {
+      if (provider === 'geoapify') {
+        setUsedGeoapify(true);
+      }
+      if (notice && provider === 'gsi' && import.meta.env.VITE_GEOAPIFY_API_KEY?.trim()) {
+        setSnackbarMessage(notice);
+      }
+    },
+    [],
+  );
+
+  return (
+    <Box sx={{ position: 'relative', width: '100%', height: '100dvh', overflow: 'hidden' }}>
+      {/* フルスクリーン WebGL 聖地巡礼マップ */}
+      <SpotMapView
+        spots={filteredSpotsOnly}
+        selectedSpotId={selectedSpotId}
+        origin={filter.origin}
+        radiusMeters={filter.radiusMeters}
+        cameraTarget={cameraTarget}
+        showGeoapifyAttribution={usedGeoapify}
+        onSelectSpot={handleSelectSpot}
+        onSelectClusterLeaves={handleSelectClusterLeaves}
+        onClearSelection={() => {
+          setSelectedSpotId(null);
+          if (sheetMode === 'spot') {
+            setSheetMode('closed');
+          }
+        }}
+      />
+
+      {/* 初回データ読み込みインジケータ */}
+      {!spotIndex && !loadError && (
+        <Box
+          sx={{
+            position: 'fixed',
+            inset: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            bgcolor: 'rgba(255,255,255,0.65)',
+            zIndex: 1300,
+          }}
+        >
+          <CircularProgress aria-label="聖地スポットを読み込み中" />
+        </Box>
+      )}
+
+      {/* データ読み込みエラー表示 */}
+      {loadError && (
+        <Alert
+          severity="error"
+          sx={{ position: 'fixed', top: 80, left: 16, right: 16, zIndex: 1300 }}
+        >
+          {loadError}
+        </Alert>
+      )}
+
+      {/* 上部フローティング統合検索バー＋クイックフィルタチップ */}
+      <SearchOverlay
+        filter={filter}
+        works={works}
+        allSpots={allSpots}
+        placeSearchProvider={placeSearchProvider}
+        isLocating={isLocating}
+        onChangeKeyword={(keyword) => setFilter((prev) => ({ ...prev, keyword }))}
+        onSelectPlace={handleSelectPlace}
+        onSelectSpotFromSearch={handleSelectSpotFromSearch}
+        onToggleWorkQuick={(workId) => {
+          setFilter((prev) => ({
+            ...prev,
+            selectedWorkIds: prev.selectedWorkIds.includes(workId)
+              ? prev.selectedWorkIds
+              : [...prev.selectedWorkIds, workId],
+          }));
+          setSheetMode('list');
+        }}
+        onRequestCurrentLocation={handleRequestCurrentLocation}
+        onClearOrigin={() => setFilter((prev) => ({ ...prev, origin: null }))}
+        onChangeRadius={(radiusMeters) => setFilter((prev) => ({ ...prev, radiusMeters }))}
+        onToggleOnlyVisitable={() =>
+          setFilter((prev) => ({
+            ...prev,
+            onlyVisitable: !prev.onlyVisitable,
+            selectedStatuses: !prev.onlyVisitable ? [] : prev.selectedStatuses,
+          }))
+        }
+        onToggleClosedOnly={() =>
+          setFilter((prev) => {
+            const isActive =
+              prev.selectedStatuses.length === 3 &&
+              prev.selectedStatuses.includes('閉店') &&
+              prev.selectedStatuses.includes('閉業') &&
+              prev.selectedStatuses.includes('解体・現存せず');
+            return {
+              ...prev,
+              onlyVisitable: false,
+              selectedStatuses: isActive ? [] : ['閉店', '閉業', '解体・現存せず'],
+            };
+          })
+        }
+        onOpenFilterSheet={() => setSheetMode('filter')}
+        onPlaceProviderChange={handlePlaceProviderChange}
+      />
+
+      {/* 右下フローティング操作ボタン群（現在地・条件リセット） */}
+      <Stack
+        spacing={1.25}
+        sx={{
+          position: 'fixed',
+          right: 16,
+          bottom: 'calc(env(safe-area-inset-bottom, 0px) + 84px)',
+          zIndex: 1040,
+        }}
+      >
+        {activeFilterCount > 0 && (
+          <Tooltip title="フィルタ条件をリセット" placement="left">
+            <Fab
+              size="small"
+              color="default"
+              aria-label="フィルタ条件をリセット"
+              onClick={handleResetFilters}
+            >
+              <RestartAltIcon />
+            </Fab>
+          </Tooltip>
+        )}
+        <Tooltip title="現在地周辺のスポットを表示" placement="left">
+          <Fab
+            size="medium"
+            color={filter.origin?.type === 'current' ? 'primary' : 'default'}
+            aria-label="現在地周辺のスポットを表示"
+            onClick={handleRequestCurrentLocation}
+          >
+            {isLocating ? <CircularProgress size={22} color="inherit" /> : <MyLocationIcon />}
+          </Fab>
+        </Tooltip>
+      </Stack>
+
+      {/* 下部ボトムシート（ピーキング件数バー / スポット概要 / 一覧 / 詳細フィルタ） */}
+      {spotIndex && (
+        <SpotBottomSheet
+          mode={sheetMode}
+          selectedSpotItem={selectedSpotItem}
+          filteredItems={filteredItems}
+          clusterItems={clusterItems}
+          filter={filter}
+          works={works}
+          minYear={spotIndex.minYear}
+          maxYear={spotIndex.maxYear}
+          statusCounts={spotIndex.statusCounts}
+          onChangeMode={(nextMode) => {
+            setSheetMode(nextMode);
+            if (nextMode === 'closed') {
+              setSelectedSpotId(null);
+            }
+          }}
+          onSelectSpot={handleSelectSpot}
+          onSelectWorkFilter={(workId) => {
+            setFilter((prev) => ({
+              ...prev,
+              selectedWorkIds: [workId],
+            }));
+            setSheetMode('list');
+          }}
+          onUpdateFilter={setFilter}
+          onResetFilters={handleResetFilters}
+        />
+      )}
+
+      {/* ユーザーへの簡潔な状態通知 Snackbar */}
+      <Snackbar
+        open={snackbarMessage !== null}
+        autoHideDuration={4000}
+        onClose={() => setSnackbarMessage(null)}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        sx={{ mb: 9 }}
+      >
+        <Alert
+          severity="info"
+          variant="filled"
+          onClose={() => setSnackbarMessage(null)}
+          sx={{ width: '100%' }}
+        >
+          {snackbarMessage}
+        </Alert>
+      </Snackbar>
+    </Box>
+  );
+}
