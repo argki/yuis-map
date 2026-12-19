@@ -29,6 +29,16 @@ export interface CompiledSpotSource {
 }
 
 /**
+ * フロントエンド配信用の最寄り駅情報。
+ */
+export interface CompiledNearestStation {
+  readonly name: string;
+  readonly line: string;
+  readonly distanceMeters: number;
+  readonly walkMinutes: number;
+}
+
+/**
  * ブラウザでのパース負荷とメモリ消費を最小化するため、
  * YAML からビルド時に変換・正規化済み検索テキストを付与したスポットレコード。
  */
@@ -41,6 +51,7 @@ export interface CompiledSpot {
   readonly address: string | null;
   readonly lat: number;
   readonly lng: number;
+  readonly nearestStation: CompiledNearestStation | null;
   readonly status: BusinessStatus;
   readonly statusMemo: string | null;
   readonly statusCheckedAt: string | null;

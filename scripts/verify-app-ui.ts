@@ -164,7 +164,7 @@ async function main(): Promise<void> {
 
       // 3. クイックフィルタ「閉店・閉業・解体」での絞り込み確認
       await page.getByRole('button', { name: '閉店・閉業・解体' }).click();
-      const closedSummary = page.getByText(/Yui's Map 聖地スポット：[1-9]\d?件/);
+      const closedSummary = page.getByText(/Yui's Map 聖地スポット：[1-9]\d*件/);
       await closedSummary.waitFor({ state: 'visible', timeout: 10_000 });
       const closedSummaryText = (await closedSummary.textContent())?.trim() ?? '';
       await closedSummary.click();
@@ -182,17 +182,30 @@ async function main(): Promise<void> {
       await page.getByRole('button', { name: '閉店・閉業・解体' }).click();
       await sleep(300);
 
-      // 4. 統合検索バー（「逃げ恥」検索 → スポット選択 → 概要シート＆Googleマップ連携リンク確認）
+      // 4. 統合検索バー（「逃げ恥 みなとみらい」検索 → スポットが上・外部場所検索が下の順であることを確認 → スポット詳細で最寄り駅＆Googleマップ確認）
       const searchInput = page.getByRole('textbox', { name: '駅名・場所・ドラマ名・説明文を検索' });
       await searchInput.click();
       await searchInput.fill('逃げ恥 みなとみらい');
       await sleep(500);
+      const spotHeaderBox = await page.getByText('一致する聖地スポット').first().boundingBox();
+      const placeSearchBtnBox = await page
+        .getByText(/の駅・場所を検索/)
+        .first()
+        .boundingBox();
+      const spotBeforePlaceSearch =
+        spotHeaderBox !== null &&
+        placeSearchBtnBox !== null &&
+        spotHeaderBox.y < placeSearchBtnBox.y;
       await page.getByText('みなとみらいグランドセントラルタワー').first().click();
       await page
         .getByRole('link', { name: 'Google マップ' })
         .waitFor({ state: 'visible', timeout: 10_000 });
       await sleep(500);
 
+      const nearestStationVisible = await page
+        .getByText(/最寄り駅：/)
+        .first()
+        .isVisible();
       const googleMapsHref = await page
         .getByRole('link', { name: 'Google マップ' })
         .getAttribute('href');
@@ -202,13 +215,15 @@ async function main(): Promise<void> {
       const shot4 = path.join(outputDir, '04-spot-detail-mobile.png');
       await page.screenshot({ path: shot4 });
       checks.push({
-        項目: 'フリーワード検索（略称+説明文）・スポット概要表示・Googleマップ標準アプリ遷移URL',
+        項目: 'フリーワード検索順序（スポット上・外部検索ボタン下）・最寄り駅表示・Googleマップ連携',
         結果:
+          spotBeforePlaceSearch &&
+          nearestStationVisible &&
           googleMapsHref?.startsWith('https://www.google.com/maps/search/?api=1&query=') &&
           directionsHref?.startsWith('https://www.google.com/maps/dir/?api=1&destination=')
             ? '合格'
             : '不合格',
-        詳細: `GoogleMaps=${googleMapsHref}, Directions=${directionsHref}`,
+        詳細: `スポット優先順=${String(spotBeforePlaceSearch)}, 最寄り駅表示=${String(nearestStationVisible)}, GoogleMaps=${googleMapsHref}`,
         スクリーンショット: path.relative(repoRoot, shot4),
       });
       await page.getByRole('button', { name: 'スポット概要を閉じる' }).click();
@@ -266,6 +281,62 @@ async function main(): Promise<void> {
         詳細: `AppleMaps=${appleHref}`,
       });
       await iosContext.close();
+
+      // 7. PC画面（1280x800）で検索バー下の全クイックフィルタチップが右側で見切れず表示されることと「営業状況不明」ラベルを確認
+      const pcContext = await browser.newContext({
+        viewport: { width: 1280, height: 800 },
+        locale: 'ja-JP',
+      });
+      const pcPage = await pcContext.newPage();
+      await pcPage.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+      await pcPage.getByText('時期で絞る').waitFor({ state: 'visible', timeout: 15_000 });
+      await sleep(600);
+      const chipLabels = [
+        '現在地周辺',
+        '閉店・解体を除く',
+        '閉店・閉業・解体',
+        '作品で絞る',
+        '時期で絞る',
+      ];
+      const chipBoxes = await Promise.all(
+        chipLabels.map(async (label) => {
+          const box = await pcPage.getByRole('button', { name: label }).first().boundingBox();
+          return { label, box };
+        }),
+      );
+      const allChipsVisibleInViewport = chipBoxes.every(
+        (item) =>
+          item.box !== null &&
+          item.box.x >= 0 &&
+          item.box.x + item.box.width <= 1280 &&
+          item.box.width > 40,
+      );
+      const shot7 = path.join(outputDir, '07-pc-chips-no-clipping.png');
+      await pcPage.screenshot({ path: shot7 });
+
+      // 詳細フィルタを開き「営業状況不明」ラベルが表示されることも併せて確認
+      await pcPage.getByRole('button', { name: '詳細フィルタを開く' }).click();
+      await pcPage
+        .getByText(/営業状況不明/)
+        .first()
+        .waitFor({ state: 'visible', timeout: 10_000 });
+      const unknownChipText = await pcPage
+        .getByText(/営業状況不明/)
+        .first()
+        .textContent();
+      const shot8 = path.join(outputDir, '08-pc-filter-status-label.png');
+      await pcPage.screenshot({ path: shot8 });
+
+      checks.push({
+        項目: 'PC画面（1280x800）検索バー下チップ見切れなし・営業状況不明ラベル確認',
+        結果:
+          allChipsVisibleInViewport && unknownChipText?.includes('営業状況不明')
+            ? '合格'
+            : '不合格',
+        詳細: `全5チップ見切れなし=${String(allChipsVisibleInViewport)}, 不明ラベル="${unknownChipText?.trim() ?? ''}"`,
+        スクリーンショット: path.relative(repoRoot, shot7),
+      });
+      await pcContext.close();
     } finally {
       await browser.close();
     }

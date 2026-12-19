@@ -6,6 +6,7 @@ import ListIcon from '@mui/icons-material/List';
 import MapIcon from '@mui/icons-material/Map';
 import MovieIcon from '@mui/icons-material/Movie';
 import PlaceIcon from '@mui/icons-material/Place';
+import TrainIcon from '@mui/icons-material/Train';
 import {
   Alert,
   Box,
@@ -23,7 +24,11 @@ import {
   Typography,
 } from '@mui/material';
 import { useState } from 'react';
-import type { BusinessStatus } from '../../shared/schema/spot-schema.js';
+import {
+  type BusinessStatus,
+  formatNearestStationSummary,
+  getBusinessStatusLabel,
+} from '../../shared/schema/spot-schema.js';
 import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { formatDistanceLabel } from '../../shared/utils/search-normalize.js';
 import { FilterPanel } from '../filter/FilterPanel.js';
@@ -145,7 +150,7 @@ export function SpotBottomSheet({
           <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
             <Chip
               size="small"
-              label={spot.status}
+              label={getBusinessStatusLabel(spot.status)}
               color={getStatusChipColor(spot.status)}
               variant="filled"
             />
@@ -166,6 +171,15 @@ export function SpotBottomSheet({
               {spot.address ?? `${spot.prefecture ?? ''}${spot.city ?? ''}`}
             </Typography>
           )}
+
+          {spot.nearestStation && (
+            <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', mt: 0.75 }}>
+              <TrainIcon fontSize="small" color="action" />
+              <Typography variant="body2" color="text.secondary">
+                最寄り駅：{formatNearestStationSummary(spot.nearestStation)}
+              </Typography>
+            </Stack>
+          )}
         </Box>
 
         {/* 閉店・解体・立入注意等の補足メモがある場合は分かりやすく強調 */}
@@ -179,6 +193,14 @@ export function SpotBottomSheet({
             sx={{ py: 0.5 }}
           >
             {spot.statusMemo}
+          </Alert>
+        )}
+
+        {/* 営業状況が特定できていない場合は訪問前の事前確認を促す補足を明示する */}
+        {spot.status === '不明' && (
+          <Alert severity="info" sx={{ py: 0.5 }}>
+            現在の営業状況は未確認です。訪問前に Google
+            マップや公式サイト等で最新状況をご確認ください。
           </Alert>
         )}
 
@@ -522,7 +544,7 @@ export function SpotBottomSheet({
                                 >
                                   <Chip
                                     size="small"
-                                    label={item.spot.status}
+                                    label={getBusinessStatusLabel(item.spot.status)}
                                     color={getStatusChipColor(item.spot.status)}
                                     sx={{ height: 20, fontSize: 11 }}
                                   />
@@ -538,6 +560,18 @@ export function SpotBottomSheet({
                                     </Typography>
                                   )}
                                 </Stack>
+                                {item.spot.nearestStation && (
+                                  <Stack
+                                    direction="row"
+                                    spacing={0.5}
+                                    sx={{ alignItems: 'center' }}
+                                  >
+                                    <TrainIcon sx={{ fontSize: 14, color: 'text.secondary' }} />
+                                    <Typography variant="caption" color="text.secondary" noWrap>
+                                      {formatNearestStationSummary(item.spot.nearestStation)}
+                                    </Typography>
+                                  </Stack>
+                                )}
                                 <Typography variant="caption" color="text.secondary" noWrap>
                                   {item.spot.description}
                                 </Typography>

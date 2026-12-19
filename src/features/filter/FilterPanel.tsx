@@ -16,6 +16,7 @@ import {
   type BusinessStatus,
   DECADE_BUCKETS,
   type DecadeBucket,
+  getBusinessStatusLabel,
 } from '../../shared/schema/spot-schema.js';
 import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { type FilterState, RADIUS_PRESET_METERS } from './filterSpots.js';
@@ -170,7 +171,7 @@ export function FilterPanel({
           </Typography>
           <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
             <Typography variant="caption" color="text.secondary">
-              訪問候補のみ
+              閉店・解体を除く
             </Typography>
             <Switch
               size="small"
@@ -193,7 +194,7 @@ export function FilterPanel({
               <Chip
                 key={status}
                 size="small"
-                label={`${status} (${count})`}
+                label={`${getBusinessStatusLabel(status)} (${count})`}
                 color={active ? 'primary' : 'default'}
                 variant={active ? 'filled' : 'outlined'}
                 onClick={() => toggleStatus(status)}

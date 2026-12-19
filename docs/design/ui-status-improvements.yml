@@ -1,0 +1,72 @@
+設計テーマ: PC検索チップ見切れ修正・営業状態ラベル改善・営業状態一括照合パイプライン
+設計日: "2026-12-20"
+参照調査資料: docs/research/ui-status-and-railway-visibility.yml
+
+検索オーバーレイPCレイアウト設計:
+  対象ファイル: src/features/search/SearchOverlay.tsx
+  レイアウト構造:
+    外側コンテナBox:
+      配置: "`position: 'fixed'`, `top: calc(env(safe-area-inset-top, 0px) + 12px)`, `left: { xs: 12, sm: 16 }`, `right: { xs: 12, sm: 16 }`"
+      幅制御: "親コンテナの `width: { sm: 420 }` 固定を撤廃し、`pointerEvents: 'none'` で背後の地図操作を一切阻害しない。"
+    検索バーおよびサジェストドロップダウン:
+      幅制御: "`width: { xs: '100%', sm: 420 }`, `maxWidth: '100%'` で既存のコンパクトな見た目を維持する。"
+    クイックフィルタチップ行および半径チップ行:
+      モバイル（xs）: "従来通り `flexWrap: 'nowrap'` + `overflowX: 'auto'`（親指横スクロール）を維持する。"
+      PC（sm以上）: >-
+        親の幅制限を外し、`flexWrap: { xs: 'nowrap', sm: 'wrap' }`・`width: { xs: '100%', sm: 'fit-content' }`・
+        `maxWidth: '100%'` とすることで、PC 画面で全チップが1行で見切れず表示され、極端に長い場所名が入った場合も
+        見切れずに自動折り返しされる。各チップ領域に `pointerEvents: 'auto'` を付与し余白部分は地図操作へ透過する。
+    クイックフィルタ文言改善: >-
+      初見で意味が伝わりにくい「訪問候補のみ」を、実フィルタ条件および隣接チップ「閉店・閉業・解体」と
+      直感的に対になる「閉店・解体を除く」へ統一する（SearchOverlay・FilterPanel）。
+    サジェスト順序と外部API節約設計:
+      表示順: "上段「一致する聖地スポット」→ 中段「作品で絞り込む」→ 下段「駅名・場所から周辺スポットを探す」"
+      外部API呼び出し制御: >-
+        入力中の自動デバウンス検索を廃止し、下段の「『〇〇』の駅・場所を検索」項目をユーザーが明示的に選択したときだけ
+        Geoapify / 国土地理院 API を 1 回呼び出すことで、不要な API リクエスト消費を防ぐ。
+
+営業状態ラベル改善設計:
+  内部スキーマ互換性: >-
+    既存 YAML・テスト・フィルタロジックとの後方互換性を保つため、`BusinessStatus` の値 `'不明'` は維持し、
+    UI 表示用の共通ヘルパー関数 `getBusinessStatusLabel(status)` を `src/shared/schema/spot-schema.ts` に追加して
+    すべての表示箇所で統一表記を用いる。
+  表示文言マッピング:
+    不明: "営業状況不明"
+    その他ステータス: ステータス文字列をそのまま表示（開店中 / 閉店 / 閉業 / 休業中 / 解体・現存せず / 常設施設・屋外）
+  適用対象コンポーネント:
+    - src/features/search/SearchOverlay.tsx（検索サジェスト一覧のステータス表記）
+    - src/features/spot-detail/SpotBottomSheet.tsx（一覧チップ・詳細ヘッダチップ＋詳細画面に「現在の営業状況は未確認です。訪問前に Google マップや公式サイト等でご確認ください。」の info Alert を表示）
+    - src/features/filter/FilterPanel.tsx（営業状態フィルタチップのラベル表記）
+    - src/shared/utils/search-normalize.ts / scripts/build-spot-index.ts（`営業状況不明` でもキーワード検索にヒットするよう検索テキストへ含める）
+
+営業状態データ拡充設計:
+  分類ルール拡充（scripts/lib/spot-transform.ts）:
+    終了・現存せず判定追加:
+      - "廃校・閉鎖・更地・改築され〜となっている表現および「旧〜高校/中学校/小学校」の旧校舎表記を適切に `閉業` または `解体・現存せず` へ分類する。"
+      - "注意: 説明文中の劇中台詞・シーン説明（例: 「閉店まで話していた」「跡地で撮影」等の誤爆パターン）を除外する否定的先読みを維持・精緻化する。"
+    常設施設・屋外判定拡充:
+      - "道路・歩道・通り・坂・橋の北詰/南詰/東詰/西詰・河川敷・川原・海岸・砂浜・浜・岬・湖・池・神社仏閣（寺・大社・神宮・教会）・城跡・屋敷跡・碑・上陸地・祭場地・マリーナ・埠頭・灯台・交差点・商店街・横丁・路地・グラウンド・川テラス・プロムナード等を追加し、屋外・常設ロケーションの取りこぼしを解消する。"
+  再利用可能OSM一括照合スクリプト（scripts/enrich-spot-status.ts）:
+    配置と台帳管理: "`scripts/enrich-spot-status.ts` を新規作成し、`scripts/catalog.yml` と `package.json`（`data:enrich-status`）へ登録する。"
+    CLI引数:
+      - "--provider <auto|osm-api|geoapify|overpass>（デフォルト: auto）"
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--radius <meters>（デフォルト: 130）"
+      - "--concurrency <n>（デフォルト: 3）"
+      - "--delay-ms <ms>（デフォルト: 250）"
+      - "--limit <n>（件数上限、検証用）"
+      - "--report <path>（未特定スポット一覧 JSON 出力先）"
+      - "--merge-json <paths>（Web調査結果JSONの非破壊マージ）"
+      - "--dry-run（ファイル更新せず判定結果サマリーのみ出力）"
+      - "--help"
+    照合・判定アルゴリズム:
+      1: "`data/spots/spots.yml` からステータスが `'不明'` かつ `spot-overrides.yml` に未登録のスポットを抽出する。"
+      2: "近接スポットを空間クラスタリングして OpenStreetMap 公式 Map API v0.6（`/api/0.6/map.json?bbox=...`）へ問い合わせ、未一致分を Geoapify Search API で補完照合する。"
+      3: "名称正規化（全半角・記号除去・英語小文字化・部分一致 / bigram 類似度）と距離・OSM タグを総合評価し、確度の高いマッチのみ自動採用する。"
+      4: "判定マッピング: `disused:*` / `was:*` / `abandoned:*` → 閉店・閉業、`demolished:*` → 解体・現存せず、現役の `shop` / `amenity=restaurant|cafe|bar|fast_food|...` / `tourism=hotel` → 開店中、現役の `amenity=hospital|school|university|townhall|library|...` / `leisure=park|stadium|...` / `highway` / `natural` / `historic` → 常設施設・屋外（商業施設・店舗系は開店中）。"
+      5: "確定した結果は `data/overrides/spot-overrides.yml` の `スポット上書き一覧` へ `最終確認日`・`補足メモ` 付きで冪等・ソート済み追記する（既存手動上書きは絶対に破壊しない）。"
+  Web情報収集による追加補完:
+    方針: >-
+      OSM 一括照合後に残った未特定スポットについて、Web 検索等で実在・営業中・閉店・閉業・解体・常設施設を確認できたものを
+      `data/overrides/spot-overrides.yml` へ根拠付き（確認日＋簡潔な補足メモ）で登録し、`npm run data:import && npm run data:validate && npm run data:build` で一貫反映する。

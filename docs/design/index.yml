@@ -37,3 +37,13 @@
     概要: GitHub Pages自動デプロイ、GitHub Actions CI、環境変数運用、Biome・TypeScript厳格設定、Vitestテスト戦略、Dependabot連携設計
     参照するタイミング:
       - CI/CDワークフロー、環境変数、フォーマッタ、リンター、テスト基盤を整備するとき
+
+  - ファイルパス: docs/design/ui-status-improvements.yml
+    概要: PC画面の検索バー下チップ見切れ修正、営業状況不明ラベル統一、営業状態判定拡充およびOSM一括照合スクリプト設計
+    参照するタイミング:
+      - SearchOverlayのチップ配置修正、営業状態ラベル変更、営業状態情報収集スクリプトを実装・拡張するとき
+
+  - ファイルパス: docs/design/railway-and-nearest-station.yml
+    概要: OpenFreeMap線路・駅レイヤー強調カスタマイズおよびHeartRails Expressによる全スポット最寄り駅データ自動付与の設計
+    参照するタイミング:
+      - 地図スタイルの鉄道・駅視認性改善や最寄り駅データ取得・表示機能を実装・拡張するとき

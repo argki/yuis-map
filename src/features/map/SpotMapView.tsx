@@ -260,8 +260,8 @@ export function SpotMapView({
   );
 
   const customAttribution = showGeoapifyAttribution
-    ? 'Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a> | データ出典: <a href="https://loca.ash.jp/" target="_blank" rel="noopener noreferrer">全国ロケ地ガイド</a>'
-    : 'データ出典: <a href="https://loca.ash.jp/" target="_blank" rel="noopener noreferrer">全国ロケ地ガイド</a>';
+    ? 'Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a> | 駅データ: <a href="https://express.heartrails.com/" target="_blank" rel="noopener noreferrer">HeartRails Express</a> | データ出典: <a href="https://loca.ash.jp/" target="_blank" rel="noopener noreferrer">全国ロケ地ガイド</a>'
+    : '駅データ: <a href="https://express.heartrails.com/" target="_blank" rel="noopener noreferrer">HeartRails Express</a> | データ出典: <a href="https://loca.ash.jp/" target="_blank" rel="noopener noreferrer">全国ロケ地ガイド</a>';
 
   if (!loadedStyle) {
     return null;

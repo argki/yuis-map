@@ -166,14 +166,16 @@ const BUSINESS_STATUS_PRIORITY: Readonly<Record<BusinessStatus, number>> = {
   不明: 0,
 };
 
-const DEMOLISHED_PATTERN = /解体|取り壊|取壊|跡地|現存せず|建て替え|建替え|建替|撤去|消失/;
-const CLOSED_BUSINESS_PATTERN = /閉業|廃業|閉館|閉園|閉院|閉校|営業終了|サービス終了/;
+const DEMOLISHED_PATTERN =
+  /解体|取り壊|取壊|跡地|現存せず|建て替え|建替え|建替|撤去|消失|改築され|更地/;
+const CLOSED_BUSINESS_PATTERN = /閉業|廃業|閉館|閉園|閉院|閉校|廃校|営業終了|サービス終了/;
+const FORMER_SCHOOL_NAME_PATTERN = /^旧.+(?:高校|高等学校|中学校|小学校|学園|校舎)/;
 const CLOSED_SHOP_PATTERN = /閉店(?!まで|後|時間|間際|前)/;
 const SUSPENDED_PATTERN = /休業中|臨時休業|休館中|改修中/;
 const STATUS_NOTE_PATTERN =
-  /閉店|閉業|廃業|閉館|閉園|閉院|閉校|解体|取り壊|跡地|移転|建て替え|建替|改築|改修|休業|立入禁止|立ち入り/;
+  /閉店|閉業|廃業|閉館|閉園|閉院|閉校|廃校|解体|取り壊|跡地|移転|建て替え|建替|改築|改修|休業|立入禁止|立ち入り/;
 const OUTDOOR_OR_PERMANENT_PATTERN =
-  /公園|緑地|広場|神社|八幡|稲荷|天満宮|神宮|大社|寺$|寺院|教会|駅$|空港|港$|埠頭|ふ頭|桟橋|海岸|海浜|海水浴場|砂浜|浜$|岬$|山$|峠$|丘$|渓谷|滝$|湖$|池$|川$|河川敷|運河|橋$|歩道橋|交差点|道路|通り|坂$|並木|踏切|トンネル|城跡|城址|史跡|古墳|牧場|展望台|プロムナード|遊歩道|堤防|高台|ガード下|駅前|ロータリー|階段|駐車場|霊園|墓地|運動場|競技場|スタジアム/;
+  /公園|緑地|広場|神社|八幡|稲荷|天満宮|神宮|大社|寺$|寺院|教会|駅$|空港|港$|埠頭|ふ頭|桟橋|海岸|海浜|海水浴場|砂浜|浜$|岬$|山$|峠$|丘$|渓谷|滝$|湖$|池$|川$|河川敷|河原$|川原$|河口(?:付近)?$|運河|橋$|橋梁$|歩道橋|歩道$|交差点|道路|通り|坂$|坂道$|の道$|沿いの道|並木|踏切|トンネル|城跡|城址|屋敷跡$|邸跡$|史跡|古墳|上陸地|祭場地$|の井戸|牧場|展望台|プロムナード|遊歩道|堤防|高台|ガード下|駅前|ロータリー|階段|駐車場|霊園|墓地|運動場|競技場|スタジアム|グラウンド$|マリーナ$|北詰$|南詰$|東詰$|西詰$|商店街$|横丁$|路地$|線路$|街道$|川テラス$|漁港|^表参道$/;
 
 /**
  * スポット名称・説明文・注釈から初期の営業状態ステータスと補足メモを自動推定する。
@@ -196,7 +198,7 @@ export function inferBusinessStatus(
   if (DEMOLISHED_PATTERN.test(combined)) {
     return { status: '解体・現存せず', statusMemo };
   }
-  if (CLOSED_BUSINESS_PATTERN.test(combined)) {
+  if (CLOSED_BUSINESS_PATTERN.test(combined) || FORMER_SCHOOL_NAME_PATTERN.test(spotName)) {
     return { status: '閉業', statusMemo };
   }
   if (CLOSED_SHOP_PATTERN.test(combined)) {
@@ -598,6 +600,7 @@ export function buildNormalizedDocuments(params: {
         緯度: acc.lat,
         経度: acc.lng,
       },
+      最寄り駅: null,
       営業状態: {
         ステータス: acc.status,
         補足メモ: uniqueMemos.length > 0 ? uniqueMemos.join(' / ') : null,
@@ -641,6 +644,7 @@ export function buildNormalizedDocuments(params: {
             ? override.営業状態.最終確認日
             : baseRecord.営業状態.最終確認日,
       },
+      最寄り駅: override.最寄り駅 !== undefined ? override.最寄り駅 : baseRecord.最寄り駅,
       カテゴリ: override.カテゴリ ?? baseRecord.カテゴリ,
       説明: override.説明 ?? baseRecord.説明,
       検索タグ: uniqueNonEmptyStrings([...baseRecord.検索タグ, ...(override.検索タグ追加 ?? [])]),
