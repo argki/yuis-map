@@ -1,0 +1,344 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "教場0 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神奈川県警本部庁舎",
+				"description": "○神奈川県警察本部"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.641064,
+					35.449933
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小山工業高等専門学校",
+				"description": "○神奈川県警察学校の校門"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.842954,
+					36.319018
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "御殿場市高根西ふれあい広場",
+				"description": "○神奈川県警察学校のグラウンド"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.908152,
+					35.338347
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "明星大学青梅校",
+				"description": "○神奈川県警察学校の花壇"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.266444,
+					35.771075
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "坂道",
+				"description": "○駐在警官が自転車で下っていたヘアピンカーブの坂道(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.137639,
+					35.241094
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "湯さか荘",
+				"description": "○駐在警官がいた旅館「松浅園」(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.097293,
+					35.228086
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "中華街の朱雀門",
+				"description": "○日中弓と芦沢健太郎がタクシーに乗った中華街(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.648208,
+					35.441358
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "山下長津田線",
+				"description": "○日中弓がタクシーを降りて歩いていた道(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.651958,
+					35.442652
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "タイムズ横浜相生町第5",
+				"description": "○現場検証を行っていた駐車場(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.635218,
+					35.448427
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "野毛山公園南側の交差点",
+				"description": "○益野紳祐の妻がひき逃げされた交差点(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.622048,
+					35.444334
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長沢製作所",
+				"description": "○益野紳祐が経営するマスノ製作所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.749972,
+					35.818163
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "路地",
+				"description": "○ポーンショップ海藤のある路地(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.671343,
+					35.279998
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜市立すすき野小学校",
+				"description": "○益野紳祐の娘が通う横須賀市立本多小学校(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.530118,
+					35.579235
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "たまがわ・みらいパーク",
+				"description": "○左柄美幸が訪れた小学校(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.390158,
+					35.691417
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "階段",
+				"description": "○隼田聖子が娘を見送った階段(3,4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.387517,
+					35.648028
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "山田大橋キャンプ場",
+				"description": "○椎垣久仁臣が宇部祥宏に会いに行ったログハウス(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.255586,
+					35.722164
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本大学文理学部",
+				"description": "○愁明医科大学医学部(3) ※1号館"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.634359,
+					35.662827
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜市立市民病院",
+				"description": "○萱場千寿留が診察に行った江名記念病院(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.605737,
+					35.469445
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "文教大学湘南キャンパス",
+				"description": "○興和文化大学(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.416,
+					35.370242
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "地蔵山野営場",
+				"description": "○梨多真夫が住むロッジ(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.393769,
+					35.637094
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "目黒通り",
+				"description": "○戸守研策がタクシーに乗った道路(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.650466,
+					35.6099
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "河野写真館",
+				"description": "○向坂善紀のアトリエ(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.297683,
+					35.426253
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "二岡神社",
+				"description": "○熊之背山登山道(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.949214,
+					35.282047
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "松本歯科医院",
+				"description": "○かるべデンタルクリニック(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.572412,
+					35.639471
+				]
+			}
+		}
+	]
+}

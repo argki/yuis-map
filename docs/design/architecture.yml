@@ -1,0 +1,79 @@
+設計領域: システム全体アーキテクチャおよび技術スタック
+作成日: "2026-12-20"
+参照した調査資料:
+  - docs/research/data-source-loca-ash.yml
+  - docs/research/maps-and-search-api.yml
+  - docs/research/tech-stack-and-versions.yml
+
+全体構成方針:
+  アーキテクチャ種別: 完全静的 SPA（Single Page Application）＋ ビルド時データ事前コンパイル
+  設計の柱:
+    - スマホでの Google マップアプリに近い操作性（フルスクリーン地図・上部検索バー・スワイプボトムシート）を最優先とする。
+    - 地図表示・場所検索の双方でクレジットカード不要かつ自動課金リスク完全ゼロの構成を採用する。
+    - 外部サーバー停止に備え、原本マップデータ（KML / KMZ）をリポジトリ内に永続保管し、再利用可能スクリプトで YAML へ変換する。
+    - クライアントでの YAML パースや大量 DOM 生成を避け、ビルド時最適化 JSON と WebGL クラスタリングで全縮尺の軽快表示を実現する。
+
+採用技術スタック（2026年12月時点の最新安定版）:
+  フロントエンド基盤:
+    UIライブラリ: "react 19.3.x / react-dom 19.3.x"
+    ビルドツール: "vite 8.4.x（Rolldown ベース）"
+    言語: "typescript 7.1.2（strict モード）"
+  UIフレームワーク（カスタムCSS最小化）:
+    コンポーネント: "@mui/material 9.6.0"
+    アイコン: "@mui/icons-material 9.6.0"
+    スタイルエンジン: "@emotion/react / @emotion/styled（MUI v9 推奨安定版）"
+  地図表示基盤:
+    描画エンジン: "maplibre-gl 6.22.0+"
+    Reactラッパー: "react-map-gl 8.1.3（react-map-gl/maplibre サブパス）"
+    ベースマップタイル: "OpenFreeMap ベクタータイル（完全無料・API キー不要・日本語ラベル優先化）"
+  場所検索基盤:
+    メインAPI: "Geoapify Autocomplete API（クレカ不要・日次 3,000 回無料・超過時 429 で安全停止）"
+    フォールバックAPI: "国土地理院住所検索 API（msearch.gsi.go.jp・API キー不要）"
+  データ取得・変換およびスキーマ検証（WebアプリとTypeScript統一）:
+    スクリプト実行: "tsx 4.23.16"
+    ブラウザ自動取得: "playwright 1.66.1（ASH 地図の公式エクスポート UI を実ブラウザで操作）"
+    YAML処理: "yaml 2.9.1"
+    XML解析: "fast-xml-parser 5.12.1"
+    KMZ展開: "fflate 0.8.4"
+    スキーマ検証: "zod 4.6.7"
+    Node型定義: "@types/node 26.6.12"
+  品質管理およびテスト:
+    フォーマッタおよびリンター: "@biomejs/biome 2.6.11（厳格ルール適用）"
+    テストフレームワーク: "vitest 5.1.2"
+
+ディレクトリ構成設計:
+  data:
+    "data/raw/index.yml": 保管中の未加工エクスポート原本一覧と取得メタデータ台帳
+    "data/raw/loca-ash/": "全国ロケ地ガイド（loca.ash.jp）由来エクスポート原本（標準: GeoJSON、KML/GPX にも対応）の保管フォルダ"
+    "data/raw/<source-id>/": 将来追加する外部情報ソース用フォルダ（ソース単位で分離）
+    "data/spots/works.yml": 出演作品マスタ YAML（作品ID・タイトル・種別・時期など）
+    "data/spots/spots.yml": 正規化済みロケ地スポット YAML（規模増大時は地域・ソース別分割に対応）
+    "data/overrides/spot-overrides.yml": 閉店状況更新・説明補完などの手動編集オーバーライド YAML（再変換時に保持）
+  scripts:
+    "scripts/catalog.yml": 再利用可能スクリプトの用途・引数・実行コマンド台帳
+    "scripts/fetch-raw-data.ts": Playwright で公式エクスポート UI から原本データを自動取得・台帳登録する CLI
+    "scripts/import-map-data.ts": GeoJSON / KML / KMZ → 構造化 YAML 変換 CLI
+    "scripts/validate-spots.ts": YAML スキーマ・整合性・重複検証 CLI
+    "scripts/build-spot-index.ts": YAML → フロントエンド用軽量 GeoJSON / 検索インデックス生成 CLI
+    "scripts/adapters/loca-ash/": loca.ash.jp 形式向け取得・変換アダプタ
+    "scripts/lib/": 共通ユーティリティ（YAML I/O、テキスト正規化、距離計算、CLI 引数解析）
+  src:
+    "src/shared/schema/": スクリプトと Web アプリで共有する Zod スキーマ・型定義
+    "src/features/map/": MapLibre 地図描画・WebGL クラスタリング・現在地マーカー
+    "src/features/search/": 場所検索アダプタ（Geoapify / 国土地理院）・周辺距離計算・検索バー
+    "src/features/filter/": 説明文・作品・時期・営業状態の複合フィルタロジックと UI
+    "src/features/spot-detail/": スポット概要ボトムシート・スマホ標準地図アプリ遷移リンク生成
+    "src/theme/": MUI テーマ定義（モバイル最適化・カスタム CSS 最小化）
+    "src/generated/": ビルド時に YAML から自動生成される最適化データ（gitignore またはビルド成果物扱い）
+
+セキュリティ・課金リスク・著作権配慮:
+  自動課金リスクゼロ保証:
+    - クレジットカード登録が必要な API は一切使用しない。
+    - Geoapify の公開 API キーはフロントエンド利用を前提とした無料プランキーのみとし、上限超過時は 429 応答を受け取って国土地理院フォールバックへ自動切替する。
+  XSS対策:
+    - KML の description に含まれる HTML は変換スクリプト段階で完全除去してプレーンテキスト化し、フロントエンドでは `dangerouslySetInnerHTML` を禁止する。
+    - 外部リンク URL は `https:` / `http:` スキーム検証を通したものだけ `rel="noopener noreferrer"` 付きで描画する。
+  帰属表記の必須表示:
+    - OpenStreetMap / OpenFreeMap の著作権表記を地図右下へ常時表示する。
+    - Geoapify 利用時の `Powered by Geoapify` 表記を検索候補パネルまたは地図帰属欄へ明示する。
+    - 各スポット詳細画面に出典元（全国ロケ地ガイド等）と参照 URL を明記する。

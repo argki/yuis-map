@@ -1,0 +1,120 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "リーガル・ハイSP ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧長泉高校",
+				"description": "◎うさぎがおか中学校"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.885375,
+					35.153267
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "白馬コルチナスキー場",
+				"description": "◎服部がスキーで滑っていたフランス アルプス地方のスキー場 ※古美門研介と別府敏子が初めて会ったスキー場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					137.887817,
+					36.776292
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "白馬リゾートホテル ラ・ネージュ東館",
+				"description": "○古美門研介と別府敏子が泊まったホテル"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					137.834828,
+					36.711117
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立科学博物館上野本館",
+				"description": "◎古美門研介が黛真知子にいじめ根絶は不可能だと告げた裁判所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776431,
+					35.716344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本聖書神学校",
+				"description": "◎勅使河原家"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700267,
+					35.721544
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "銀座和光",
+				"description": "○黛真知子と勅使河原勲が訪れた銀座の風景"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.765017,
+					35.671433
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "汐留シオサイト5区イタリア街",
+				"description": "○勅使河原勲が車から降りた場所 ※勅使河原勲と秘書が会っていた場所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.757683,
+					35.661267
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "百穴射撃場",
+				"description": "○古美門研介と勅使河原勲が銃を撃っていた射撃場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.421117,
+					36.045667
+				]
+			}
+		}
+	]
+}

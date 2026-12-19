@@ -1,0 +1,316 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "親バカ青春白書 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "NTT中央研修センタ",
+				"description": "○立青大学"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.588509,
+					35.650862
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "生田スタジオ",
+				"description": "○立青大学"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.525944,
+					35.622042
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "明星大学青梅校",
+				"description": "○立青大学"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.266444,
+					35.771075
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "和洋学園 国分キャンパス",
+				"description": "○立青大学"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.913568,
+					35.747996
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "CAFE SOUL TREE",
+				"description": "○衛藤美咲のバイト先のカフェ"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.618088,
+					35.618134
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷ソラスタ",
+				"description": "○想英社"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.696519,
+					35.656372
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "緑山スタジオ",
+				"description": "○立青大学のテニスコート(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.483044,
+					35.568189
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京スカイツリータウン",
+				"description": "○東京スカイツリー(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.810819,
+					35.709981
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "オーシャンテーブル",
+				"description": "○インカレのイベント会場(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.100314,
+					35.605125
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "居酒屋わっしょい高田馬場店",
+				"description": "○落研の新歓コンパ会場(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.709497,
+					35.710344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿2丁目マンションスタジオ（高商スタジオ）",
+				"description": "○畠山雅治の住むマンション(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.70735,
+					35.690558
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ナビパーク仲町台第7",
+				"description": "○霊媒師が車を停めていたコインパーキング(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.589989,
+					35.537139
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "稲城市立病院",
+				"description": "○立青大学病院(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.485097,
+					35.646844
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "竹岡漁港の白狐川河口付近",
+				"description": "○小比賀太郎が海に向かい歩いていた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.842789,
+					35.207858
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "羽生市産業文化ホール",
+				"description": "○ミスコン会場のホール(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.548397,
+					36.166153
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東急プラザ渋谷",
+				"description": "○小比賀さくらと畠山雅治がデートの待ち合わせをした場所(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700311,
+					35.657656
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ROPE LA LIGNE（ロペラリンニュ）",
+				"description": "○小比賀太郎がデートに同行していた服飾店（1店舗目）(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700311,
+					35.657656
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "OTTIMO VITA（オッティモヴィータ）",
+				"description": "○小比賀太郎、小比賀さくら、畠山雅治が入ったレストランの店内(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700311,
+					35.657656
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "やまと大井町店",
+				"description": "○小比賀さくらが着物の着付けを行った店(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.734664,
+					35.606039
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "階段",
+				"description": "○小比賀太郎らが買い物帰りに通った階段(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.458958,
+					35.617333
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○小比賀さくらと畠山雅治が歩いていた歩道(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.458822,
+					35.617256
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○小比賀太郎と衛藤美咲が話しながら歩いていた住宅街の道路(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.459156,
+					35.617456
+				]
+			}
+		}
+	]
+}

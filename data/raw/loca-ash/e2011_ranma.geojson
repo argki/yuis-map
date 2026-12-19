@@ -1,0 +1,106 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "らんま1/2 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京愛武館道場",
+				"description": "○天道道場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.327133,
+					35.666636
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "埼玉スタジアム2002",
+				"description": "◎早乙女乱馬と早乙女玄馬が戦っていた噴水のある公園 ※埼玉スタジアム2002公園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.716153,
+					35.903125
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浅川の万願寺歩道橋（ふれあい橋）",
+				"description": "◎天道あかねが高校に通う途中にある橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.413658,
+					35.666342
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "恵泉女学園大学",
+				"description": "◎天道あかねが通う高校「風林館高校」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.436325,
+					35.608628
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "オペラハウスの魔法使い",
+				"description": "○カマンベールがいたレストラン"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.712633,
+					35.727117
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アーヴェリール迎賓館/大宮",
+				"description": "◎九能家"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.643742,
+					35.889125
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "港町架道橋",
+				"description": "◎早乙女乱馬が走っていた地下道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.757122,
+					35.653181
+				]
+			}
+		}
+	]
+}

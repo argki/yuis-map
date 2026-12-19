@@ -1,0 +1,498 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "S-最後の警官 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ビル",
+				"description": "◎まんぷく食堂・棟方ボクシングジム"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698739,
+					35.755928
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "警察庁",
+				"description": "◎国家公安委員会・警察庁"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.751242,
+					35.675544
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "津田沼中央総合病院",
+				"description": "◎棟方ゆづるが働く病院"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.018547,
+					35.686961
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "坂道",
+				"description": "○半年前に神御蔵一號が自転車で下った坂道(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.614794,
+					35.625392
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "台東区竹町公園",
+				"description": "◎半年前に神御蔵一號が子供達と触れ合っていた公園(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.780222,
+					35.705783
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日暮里 安全・安心ステーション",
+				"description": "○神御蔵一號が勤務していた「洗足交番」(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.778364,
+					35.728539
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長者町商店街",
+				"description": "◎男たちが警察に向かって発砲していたビル(1) ※村上ビル"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					136.900633,
+					35.172142
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アゼリア地下街",
+				"description": "○棟方ゆづるがショッピングに出かけた地下街(1) ※リーフウォーク"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698014,
+					35.530728
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都営地下鉄国立競技場駅",
+				"description": "○通り魔事件があった地下鉄の駅(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.714111,
+					35.680056
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "さいたまスーパーアリーナ",
+				"description": "◎棟方ゆづるの隣にいた女性が通り魔に襲われた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.630856,
+					35.894625
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "シーフォートスクエア",
+				"description": "○爆発があった都内のビル(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.751453,
+					35.623781
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大垣共立銀行東京支店",
+				"description": "○銀行強盗が入った「日本中央銀行新橋支店」(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.775706,
+					35.677311
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ビル",
+				"description": "○二度目の爆発があった赤坂のビル(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.737192,
+					35.676728
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "うらわ玉家",
+				"description": "○香椎秀樹が要人と会った料亭(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.649736,
+					35.869872
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "石神井川の根村橋",
+				"description": "○蘇我伊織が神御蔵一號に18年前のことを話した橋(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.699481,
+					35.756628
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "成田国際空港第2ターミナル",
+				"description": "○正木圭吾が子供とぶつかった空港のロビー(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.38815,
+					35.773492
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ガイア渋谷店",
+				"description": "△香椎秀樹が話を聞いたパチンコ屋(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.699869,
+					35.658358
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "清里高原ホテル",
+				"description": "○合同訓練のスタート地点(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.423953,
+					35.936372
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "cafe table TERRACE",
+				"description": "○棟方ゆづると横川秋が話していたカフェ(3) ※東京都港区北青山三丁目AOビル3Fから移転"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.709475,
+					35.662892
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "フジテレビ湾岸スタジオ前の道",
+				"description": "○横川秋が乗った車がトラックに囲まれた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.779528,
+					35.620269
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "立飛ホールディングス",
+				"description": "○横川秋が拉致されている平成島倉庫(4) ※立飛リアルエステート"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.41305,
+					35.708964
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "湘南台駅",
+				"description": "？板橋満生が加藤由真に拳銃の弾を渡した駅(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.467094,
+					35.396611
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "猿楽町町会詰所",
+				"description": "◎板橋満生が出頭した交番(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.758156,
+					35.699153
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "かつしかシンフォニーヒルズ",
+				"description": "◎板橋満生が襲われた警察署の階段(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.852203,
+					35.742483
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "世田谷区立烏山公園",
+				"description": "○棟方ゆづると古橋誠二朗の子供がキャッチボールをしていた公園(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.605394,
+					35.674869
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "サンシャインバスターミナル",
+				"description": "○古橋誠二朗が元妻と息子を見送ったバスターミナル(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.720631,
+					35.728428
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "にゅうトンネル",
+				"description": "○バスが止まったトンネル(6,7) ※古橋誠二朗がバスジャック犯に説得したトンネル(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.848453,
+					35.058781
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "富士スピードウェイ",
+				"description": "○バスジャック犯が確保された場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.927722,
+					35.373311
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "聖フランシスコ幼稚園",
+				"description": "○珠洲宮保育園(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.842047,
+					35.77175
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "府中市役所",
+				"description": "○広尾警察署(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.478147,
+					35.669017
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "北総鉄道新柴又駅",
+				"description": "○藤波優子が電車を待っていた駅(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.879794,
+					35.751344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "府中の森公園西側の道",
+				"description": "○速田仁が藤波優子にハンカチを差し出した場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.490028,
+					35.676597
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "天王洲アイル",
+				"description": "◎速田仁が藤波優子にキスした場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.748547,
+					35.623606
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿文化クイントビル",
+				"description": "◎林イルマが男にナンパされた場所(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.6943,
+					35.685486
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "所沢市民文化センターミューズ",
+				"description": "◎事件が起きた「東京中央フォーラム」(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.473481,
+					35.800467
+				]
+			}
+		}
+	]
+}

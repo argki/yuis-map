@@ -1,0 +1,1016 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "全開ガール ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "有明セントラルタワー",
+				"description": "◎鮫島桜川法律事務所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.793681,
+					35.632067
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "西村あさひ法律事務所",
+				"description": "○鮫島桜川法律事務所のオフィス内部"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.740017,
+					35.667228
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "葛飾学園",
+				"description": "◎三つ葉の森保育園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.834153,
+					35.761306
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "呑んべ横丁",
+				"description": "◎「ル・佐藤」がある横丁"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.849753,
+					35.738722
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋江公園",
+				"description": "◎よく出てくる公園 ※鮎川若葉が山田草太と遭遇した公園(1) ※鮎川若葉と山田草太が話をした公園(1) ※鮎川若葉と山田草太がキスした公園(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.842725,
+					35.735611
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "松本記念音楽迎賓館",
+				"description": "◎新堂響一の家"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.616503,
+					35.623222
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "陸上自衛隊第一空挺団空挺教育隊レンジャー宿営地",
+				"description": "○小学生の鮎川若葉が通っていた学校(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.843031,
+					35.141008
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "保田神社",
+				"description": "○小学生の鮎川若葉がラジオ体操をしていた神社(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.840642,
+					35.139092
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "コンラッド東京",
+				"description": "◎鮎川若葉がスピーチをしていたパーティー会場(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.761319,
+					35.663006
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "汐留シオサイト",
+				"description": "◎鮎川若葉が着物のまま電話をかけていたビル街(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.760822,
+					35.6636
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東葉高速鉄道東葉勝田台駅",
+				"description": "○鮎川若葉が電車に乗った駅(1) ※鮎川若葉が電車を降りた後、山田草太が駅員に連行された駅(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.126342,
+					35.715569
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "晴海運河の相生橋",
+				"description": "○鮎川若葉が桜川日向の手を引いて渡っていた橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.788489,
+					35.667378
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "川崎市立多摩病院",
+				"description": "◎桜川日向が運び込まれた病院(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.572575,
+					35.619781
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "BICYCLE SEO 晴海店",
+				"description": "○鮎川若葉が自転車を買った店(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.782431,
+					35.658314
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "和田倉門交差点",
+				"description": "○鮎川若葉が自転車で走っていたビル街の交差点(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.761575,
+					35.682036
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "虎ノ門パストラルホテル解体工事現場",
+				"description": "○鮎川若葉が自転車を止めたキスをしている看板のある場所(2) ※ホテルは2009年解体"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.745117,
+					35.665047
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京弁護士会館",
+				"description": "○鮎川若葉がキスをしているカップルに咳払いしたビル(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.753603,
+					35.674322
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "マ・メール広尾店",
+				"description": "○鮎川若葉がキスマークらだけの服を見た店(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.723656,
+					35.651564
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日比谷公園",
+				"description": "○鮎川若葉がキスをしている子供や鳩を見た公園(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.756658,
+					35.67335
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "メゾン ポール・ボキューズ",
+				"description": "◎鮎川若葉と新堂響一が訪れたレストランの店内(2) ※山田草太の写真が飾ってあった店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698719,
+					35.649628
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "菊香堂",
+				"description": "○小学生の鮎川若葉がパンの耳をもらいに行っていた「菊香堂」(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.838225,
+					35.139147
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "いさみ屋小竹向原店",
+				"description": "？鮎川若葉と汐田そよ子が買い物に行ったスーパー(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.681592,
+					35.743292
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都立汐入公園",
+				"description": "○子供たちがお弁当を食べた公園(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.813278,
+					35.739836
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "京成立石駅付近の奥戸街道",
+				"description": "○弁当箱を持った鮎川若葉が走っていた通り(2) ※アーケードのシーンの前後とも奥戸街道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.849392,
+					35.737167
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "立石駅通り商店街",
+				"description": "○弁当箱を持った鮎川若葉が走っていたアーケード(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.849392,
+					35.737722
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "泉ガーデンタワー",
+				"description": "◎ブライトン・ホールディングスのあるビル(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.739436,
+					35.664572
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ザ・キャピトルホテル東急",
+				"description": "○桜川昇子がブライトンのCEOとミーティングをしていた部屋(3) ※ザ・キャピトルスイート"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.741019,
+					35.674028
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "割烹みや古",
+				"description": "○山田草太と汐田そよ子が訪問した小料理屋(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.796483,
+					35.685728
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浅川医院",
+				"description": "○山田草太と汐田そよ子が訪問した浅川医院(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.807261,
+					35.668089
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大横川の新田橋",
+				"description": "◎山田草太と汐田そよ子が別れた橋(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.806986,
+					35.668825
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "台東区竹町公園",
+				"description": "◎鮎川若葉が新堂響一の車から降ろしてもらった場所(3) ※鮎川若葉と山田草太が話をした公園(3)、新堂響一が鮎川若葉に告った場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.780222,
+					35.705783
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "青山通り外苑前交差点",
+				"description": "○新堂響一が車を走らせていた夜の大通り(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.716956,
+					35.670058
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "隅田川の永代橋",
+				"description": "○山田草太が自転車で渡っていた橋（最初のシーン）(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.788478,
+					35.675872
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本橋川の豊海橋",
+				"description": "○山田草太が自転車で渡っていた橋（次のシーン）(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.786569,
+					35.677433
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "山形銀行東京支店",
+				"description": "◎鮎川若葉が現金を引き出したATM(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.770594,
+					35.676094
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "PINKO恵比寿三越グラススクエア店",
+				"description": "○鮎川若葉が汐田そよ子と洋服を買いにいった店(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.713058,
+					35.643289
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ラフェ・クレール",
+				"description": "◎鮎川若葉が桜川昇子に忠告されたレストラン(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.730772,
+					35.619467
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "丸の内マイプラザ前の道",
+				"description": "○汐田そよ子が告白することを鮎川若葉に話した場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.762406,
+					35.679008
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "フジゴルフセンター",
+				"description": "○ゴルフ体験レッスンの会場(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.806872,
+					35.666064
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "西郷橋",
+				"description": "○山田草太がレストランに行くときに鮎川若葉に電話した場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.696803,
+					35.650656
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "恵比寿ガーデンプレイス",
+				"description": "○鮎川若葉と新堂響一が待ち合わせた広場(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.713297,
+					35.643006
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "月島西仲通り商店街",
+				"description": "◎鮎川若葉が山田草太に「あなたは災いだ」と言った商店街(4) ※汐田そよ子が山田草太に告白した商店街(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.782603,
+					35.664358
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ザ コルトーナ シーサイド台場",
+				"description": "○鮎川若葉と新堂響一が食事をしていたレストラン(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.773508,
+					35.627861
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "MINX セントラル店",
+				"description": "○桜川日向が忘れ物を置いてきた美容室(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702908,
+					35.665783
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "羽田空港第1旅客ターミナルビル",
+				"description": "○リリカが帰国した空港（遠景）(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.783997,
+					35.5488
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "成田国際空港第2ターミナル",
+				"description": "○リリカが帰国した空港（到着ロビー）(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.38815,
+					35.773492
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "中国料理 唐宮",
+				"description": "○桜川昇子と桜川日向の食事に鮎川若葉が同席したレストラン(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.770714,
+					35.626217
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "隅田川の中央大橋",
+				"description": "○桜川日向と鮎川若葉がアパートに向かって歩いていた橋(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.784431,
+					35.672128
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "佃小橋",
+				"description": "◎桜川日向と鮎川若葉が「ル佐藤」に向かって歩いていた赤い橋(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.783339,
+					35.667272
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "深川不動尊",
+				"description": "◎鶏井宏が子供達をつれて歩いていた神社(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.798103,
+					35.672539
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ワタベウェディング東京グランドプラザ",
+				"description": "○鮎川若葉がウエディングドレスを見ていた店(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.771194,
+					35.679192
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "銀座東武ホテル",
+				"description": "○山田草太とリリカが会っているのを鮎川若葉が尾行したホテル(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.764883,
+					35.668469
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "隅田公園",
+				"description": "○鮎川若葉が山田草太に山田ビー太郎に説明するように話した公園(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.798292,
+					35.710792
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京シティエアターミナル（T-CAT）",
+				"description": "◎山田草太と山田ビー太郎がリリカを見送りに行った場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.787458,
+					35.681878
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "青山ラピュタガーデンAltomond",
+				"description": "◎鮎川若葉と新堂響一の結婚披露パーティー会場(7,8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.72005,
+					35.670958
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八芳園",
+				"description": "◎鮎川若葉の父が頭を下げた結納の会場(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7287,
+					35.638436
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○鮎川若葉の父がトラックに乗った場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.767328,
+					35.664694
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "昭和通りの歩道橋",
+				"description": "○鮎川若葉が通帳を見ていた歩道橋(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.764044,
+					35.667128
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "店舗",
+				"description": "○山田草太と山田ビー太郎が立ち寄った「食べタロー」が売られている店(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.740897,
+					35.730553
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "巣鴨駅前交差点",
+				"description": "○マルハ工房存続の署名活動をしていた路上(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.739614,
+					35.732867
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "青山壱番館渋谷店",
+				"description": "○花村仁が桜川昇子にマルハ工房存続の相談をした喫茶店(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.707883,
+					35.657092
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "江戸川の土手",
+				"description": "○かつて花村仁が桜川昇子に話しかけようとした土手(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.8877,
+					35.774569
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "沖縄料理仲宮里",
+				"description": "○山田草太と汐田そよ子が買い出しに行った沖縄料理の店(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.775081,
+					35.672939
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新河岸川の舟渡大橋",
+				"description": "◎鮎川若葉が山田草太に自分の気持ちを伝えた橋(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.672881,
+					35.791444
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "富士急ハイランド",
+				"description": "○山田ビー太郎とリリカたちが遊びに行った遊園地(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.779061,
+					35.484964
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "隅田川の佃大橋",
+				"description": "◎鮎川若葉と山田草太が遊園地の帰りに話しながら歩いていた橋(10) ※鮎川若葉の靴が壊れた橋(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.780811,
+					35.66805
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "岩井海岸",
+				"description": "◎山田ビー太郎と桜川日向がいた海(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.841303,
+					35.092375
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ル・マーキー",
+				"description": "○新堂響一と鮎川若葉が飲んでいたバー(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.725947,
+					35.712961
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カフェ ラ・ボエーム",
+				"description": "○鮎川若葉がウェディングドレスを着ていた結婚式場の控室(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.764722,
+					35.523956
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "フルーツパーク富士屋ホテル",
+				"description": "◎結婚式の会場(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.661958,
+					35.703028
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京証券取引所",
+				"description": "◎1年後に桜川昇子が記者に囲まれているのを鮎川若葉が見たビル(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.779267,
+					35.682294
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "蚕糸の森公園",
+				"description": "◎桜川日向が通う小学校の門(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.656025,
+					35.697678
+				]
+			}
+		}
+	]
+}

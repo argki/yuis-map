@@ -1,0 +1,330 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "恋空(映画) ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "伊呂波川の河川敷",
+				"description": "◎ヒロと美嘉の思い出の川原 ※高津橋とその下流の川原の一本木"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.297981,
+					33.567828
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧大分県立佐賀関高校",
+				"description": "◎美嘉やヒロが通う北崚高校 ※2007年3月末で廃校になった"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.870522,
+					33.243725
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR日豊本線行橋駅",
+				"description": "◎美嘉が電車に乗った駅"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					130.970028,
+					33.728525
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR日豊本線宇佐駅北側",
+				"description": "◎美嘉が乗った電車が通過するカーブ"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.411442,
+					33.535275
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大分川河口付近",
+				"description": "◎近くに船溜まりがある通学路の土手"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.615153,
+					33.255622
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大野川右岸緑地",
+				"description": "◎美嘉とヒロが自転車二人乗りして走った桜並木 ※約2kmの桜並木で詳細地不明のため代表地で登録"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.704417,
+					33.248194
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小坂の坂道",
+				"description": "◎美嘉とヒロが自転車二人乗りして下った坂道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.490219,
+					33.347483
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "セントポルタ中央町",
+				"description": "○ヒロと美嘉がペアリングを買った露天があった商店街 ※ロケ予定地は隣接の若草公園だったが雨天のためアーケード内に移動した"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.605967,
+					33.236261
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "かんたんサーカス",
+				"description": "◎美嘉が倒れたクリスマスイベントをやっていた公園 ※2007年12月25日までイルミネーションを再現"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.583767,
+					33.247039
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "住吉川",
+				"description": "◎ヒロのキスを目撃した美嘉が、急いで帰る時に渡る橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.604478,
+					33.245086
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "富士写真館",
+				"description": "◎ヒロから頼まれて現像に出した写真屋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.584022,
+					33.245181
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日豊本線沿いの道路",
+				"description": "◎ヒロの容態悪化を聞いた美嘉が携帯を持って走る道路"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.262011,
+					33.572003
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "周防灘沿いの線路",
+				"description": "◎美嘉が乗った電車が走る海岸"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.107889,
+					33.617436
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR日豊本線東別府駅",
+				"description": "◎美嘉が電車を降りた駅"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					131.510672,
+					33.267814
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千手山公園",
+				"description": "◎花壇と観覧車のある公園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.744156,
+					36.572764
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京電力新エネルギーパーク前の道路",
+				"description": "◎美嘉がヒロを待っていたバス停"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.831842,
+					35.352044
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "木更津金田IC北側",
+				"description": "◎辛い目に遭う花畑"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.92545,
+					35.433397
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "フライングガーデン鹿沼店",
+				"description": "◎ヒロが美嘉にプロポーズしたレストラン"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.778597,
+					36.552644
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "牛久愛和総合病院",
+				"description": "◎美嘉が運ばれた病院"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.142822,
+					35.998472
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "作新学院大学",
+				"description": "◎優が通っている大学"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.977475,
+					36.542786
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "産業技術総合研究所つくばセンター",
+				"description": "○優と美嘉が歩いていた銀杏並木"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.134631,
+					36.062622
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "和田長浜海岸",
+				"description": "◎優が美嘉にプロポーズした海岸 ※通称は長浜海水浴場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.616092,
+					35.190192
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "磯山神社",
+				"description": "◎美嘉がお参りをした神社"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.749319,
+					36.497036
+				]
+			}
+		}
+	]
+}

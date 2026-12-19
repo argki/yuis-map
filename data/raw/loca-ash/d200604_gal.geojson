@@ -1,0 +1,848 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "ギャルサー ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立代々木競技場",
+				"description": "◎エンゼル・ハートのメンバーがパラパラを踊っている場所 ※エンゼルハートのメンバーがパラパラの練習をしていた場所(2) ※リカとサキが話していた階段(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.701133,
+					35.666961
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "AKs",
+				"description": "◎柳下哲雄の喫茶店「クリフォード」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.709818,
+					35.665844
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "原宿クエスト",
+				"description": "◎相川勇作が働くドラッグストア「QUEST」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703461,
+					35.669583
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "◎よく出てくる線路沿いの道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706131,
+					35.653156
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ビル",
+				"description": "◎エンゼル・ハートのたまり場のビル ※旧Furaの建物"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.704894,
+					35.655208
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "建物",
+				"description": "◎一ノ瀬誠が勤務する「宇田川東交番」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7088,
+					35.652189
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "クア・アイナ渋谷宮益坂店",
+				"description": "○エンゼル・ハートのメンバが良く行く喫茶店の店内 ※サキがシズカにメールを出していた店の店内(1) ※リカが金を借りた店の店内(2) ※ナギサがホットコーヒーを注文した店の店内(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.705272,
+					35.660561
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷駅",
+				"description": "◎よく出てくる駅前"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700811,
+					35.659225
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷丸井",
+				"description": "◎よく出てくる繁華街"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700639,
+					35.661306
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷PARCO",
+				"description": "◎よく出てくる繁華街"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698953,
+					35.662017
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "緑山スタジオ",
+				"description": "◎渋谷の公園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.483044,
+					35.568189
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鴻の巣",
+				"description": "◎ジェロニモ3世がいるアリゾナの岩場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.246631,
+					36.354608
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "内山牧場",
+				"description": "◎ジェロニモ3世がいるアリゾナの見晴らしの良い山 ※荒船山が見える牧場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.607472,
+					36.239919
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "須川湖",
+				"description": "◎ジェロニモ3世がいるアリゾナの湖"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.255986,
+					36.367842
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東運ウェアハウス本社倉庫",
+				"description": "○北島進之助が薬の取引？に行った倉庫(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.751686,
+					35.636658
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "NHK放送センター",
+				"description": "◎北島進之助とサキが話していた並木道(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698161,
+					35.665933
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Office DEPOT渋谷宮益坂店の前の道",
+				"description": "○サキとシズカがエンゼル・ハートに入った直後に歩いていた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.704683,
+					35.659994
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "津田塾会",
+				"description": "☆北島進之助がビルから落ちるサキをロープで助けたビル(1) ※サキがユリカを待っていた六本木警察署(4) ※2015年解体"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.710494,
+					35.680681
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神宮前六丁目交差点",
+				"description": "○早川晶子が引ったくりに遭った場所(2) ※リカがサキにコスチューム代を渡した交差点(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702158,
+					35.663853
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神南ビル",
+				"description": "○北島進之助が泥棒を見失った場所(2) ※サキが北島進之助に慰謝料を請求しているのをリカが見た場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.701311,
+					35.664619
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "桑沢デザイン研究所",
+				"description": "○エンゼルハートのメンバーがリカの悪口を言っていた屋上(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700075,
+					35.665311
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "明治通り近くの旧隠田川上の通り",
+				"description": "○北島進之助がランを見た場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702464,
+					35.66295
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "路地",
+				"description": "○ランが電柱にぶつかり鞄を取られた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703744,
+					35.658697
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷駅東口",
+				"description": "○一ノ瀬誠が独り肩を落として歩いていた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702883,
+					35.658794
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷中学高等学校前の旧隠田川上の通り",
+				"description": "○モモが引ったくりにあった場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702742,
+					35.663561
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "明治通り",
+				"description": "◎一ノ瀬誠が投げた焼き物がひったくりの頭に命中した場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702033,
+					35.662264
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "宮益坂上交差点",
+				"description": "○北島進之助がサキが話しているときにナギサを見つけた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.705711,
+					35.660172
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日比谷シティ",
+				"description": "◎渋谷中央通り商店街70周年大感謝祭の会場(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.754325,
+					35.670322
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "後楽園ホール",
+				"description": "○ジェロニモ3世が「ジョージが雪辱果たす」と聞いて想像していた後楽園ホール(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.751819,
+					35.704281
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鶴見川の青少年サイクリングコース",
+				"description": "○ナギサがダイエットで走っていた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.597894,
+					35.517825
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷区役所交差点東側の道",
+				"description": "○ナギサが自分の写真を破った場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.699592,
+					35.664742
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "オルガン坂近くの階段",
+				"description": "◎ナギサが、サキが差し出したりんごを投げ捨てた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.697114,
+					35.662572
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京拘置所",
+				"description": "○ユリカが父親に会いに行った東京拘置所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.819594,
+					35.760342
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "駒沢オリンピック公園",
+				"description": "◎エンゼルハートがテレビ番組の取材を受けた公園(4) ※北島進之助がユリカ宛の同窓会の案内葉書をサキに見せた場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.662361,
+					35.624353
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "CELEB",
+				"description": "○ユリカとサキが働いていた六本木のキャバクラ(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703044,
+					35.695447
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "表参道",
+				"description": "○雪絵がユリカに声をかけた場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.709772,
+					35.666617
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "歌舞伎町の繁華街",
+				"description": "○北島新之助がイモコを探していた繁華街(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703572,
+					35.696017
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "代々木八幡前交差点",
+				"description": "○サキとユリカが歩いていた道(4) ※北島進之助がサキに、ユリカのことを聞いていた場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.687908,
+					35.671394
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "山手通りの歩道橋",
+				"description": "○ユリカがアルバイトしていた歩道橋(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.687686,
+					35.675142
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "中央環状新宿線事業用地",
+				"description": "○ユリカとサキが喧嘩してコンクリートの中に落ちた場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.688547,
+					35.679725
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東品川海上公園のアイル橋",
+				"description": "○北島進之助がユリカが嘘をついているといった橋(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.749408,
+					35.618078
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本テレビタワー",
+				"description": "？聖桜女子大学同窓会会場(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.759628,
+					35.664489
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "◎スミレが電話に出なかった言い訳をしながらサキとシズカと3人で走っていた線路沿いの道(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.707978,
+					35.650192
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Shibuya O EAST",
+				"description": "○レミとナギサが謝りにいったイベント会場(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.695553,
+					35.658458
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "生田スタジオ",
+				"description": "○エンジェルハートがパラパラの練習をしていた場所(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.525944,
+					35.622042
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "石堂寺",
+				"description": "◎一ノ瀬誠の実家「石堂寺」(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.957858,
+					35.052142
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "実践女子短期大学",
+				"description": "☆サキ、スミレ、シズカ、リカが通う「南都下高校」の門(8) ※2014年に解体された"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.395883,
+					35.672006
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧竜泉中学校",
+				"description": "◎南都下高校の校庭(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.789711,
+					35.725411
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "明治通り",
+				"description": "○教頭がギャルサーを探していた場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702028,
+					35.664144
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ファイアーストリート",
+				"description": "○教頭がサキを見失ったあと、リカを見た場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.701206,
+					35.664019
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "室井果実店",
+				"description": "○レミが土谷守を殴った八百屋(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.672769,
+					35.688003
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "跨線橋",
+				"description": "○サキがレミを追いかけていた線路の歩道橋(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706833,
+					35.651986
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カフェ・ド・フェシエ",
+				"description": "☆レミが、付き合っていた男に自分の名前が妹子であることを知られた店(9) ※2008年2月27日閉店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.696769,
+					35.651117
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "茶道会館",
+				"description": "○早川晶子の婚約者の実家の秋田家(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.695267,
+					35.712889
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "共済組合青山病院",
+				"description": "☆北島進之助が手当てを受けていた「青山病院」(終) ※2007年末閉院、2008年解体"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706353,
+					35.663089
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "菅平牧場",
+				"description": "○一ノ瀬誠が土に埋まったジェロニモ3世を見つけた農地(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.368519,
+					36.5323
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "唐沢の滝",
+				"description": "○救いの儀式の材料を探していた滝(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.337669,
+					36.519889
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京倉庫運輸ビル",
+				"description": "○北島進之助とモモとジェロニモ3世がヘリコプターでアリゾナに帰ったヘリポート(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.752194,
+					35.637733
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "梨花幼稚園",
+				"description": "◎シズカが働いていた幼稚園(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.509036,
+					35.649806
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "布良海岸",
+				"description": "○エンゼルハートのメンバーが3年後に集まった渡良原海岸(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.824781,
+					34.913175
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,638 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "掟上今日子の備忘録 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "黒田記念館",
+				"description": "◎サンドグラス"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.773317,
+					35.718881
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "QVCスクエア",
+				"description": "◎皆原製作所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.039468,
+					35.646863
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鬼子母神",
+				"description": "○隠館厄介が子供の頃に鳥のフンがあたった神社(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.713325,
+					35.722092
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "江戸川河川敷",
+				"description": "○隠館厄介が高校受験のときに目の前に隕石が落下した堤防(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.903203,
+					35.721674
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "辰巳の森海浜公園",
+				"description": "○隠館厄介が大学生のときに身代金を拾った公園(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.816392,
+					35.650261
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "川崎市役所本庁舎",
+				"description": "○隠館厄介が拘留された一二三警察署(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703064,
+					35.530822
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浦安総合公園前の交差点",
+				"description": "○隠館厄介が突然車に連れ込まれた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.925764,
+					35.636275
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ららぽーと豊洲",
+				"description": "◎掟上今日子と隠館厄介が話しながら歩いていたライトアップされた橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.792153,
+					35.654122
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ロングウッドステーション",
+				"description": "○ゴンゴル社(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.205304,
+					35.47173
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "デイリーヤマザキ浦安千鳥店",
+				"description": "○隠館厄介が現金を引き出すのを掟上今日子が見たコンビニ(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.899444,
+					35.623925
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Randy",
+				"description": "◎掟上今日子が鯨井留可と会っていたオープンカフェ(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.741456,
+					35.665936
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "末広堂書店",
+				"description": "○掟上今日子が確認に行った書店(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.693411,
+					35.692956
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ティップネス南行徳店",
+				"description": "○鯨井留可が警察から説明を受けたプール(2) ※掟上今日子が鯨井留可と対決したプール(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.900598,
+					35.673116
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立科学博物館上野本館",
+				"description": "◎掟上今日子と隠館厄介が車を取りに行きながら話していた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776431,
+					35.716344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "テクノガーデン前の歩道橋",
+				"description": "○事件当日の2時に鯨井留可が宇名木九五と電話で話していた歩道橋(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.040945,
+					35.650058
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京体育館",
+				"description": "○4年前に鯨井留可が宇名木九五の不正を密告した公衆電話(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.712492,
+					35.67975
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "打瀬二丁目公園",
+				"description": "○鯨井留可が小説「改心刑」を読んでいた公園(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.043148,
+					35.641717
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "上野駅広小路口前のペデストリアンデッキ",
+				"description": "◎掟上今日子がポスターを見ていた駅(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.777042,
+					35.712011
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ビューティー＆ウェルネス専門職大学",
+				"description": "◎東洋美術館(3) ※放映時は、オンワード総合研究所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.572203,
+					35.569394
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "シーフォートスクエア",
+				"description": "○掟上今日子と隠館厄介が話していたレストラン(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.751453,
+					35.623781
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "BBスタジオ横浜HILLS",
+				"description": "○掟上今日子と隠館厄介が訪問した水本家(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.647703,
+					35.437433
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "隅田川テラス",
+				"description": "◎隠館厄介が掟上今日子に告白しようとした川沿い(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.785264,
+					35.673933
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京都目黒区総合庁舎",
+				"description": "◎隠館厄介が仕事を探しに行った「ハローワーク台東」(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698331,
+					35.641269
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東品川海上公園",
+				"description": "○隠館厄介が頭に落ちてきた鳥のフンを洗った公園(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.749075,
+					35.617608
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立病院機構災害医療センター",
+				"description": "○也川塗が訪問した病院(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.4096,
+					35.706515
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都市センターホテル",
+				"description": "○作創社(5,7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.738878,
+					35.681128
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "フランスベーカリー",
+				"description": "○幕間まくるが入った軽井沢のベーカリーショップ(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.636056,
+					36.359311
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "凸凹堂軽井沢",
+				"description": "○幕間まくるが出てきた凸凹堂(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.634923,
+					36.357889
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浅間家畜養成牧場",
+				"description": "○掟上今日子と隠館厄介が話していた夕陽が見える高台(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.593262,
+					36.437207
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ヴァリエテ本六",
+				"description": "○隠館厄介が退職した古本屋「無限古書店」(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.758776,
+					35.714762
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Bellenote",
+				"description": "○隠館厄介が探偵に頼みに行った店(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.794642,
+					35.717872
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "生田スタジオ",
+				"description": "○五十嶺学園の正門(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.525944,
+					35.622042
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "木更津総合高等学校",
+				"description": "○私立五十嶺学園の中庭(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.95625,
+					35.375964
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "シルビア",
+				"description": "○隠館厄介が重信から仕事の依頼を受けた喫茶店(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.789283,
+					35.7773
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "青海南埠頭公園",
+				"description": "◎掟上今日子と隠館厄介が話していた海沿いの公園(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.775825,
+					35.615411
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京国際交流館",
+				"description": "◎アパレルショップがあるビル(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.775269,
+					35.620411
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "そば処和樂",
+				"description": "○隠館厄介が元探偵の工藤を訪問したそば処(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.30947,
+					35.784884
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "センタープロムナード（有明側）",
+				"description": "○掟上今日子と隠館厄介が歩いていた並木道(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.789256,
+					35.631275
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ホテルクラスカ",
+				"description": "◎結納坂の会社「縁結人」が入るビル(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.694478,
+					35.628656
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "西和商事",
+				"description": "○隠館厄介が働く「ヒナコ不動産」(9,終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.284088,
+					35.787772
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "キラキラ橘商店街",
+				"description": "○掟上今日子が買い出しに行った商店街(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.823769,
+					35.714439
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "代々木大山公園",
+				"description": "◎隠館厄介が掟上今日子を尾行した公園(終) ※澤野が隠館厄介に、掟上今日子と会わないように話した公園(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.675536,
+					35.671808
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "佐竹商店街",
+				"description": "○掟上今日子と結納坂がのたくりの日に歩いていたヒナコ商店街(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7811,
+					35.704764
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "豊ヶ丘北公園への階段",
+				"description": "○隠館厄介が結納坂の部下に襲われそうになった階段(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.437814,
+					35.62949
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "加平谷中地下歩道",
+				"description": "○掟上今日子が原稿を持って逃げたトンネル(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.831836,
+					35.781512
+				]
+			}
+		}
+	]
+}

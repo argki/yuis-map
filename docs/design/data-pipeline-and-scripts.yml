@@ -1,0 +1,107 @@
+設計領域: 原本データ保管および再利用可能データ変換スクリプト設計
+作成日: "2026-12-20"
+準拠ルール:
+  - .agents/rules-yml/scripts-and-automation.yml
+  - .agents/rules-yml/coding-and-tech-policy.yml
+  - .agents/rules-yml/command-and-environment.yml
+
+原本データ保管フォルダと運用設計:
+  格納フォルダ:
+    全国ロケ地ガイド用: data/raw/loca-ash/
+    将来ソース用拡張規約: "data/raw/<source-id>/（例: data/raw/manual/, data/raw/official/）"
+    原本管理台帳: data/raw/index.yml
+  サービス終了対策の運用手順:
+    1: "npm run data:fetch（初回確認時は --dry-run または --limit 1 を推奨）を実行し、loca.ash.jp から辿れる ASH 地図の公式エクスポート UI 経由で原本ファイル（標準: .geojson）を data/raw/loca-ash/ へ自動保存し、data/raw/index.yml を自動更新する。"
+    2: "必要に応じてブラウザから手動エクスポートしたファイル（GeoJSON / KML / KMZ）を data/raw/loca-ash/ へ追加配置することも可能。"
+    3: "npm run data:import を実行し、data/spots/ 配下の YAML を更新する（手動補完分は data/overrides/ から自動マージ保持）。"
+    4: "npm run data:validate でスキーマ・座標・整合性を検証し、差分を確認してコミットする。"
+
+再利用可能スクリプト構成（scripts/）:
+  台帳ファイル:
+    パス: scripts/catalog.yml
+    役割: 全再利用可能スクリプトの名称・概要・主要引数・npm script 名を一元管理し、車輪の再発明を防ぐ。
+  スクリプト0_原本ファイル自動ダウンロードCLI:
+    ファイルパス: scripts/fetch-raw-data.ts
+    npmコマンド: "npm run data:fetch"
+    方式と安全配慮:
+      - "Playwright（実ブラウザ）で出演作品一覧ページを開き、各作品のロケ地マップ（ASH地図: view.ash.jp）の公式「エクスポート」UI を正規操作してダウンロードする。"
+      - "403 制限のある curl 等の直接取得や User-Agent 偽装によるアクセス制御回避は行わない。"
+      - "サーバー負荷配慮のため 1 作品ごとに待機間隔（デフォルト 3500ms）を設け、既存保存済みファイルはデフォルトでスキップする（途中再開・差分更新対応）。"
+    CLI引数仕様:
+      "--source <source-id>": "取得アダプタ種別（デフォルト: loca-ash）"
+      "--url <cast-url>": "取得元キャスト一覧ページ URL（デフォルト: https://loca.ash.jp/cast/argkyuix.htm。他俳優ページにもそのまま再利用可能）"
+      "--output <dir>": "原本保存先ディレクトリ（デフォルト: data/raw/loca-ash）"
+      "--index <path>": "原本管理台帳 YAML パス（デフォルト: data/raw/index.yml）"
+      "--format <geojson|kml|gpx>": "ASH地図エクスポート形式（デフォルト: geojson）"
+      "--style <with|without>": "エクスポートのスタイル有無（デフォルト: with）"
+      "--delay-ms <ms>": "作品間の待機ミリ秒（デフォルト: 3500、下限 1000ms で安全保護）"
+      "--limit <n>": "最大取得件数（動作確認用の 1 件テスト等に利用）"
+      "--work-id <id>": "特定の作品IDのみ取得（カンマ区切りまたは複数指定可）"
+      "--force": "既存ファイルが存在しても再ダウンロードして上書きする"
+      "--dry-run": "作品一覧の収集と取得予定一覧の表示のみ行い、ファイル保存・台帳更新を行わない"
+      "--headed": "ブラウザ画面を表示した状態で実行する（デバッグ・目視確認用）"
+      "--browser-channel <channel>": "使用するブラウザチャネル（例: chrome。未指定時はシステム Chrome を優先利用し、なければ Playwright Chromium を使用）"
+      "--help": "使用方法と引数一覧を表示"
+    内部処理パイプライン:
+      1_作品一覧取得: "対象キャスト一覧ページをブラウザで開き、作品テーブルから 作品ID・作品タイトル・制作年・作品種別プレフィックス・個別作品URL・ロケ地マップURL（https://loca.ash.jp/cgi/locamap.cgi?id=<作品ID>）を抽出する。"
+      2_対象フィルタと既存スキップ判定: "--work-id / --limit 適用後、出力先ファイル（<作品ID>.<format>）が既存かつ --force 未指定のものをスキップ対象として分離する。"
+      3_公式エクスポート操作: "各作品のロケ地マップ URL へ遷移して地図読み込み完了を待機し、メニュー（#m-id-18-icon）→ エクスポート（#m-id-14）→ 形式選択（select[name='format']）→ スタイル選択 → OK クリックによりダウンロードイベントを受信して <作品ID>.<format> として保存する。"
+      4_内容検証と台帳自動更新: "保存したファイルが空でないこと・GeoJSON なら JSON パース可能であることを検証し、SHA-256 ハッシュ・ファイルサイズ・地点数（GeoJSON features 件数等）・取得日・元URL を data/raw/index.yml へ冪等マージ更新する。"
+      5_エラー隔離とサマリー出力: "1作品失敗しても全体を止めずエラー記録して後続を続行し、最後に成功・スキップ・失敗件数と失敗作品ID一覧を標準出力へ報告する（失敗あり時は非ゼロ終了コード）。"
+  スクリプト1_マップデータ変換CLI:
+    ファイルパス: scripts/import-map-data.ts
+    npmコマンド: "npm run data:import"
+    対応入力形式:
+      - ".geojson（ASH地図エクスポート標準形式）"
+      - ".kml（UTF-8 / Shift_JIS 自動判別または明示指定）"
+      - ".kmz（fflate で ZIP 解凍し内部の .kml を自動抽出）"
+      - "ディレクトリ指定による複数ファイル一括取り込み"
+    CLI引数仕様:
+      "--source <source-id>": "変換アダプタ種別（デフォルト: loca-ash）"
+      "--input <path>": "入力ファイルまたはフォルダ（デフォルト: data/raw/loca-ash）"
+      "--output <path>": "出力先 YAML（デフォルト: data/spots/spots.yml）"
+      "--works <path>": "作品マスタ YAML（デフォルト: data/spots/works.yml）"
+      "--overrides <path>": "手動オーバーライド YAML（デフォルト: data/overrides/spot-overrides.yml）"
+      "--dry-run": "ファイル書き込みを行わず変換件数・差分サマリー・警告のみ表示"
+      "--help": "使用方法と引数一覧を表示"
+    内部処理パイプライン:
+      1_入力収集と展開: 指定パスから KML/KMZ を決定論的ソート順で収集し、KMZ はメモリ上で解凍して XML 文字列を取得する。
+      2_XMLパース: fast-xml-parser で Document / Folder / Placemark 階層を解析する（Folder 名に作品名や区分が入る場合はコンテキスト継承）。
+      3_座標変換と検証: "`<Point><coordinates>` の「経度,緯度[,高度]」を `{ 緯度, 経度 }` へ正しく反転変換し、異常座標は警告出力してスキップまたはエラー報告する。"
+      4_説明文クレンジングとURL抽出: HTML タグを安全に除去して改行を整え、`<a href>` から参照 URL を出典情報へ抽出する。
+      5_構造化属性の自動推定:
+        営業状態推定: "説明文や名称内のキーワード（例: 閉店、閉業、営業終了、休業中、解体、取り壊し、跡地、現存せず、公園・神社・駅等）から初期ステータスを自動判定する。"
+        作品・時期推定: "ファイル名、Folder 名、説明文内の作品名パターンや西暦（例: 2016年等）を works.yml のタイトル・別名辞書と照合し、登場作品一覧へ構造化する。"
+      6_重複統合と決定論的ID生成: 同一座標（近接閾値内）かつ同一名称のスポットを 1 スポットへ統合し、登場作品一覧・出典一覧をマージする。
+      7_オーバーライド非破壊マージ: "data/overrides/spot-overrides.yml の該当 スポットID の手動編集値（営業状態・補足メモ・住所・タグ等）を優先適用する。"
+      8_検証と安定出力: Zod スキーマ検証を通したうえで、スポットID 順にソートして yaml パッケージで整形出力する（冪等性保証）。
+
+  スクリプト2_スポットデータ検証CLI:
+    ファイルパス: scripts/validate-spots.ts
+    npmコマンド: "npm run data:validate"
+    検証項目:
+      - "works.yml / spots.yml / spot-overrides.yml の Zod スキーマ厳格検証"
+      - "スポットID・作品ID の一意性および参照整合性チェック"
+      - "座標の妥当性（数値・範囲・日本国外の異常値警告）"
+      - "近接座標（例: 20m 以内）の潜在重複スポット警告"
+      - "参照 URL のスキーム安全性（http/https のみ許可）"
+
+  スクリプト3_ビルド用インデックス生成CLI:
+    ファイルパス: scripts/build-spot-index.ts
+    npmコマンド: "npm run data:build（vite build 前の prebuild フックで自動実行）"
+    処理内容:
+      - "data/spots/ 配下の YAML を読み込み、validate 済みのデータから軽量なクライアント用 JSON を生成する。"
+      - "NFKC 正規化・小文字化・ひらがな統一済みの検索インデックス用文字列を生成する。"
+      - "フィルタ UI 用の作品一覧・年代一覧・営業状態一覧・件数サマリーを事前集計する。"
+
+アダプタ分離による将来ソース拡張設計:
+  共通インターフェース: "scripts/adapters/types.ts（RawSpotRecord / MapSourceAdapter）"
+  拡張手順: >-
+    loca.ash.jp 以外のデータソース（例: CSV、GeoJSON、別サイトエクスポート）を追加する場合は、
+    `scripts/adapters/<新ソースID>/` を新規追加して `scripts/import-map-data.ts` のレジストリに登録するだけで、
+    クレンジング・重複統合・オーバーライドマージ・Zod 検証・YAML 出力パイプラインをそのまま再利用できる。
+
+テストおよび品質保証:
+  単体テスト（Vitest）:
+    - サンプル KML / KMZ フィクスチャを使った変換結果のスナップショット＆アサーションテスト
+    - 経度・緯度順序変換、HTML サニタイズ、閉店キーワード推定、複数作品マージ、オーバーライド優先適用、冪等性（2回実行で完全一致）の検証

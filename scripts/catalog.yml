@@ -1,0 +1,70 @@
+スクリプト台帳概要:
+  目的: >-
+    プロジェクト内で繰り返し実行する可能性がある再利用可能スクリプトを一元管理し、
+    作業者および AI エージェントが既存資産を確認・拡張して車輪の再発明を防ぐこと。
+  準拠ルール: .agents/rules-yml/scripts-and-automation.yml
+
+スクリプト一覧:
+  - スクリプト名: fetch-raw-data
+    ファイルパス: scripts/fetch-raw-data.ts
+    npmコマンド: npm run data:fetch
+    用途: >-
+      Playwright（実ブラウザ）でロケ地マップの公式エクスポート UI を操作し、
+      原本ファイル（GeoJSON / KML / GPX）を data/raw/<source-id>/ へ保存して
+      data/raw/index.yml 台帳を冪等に更新する。
+    対応ソース:
+      - loca-ash（全国ロケ地ガイド・ASH地図）
+    主要引数:
+      - "--source <id>（デフォルト: loca-ash）"
+      - "--url <url>（デフォルト: https://loca.ash.jp/cast/argkyuix.htm）"
+      - "--output <dir>（デフォルト: data/raw/loca-ash）"
+      - "--index <path>（デフォルト: data/raw/index.yml）"
+      - "--format <geojson|kml|gpx>（デフォルト: geojson）"
+      - "--style <with|without>（デフォルト: with）"
+      - "--delay-ms <ms>（デフォルト: 3500、下限 1000）"
+      - "--limit <n>（最大取得件数。動作確認の1件テスト等に利用）"
+      - "--work-id <id>（特定作品IDのみ取得。カンマ区切り・複数指定可）"
+      - "--force（既存ファイルも再取得して上書き）"
+      - "--dry-run（取得予定一覧の表示のみ行い保存しない）"
+      - "--headed（ブラウザ表示ありで実行）"
+      - "--browser-channel <channel>（使用ブラウザチャネル指定）"
+    実行例:
+      - "npm run data:fetch -- --dry-run"
+      - "npm run data:fetch -- --limit 1"
+      - "npm run data:fetch -- --work-id d201610_nigehaji --format geojson"
+      - "npm run data:fetch"
+
+  - スクリプト名: import-map-data
+    ファイルパス: scripts/import-map-data.ts
+    npmコマンド: npm run data:import
+    用途: >-
+      保管済みの原本マップデータ（GeoJSON / KML / KMZ）から検索・フィルタ最適化済みの
+      構造化 YAML（data/spots/spots.yml, data/spots/works.yml）を生成する。
+      同一スポットの複数作品統合と手動オーバーライド（data/overrides/spot-overrides.yml）の非破壊マージを行う。
+    対応ソース:
+      - loca-ash（GeoJSON / KML / KMZ）
+    主要引数:
+      - "--source <id>（デフォルト: loca-ash）"
+      - "--input <path>（デフォルト: data/raw/loca-ash）"
+      - "--index <path>（デフォルト: data/raw/index.yml）"
+      - "--output <path>（デフォルト: data/spots/spots.yml）"
+      - "--works <path>（デフォルト: data/spots/works.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--dry-run（書き込みを行わず変換統計と警告のみ表示）"
+    実行例:
+      - "npm run data:import -- --dry-run"
+      - "npm run data:import"
+
+  - スクリプト名: validate-spots
+    ファイルパス: scripts/validate-spots.ts
+    npmコマンド: npm run data:validate
+    用途: >-
+      data/spots/works.yml・data/spots/spots.yml・data/overrides/spot-overrides.yml の
+      Zod スキーマ検証、ID 一意性、作品ID 参照整合性、座標範囲、近接重複候補を検査する。
+    主要引数:
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--works <path>（デフォルト: data/spots/works.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--strict-warnings（警告あり時も非ゼロ終了コードにする）"
+    実行例:
+      - "npm run data:validate"

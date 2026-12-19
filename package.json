@@ -1,0 +1,30 @@
+{
+  "name": "yuis-map",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "新垣結衣さん関連のロケ地を地図上で閲覧・検索できる Web アプリケーション",
+  "scripts": {
+    "data:fetch": "tsx scripts/fetch-raw-data.ts",
+    "data:import": "tsx scripts/import-map-data.ts",
+    "data:validate": "tsx scripts/validate-spots.ts",
+    "format": "biome check --write src scripts tests package.json tsconfig.json biome.json",
+    "lint": "biome check src scripts tests package.json tsconfig.json biome.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

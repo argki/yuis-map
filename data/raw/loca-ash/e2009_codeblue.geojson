@@ -1,0 +1,64 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "コード・ブルーSP(2009) ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本医科大学付属千葉北総病院",
+				"description": "◎翔陽大学附属北部病院"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.19975,
+					35.781706
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧鹿島鉄道鉾田駅",
+				"description": "☆鉄道事故現場 ※鉾田駅に保存されていた車両は、ほっとパーク鉾田に移転され、駅は解体された"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.507586,
+					36.153272
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○黒田脩二がタクシーの中で鉄道事故のニュースを聞いた場所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.799622,
+					35.635572
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉経済大学",
+				"description": "◎翔陽大学附属北部病院の食堂 ※学生ホール"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.110119,
+					35.628819
+				]
+			}
+		}
+	]
+}

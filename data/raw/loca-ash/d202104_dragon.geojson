@@ -1,0 +1,316 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "ドラゴン桜(2021) ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "とちぎ海浜自然の家",
+				"description": "○龍海学園高等学校"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.561319,
+					36.220677
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "相浜亭",
+				"description": "○ラーメン瀬戸屋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.827893,
+					34.924271
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大竹売店",
+				"description": "○Black Pearl"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.578559,
+					36.15972
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "西武学園文理中学・高等学校",
+				"description": "△龍海学園高等学校の職員室"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.418478,
+					35.891281
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京大学",
+				"description": "◎東京大学"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.761739,
+					35.713317
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "豊岡海岸の防波堤",
+				"description": "○桜木建二が釣りをした福井の海岸(1) ※逢島"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.830722,
+					35.049369
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "コミュニティ消防センター",
+				"description": "○桜木建二が取り調べを受けた交番(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.24973,
+					36.246433
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "柏原ビル",
+				"description": "○水野法律事務所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.78374,
+					35.684459
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "さかば商店",
+				"description": "○岩崎楓が万引きした店(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.490262,
+					36.311215
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "釣り船池田丸",
+				"description": "○天野晃一郎が桜木建二に話を聞きに行った海岸(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.830373,
+					35.119306
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Okura House",
+				"description": "○米山圭太が桜木建二の前で自殺未遂した場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.76657,
+					35.673273
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大竹海岸沿いの道",
+				"description": "○桜木建二がバイクで小橋と石渡を追いかけた海岸の道路(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.580108,
+					36.152969
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "深谷ビッグタートル",
+				"description": "○関東高等学校バドミントン大会千葉県予選の会場(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.271747,
+					36.176597
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千葉大学医学部附属病院",
+				"description": "○岩崎楓が精密検査を受けた千葉大学病院(2) ※桜木建二と岩崎楓が岩井が乗ってきたバイクに乗って学校に向かった場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.135177,
+					35.605014
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "喫茶ルーブル",
+				"description": "○桜木建二が米山圭太に会った喫茶店(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.415478,
+					35.701039
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "南部石油松本石油館山港",
+				"description": "○瀬戸輝がバイトするガソリンスタンド(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.852344,
+					34.986861
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京経済大学",
+				"description": "○東大模試会場(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.489978,
+					35.699436
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大洗漁港",
+				"description": "○早瀬菜緒がメッセージを見ていた漁港(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.580644,
+					36.310853
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京ベイ東急ホテル",
+				"description": "○岩崎楓が両親の紹介で日本ユニシスのコーチと会ったホテル(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.931767,
+					35.637431
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "創価大学",
+				"description": "○大学入学共通テストの会場(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.328167,
+					35.688997
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ふれあいセンターよしの",
+				"description": "○瀬戸輝が試験の帰りにフリースローをしたコート(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.4599,
+					36.463619
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "茨城大学",
+				"description": "○合格発表が行われた大学(終) ※原健太が絡まれていたのを藤井遼が仲裁に入ってケガをした試験会場(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.443278,
+					36.401372
+				]
+			}
+		}
+	]
+}

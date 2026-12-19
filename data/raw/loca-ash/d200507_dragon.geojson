@@ -1,0 +1,400 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "ドラゴン桜(2005) ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧寛政高等学校",
+				"description": "◎私立龍山高等学校 ※改築され、かなテクカレッジ東部となっている"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700586,
+					35.500983
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "拓殖大学第一高等学校",
+				"description": "◎秀明館高等学校"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.414267,
+					35.733222
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京大学",
+				"description": "◎東京大学"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.761739,
+					35.713317
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "昭和オイルシール",
+				"description": "☆桜木弁護士事務所 ※新虎通り開通により解体"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.755214,
+					35.66435
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小出工業所",
+				"description": "◎矢島勇介が住む町工場「矢島工作所」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.720444,
+					35.5442
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "六郷橋緑地",
+				"description": "◎矢島勇介がよく出かける河川敷"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.721161,
+					35.543353
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "居酒屋「小川」",
+				"description": "◎水野直美が住む居酒屋「ゆうこ」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.647836,
+					35.607967
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "善福寺川の大成橋",
+				"description": "◎オープニングで桜木建二が歩いていた川沿いの道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.637706,
+					35.685797
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "駒繋公園",
+				"description": "◎桜木建二が矢島勇介と会った公園(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.681192,
+					35.637878
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "駒沢オリンピック公園",
+				"description": "◎桜木建二が歩道橋の上にいる水野直美を見かけた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.662361,
+					35.624353
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "住宅街",
+				"description": "○緒方英喜が歩いていた住宅街(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.664208,
+					35.595528
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "熱帯夜",
+				"description": "○矢島勇介がアルバイトを探しに行った店(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.636528,
+					35.679706
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "BEE8",
+				"description": "○井野真々子が山本希美と2人の男と食事をしたカフェ(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698133,
+					35.65835
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ニコニコランド",
+				"description": "○矢島勇介がトランペットを質に入れた店(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.6349,
+					35.629058
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "富津新港",
+				"description": "◎井野真々子がバイクで海にダイブした港(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.827853,
+					35.327981
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "藤沢市役所本館",
+				"description": "◎警視庁大田北警察署(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.491006,
+					35.338817
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "阿佐ヶ谷商店街",
+				"description": "○桜木建二と井野真々子が訪れたフィリピンパブのある商店街(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.638806,
+					35.704869
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "CORO-CHAN Cafe",
+				"description": "○小林麻紀が勉強していた店(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706236,
+					35.731228
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "津田塾会",
+				"description": "☆東大模試会場となった光倫予備校(7) ※2015年解体"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.710494,
+					35.680681
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧渋谷川歩道",
+				"description": "○小林麻紀がスカウトされた道(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706653,
+					35.667492
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "デザート王国渋谷",
+				"description": "○香坂よしのが友達と話をしていた喫茶店の店内(8) ※2011年3月13日閉店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.699881,
+					35.662992
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "拓殖大学本館",
+				"description": "◎桜木建二が生徒たちを連れて行った東大のキャンパス(8) ※関係者以外は立入禁止だが、許可を得て撮影させて頂いた ※平成23年3月まで改修中につき撮影は出来ません"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.736156,
+					35.715344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR東海道本線品川駅港南口",
+				"description": "○特別授業で訪れた駅(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.741078,
+					35.628964
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "街角",
+				"description": "○特進クラスの生徒たちが別れた街角(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.739817,
+					35.528131
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "塩浜町公園",
+				"description": "○矢島勇介と水野直美が別れた公園(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.739231,
+					35.528186
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本鋼管病院",
+				"description": "○水野悠子が入院した大田中央病院(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.712306,
+					35.519675
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "海老取川の稲荷橋",
+				"description": "◎矢島勇介と水野直美が話をしていた橋(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.752886,
+					35.549919
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神奈川大学 横浜キャンパス",
+				"description": "◎大学入試センター試験会場(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.6209,
+					35.484594
+				]
+			}
+		}
+	]
+}

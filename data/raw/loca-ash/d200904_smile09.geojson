@@ -1,0 +1,1562 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "スマイル ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "建物",
+				"description": "◎町村フーズ"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.786417,
+					35.763769
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "瀬古ビル",
+				"description": "◎伊東一馬法律事務所が入るビル"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702903,
+					35.711314
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜ビジネスパークYBP",
+				"description": "◎早川ビトの裁判が行われた「東京地方裁判所」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.598153,
+					35.454069
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "平禄寿司表参道店",
+				"description": "○早川ビトたち3人が大トロを食べに行った回転寿司屋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.708264,
+					35.666908
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "代々木上原駅",
+				"description": "◎早川ビトが歩いていた駅(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.679767,
+					35.668992
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "山下書店渋谷南口店",
+				"description": "◎本を持って出た三島花を早川ビトが助けた山下書店(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702714,
+					35.657669
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Copastic Cafe & Dining Bar",
+				"description": "◎早川ビトがバイトをしていたクラブ(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.734958,
+					35.662544
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷駅前東口歩道橋",
+				"description": "◎三島花が早川ビトにプレゼントを渡した歩道橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702844,
+					35.658189
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "一の橋交差点",
+				"description": "○早川ビトたちが林誠司の仲間に絡まれた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.736864,
+					35.655103
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "eat more greens",
+				"description": "○町村しおりが早川ビトにバイトを止めるように話したレストラン(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.735778,
+					35.655314
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "代々木公園南門付近の都道413号線",
+				"description": "○早川ビトがワゴン車で走っていた道(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.694081,
+					35.66835
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "パール",
+				"description": "◎早川ビトが配達に行った店舗(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.786011,
+					35.765675
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "代々木上原商店街",
+				"description": "◎三島花が早川ビトの後を歩いていた商店街(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.682661,
+					35.668439
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "福寿司",
+				"description": "◎三島花が早川ビトの後を歩いているときに通りかかった寿司屋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.682372,
+					35.669119
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧渋谷川歩道",
+				"description": "◎早川ビトが三島花に名前を教えた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706772,
+					35.667711
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "UNITED LOUNGE",
+				"description": "？伊東一馬が打ち合わせで桜井に会ったレストラン(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.721894,
+					35.661111
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "渋谷駅下のトンネル",
+				"description": "◎早川ビトが警察から逃げていたトンネル(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702586,
+					35.657469
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "専門学校ヒコみづのジュエリーカレッジ",
+				"description": "○三島花が雨宿りしていた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703356,
+					35.664433
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "HMV渋谷",
+				"description": "○早川ビトが町村宗助に電話した店(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.699772,
+					35.660322
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道玄坂一丁目路地",
+				"description": "◎早川ビトが警察に囲まれた商店街(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.699356,
+					35.657683
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "茨城県庁",
+				"description": "◎検察庁(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.446458,
+					36.340811
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "霞が関1丁目交差点",
+				"description": "◎近藤が早川ビトをはめたと話しているのを三島花が聞いた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.751519,
+					35.674681
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八間堀川",
+				"description": "◎早川ビトが働いていた頃自転車で走ってた川沿いの並木道(2) ※富士山は合成"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.989486,
+					36.092664
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "関東鉄道常総線の踏切",
+				"description": "◎早川ビトが小学生のランドセルを取った踏切(2) ※富士山は合成"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.976744,
+					36.093083
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "居酒屋にいがた",
+				"description": "？伊東一馬が三島花から助けを求めるメールを受けた居酒屋(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702903,
+					35.711314
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○三島花が近藤のマンションを見に行った歓楽街(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706408,
+					35.696064
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "宝ビル",
+				"description": "◎近藤が入っていった第一佐々木ビル(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698586,
+					35.657547
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "井の頭通り",
+				"description": "◎近藤が捕まった場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.696825,
+					35.662353
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日進ワールドデリカテッセン",
+				"description": "○早川ビトと三島花が買い物に行ったスーパー(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.739325,
+					35.655822
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "上原銀座商店街",
+				"description": "◎早川ビトと三島花が歩いていた商店街(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.682219,
+					35.669347
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "井の頭通り",
+				"description": "○三島花が相模陽太郎の車に乗った場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.681319,
+					35.66805
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "板橋区立大山小学校",
+				"description": "◎給食に食中毒が混入した小学校(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.696131,
+					35.746572
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "厚木市立病院",
+				"description": "☆原宿中央病院(3) ※新病棟への建て替えられた"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.359469,
+					35.448406
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "オムニ食堂",
+				"description": "○伊東一馬が立ち止まった韓国料理店(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.701556,
+					35.697864
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "赤坂杉並線",
+				"description": "○早川ビトが配達で車を運転していた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.697633,
+					35.668306
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京スター銀行本店",
+				"description": "☆早川ビトが現金を引き出した銀行(3) ※2011年6月に店舗移動のため閉店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.742158,
+					35.669906
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "FlowerShop Mushroom",
+				"description": "○早川ビトが花を買った花屋(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.738347,
+					35.673392
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "居酒屋かあさん新宿コマ劇場前店",
+				"description": "？伊東一馬が店員と話しながら食事をしていた店(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.701447,
+					35.694092
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ネパールレストランマンダラ赤坂店",
+				"description": "○伊東一馬が酔って店員に絡んだレストラン(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.736942,
+					35.671522
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿二丁目交差点",
+				"description": "○伊東一馬と早川ビトが屋台で飲んでいた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706997,
+					35.689989
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ampm南砂7丁目店",
+				"description": "○伊東一馬と早川ビトがコンビニ強盗を捕まえた店(3) ※現在は、閉店し松屋南砂町店となっている。"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.834178,
+					35.670678
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "歌舞伎町公園",
+				"description": "○伊東一馬と早川ビトが話していた公園(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.702292,
+					35.69435
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神宮前交差点",
+				"description": "○早川ビトと三島花が、町村フーズに強制捜査が入るニュースを街頭テレビで見た場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.705408,
+					35.668497
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○伊東一馬が携帯電話で話しながらタクシーに乗った場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703603,
+					35.710261
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "井の頭通り",
+				"description": "◎三島花が早川ビトと手をつなごうとした坂道(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.684481,
+					35.667853
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜刑務所",
+				"description": "◎林誠司が出てきた「立川刑務所」(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.593919,
+					35.399114
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "中華麺舗虎",
+				"description": "○林誠司がテレビのニュースで早川ビトを見たラーメン屋(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.692581,
+					35.568044
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都筑区役所",
+				"description": "◎早川ビトが訪問した「渋谷区役所第2庁舎」(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.570431,
+					35.544531
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本橋浜町Fタワー",
+				"description": "○伊東一馬と町村宗助が訪問した「帝国食品」(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.789025,
+					35.685169
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "甲州街道の西新宿二丁目交差点",
+				"description": "○伊東一馬と町村宗助が帝国食品に不正があることを話しながら歩いていた道(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.695967,
+					35.687344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿文化クイントビル",
+				"description": "◎早川ビトが伊東一馬に三島花のことを話した場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.6943,
+					35.685486
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京さぬき倶楽部",
+				"description": "◎被害者が押し寄せた「幸運の会」の事務所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.738769,
+					35.653711
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "CHARM",
+				"description": "○早川ビトが服を直しているのを林誠司が店の中から見ていた美容院(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.692367,
+					35.678222
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "THE GREAT BURGER",
+				"description": "○林誠司と早川ビトが話してるのを伊東一馬が別の席で聞いていた店(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.704492,
+					35.666056
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "青山二丁目交差点",
+				"description": "○早川ビトと町村しおりと伊東一馬が渡った横断歩道(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.720992,
+					35.671764
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ホテルローズガーデン",
+				"description": "○三島花と町村しおりが泊まったホテル(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.693661,
+					35.694408
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ビル",
+				"description": "◎早川ビトと伊東一馬が帝国食品の社員を見た「日野食品工業」(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.692567,
+					35.726356
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "要町通り",
+				"description": "○伊東一馬がタクシーに乗ろうとする帝国食品の社員に声をかけた場所(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.693322,
+					35.735164
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "美好東長崎店",
+				"description": "○町村宗助と町村みどりが回った取引先の和菓子店(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.683044,
+					35.735603
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "並木米店",
+				"description": "◎町村宗助と町村みどりが回った取引先のおにぎり店(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.694156,
+					35.726997
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "西武新宿線沿いの道",
+				"description": "○5人が歩いていた夜の線路沿いの道(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703033,
+					35.710036
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "DexeeDiner SHIBUYA",
+				"description": "○相模陽太郎と三島花が会うのを止める話をしたカフェ(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706981,
+					35.652594
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ラージマハール六本木店",
+				"description": "☆早川ビトの誕生日をお祝いしたレストラン(5) ※閉店した"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.730842,
+					35.664275
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "セレモニーホール安井",
+				"description": "○町村宗助の葬儀が行われた式場(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.877944,
+					35.708369
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "綾瀬川の橋",
+				"description": "◎早川ビトと三島花が話していた橋(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.820831,
+					35.764892
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "北下浦海岸通り",
+				"description": "○早川ビトと三島花が町村フーズの車で走っていた海岸の道(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.704503,
+					35.210711
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "初声漁港",
+				"description": "◎美奈子が早川ビトと三島花に全てを話した海岸(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.618083,
+					35.172303
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "TBSビッグハット",
+				"description": "？町村しおりが帝国食品の取材をしている記者に会いに行った場所(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.734419,
+					35.671736
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "筑波ふれあいの里",
+				"description": "○帝国食品に強制捜査が入った箱根の福利厚生施設(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.111706,
+					36.208731
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ブックファースト新宿店",
+				"description": "○伊東一馬が早川ビトに渡す本を買った書店(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.696975,
+					35.6916
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿三井ビル",
+				"description": "○林誠司が三島花に声をかけたビル(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.694031,
+					35.691289
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿三井ビル前の中央通",
+				"description": "○林誠司が三島花をタクシーに乗せようとした場所(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.694439,
+					35.690919
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "喫茶室ルノアール新宿西口エステックビル店",
+				"description": "△伊東一馬と下平香苗が話していた店(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.695947,
+					35.690311
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ホテルハイアット東京前の歩道橋",
+				"description": "◎三島花が早川ビトに抱きついた歩道橋(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.690772,
+					35.690828
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "エステック情報ビル東側の交差点",
+				"description": "○下平香苗が男の車に乗るのを伊東一馬が見た場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.696094,
+					35.690772
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿中央公園",
+				"description": "○三島花と早川ビトがクレープを食べに行く話をしていた公園(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.6893,
+					35.690786
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Kahemi Cafe",
+				"description": "○三島花と早川ビトがクレープを食べに行ったレストラン(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698844,
+					35.663661
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "WALD9 CINEMA",
+				"description": "○三島花と早川ビトが一緒に行った映画館(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.705897,
+					35.690056
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国際大通りのみなとみらい橋",
+				"description": "○早川ビトと三島花がきりんを見に行くときに車で走っていた道(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.634334,
+					35.464929
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "本牧埠頭",
+				"description": "○早川ビトと三島花がきりんを見に行った埠頭(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.676631,
+					35.430931
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "六本木交差点",
+				"description": "○林誠司が歩いていた交差点(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.732433,
+					35.663117
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "チョップスティックス",
+				"description": "○伊東一馬と町村しおりが飲んでいた居酒屋(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.649219,
+					35.706067
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "花岡ビル",
+				"description": "○林誠司が殺されそうになった場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.737944,
+					35.673508
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "路地",
+				"description": "○林誠司が逃げ込んだ路地(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.737475,
+					35.673528
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アクアシティお台場",
+				"description": "○林誠司がかつて警察に捕まった屋上の駐車場(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.773508,
+					35.627861
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "狛江市商工会館",
+				"description": "◎早川ビトが林誠司に頼まれて訪問した交番(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.580453,
+					35.632733
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "めし処勝ちゃん",
+				"description": "△古瀬刑事が早川ビト指名手配のニュースを見た居酒屋(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.687261,
+					35.694558
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "サンタワーズビル",
+				"description": "○早川ビトと三島花がパトカーを見てビルの影に隠れた場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.669367,
+					35.641883
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "共立女子学園神田3号館",
+				"description": "○伊東一馬たちが取調べを受けた上原警察署(8,10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.754847,
+					35.694289
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "伊豆箱根鉄道駿豆線原木駅",
+				"description": "◎早川ビトと三島花が電車を降りた「富士長岡駅」(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.943694,
+					35.065447
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "イイダ呉服店",
+				"description": "○早川ビトと三島花が自転車に乗った警官を見て動揺した商店街(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.944908,
+					35.014767
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "狩野川の千歳橋",
+				"description": "◎三島花が早川ビトに「ありがとう」と言った水色のトラス橋(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.943658,
+					35.037553
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "あけぼの遊技場",
+				"description": "○早川ビトと三島花が歩いていた温泉街(8) ※伊東一馬と町村しおりが車で早川ビトを探していた温泉街(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.932364,
+					35.030306
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "伊豆長岡温泉二葉",
+				"description": "◎事件が起きた旅館(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.9333,
+					35.032622
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "伊豆長岡公園",
+				"description": "○早川ビトと三島花が目を覚ました富士山が見える展望台(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.934764,
+					35.034758
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "千歳橋バス停前の道",
+				"description": "○伊東一馬が早川ビトからの連絡を受けた場所(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.943144,
+					35.036589
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "潮見坂",
+				"description": "○早川ビトの乗った護送車が東京地方裁判所に向かって走っていた道(9) ※3日目の裁判に行くときに早川ビトと柏木啓介が護送車の中で話していた道(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.749186,
+					35.673683
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿バッティングセンター",
+				"description": "◎早川ビトが林誠司に助けられたバッティングセンター(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.704439,
+					35.696622
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "雑居ビル",
+				"description": "○林誠司が早川ビトを仲間に誘ったビル(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.704703,
+					35.697267
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "歌舞伎町の繁華街",
+				"description": "○早川ビトが林誠司の仲間と歩いていた繁華街(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.703606,
+					35.6963
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神宮外苑のイチョウ並木",
+				"description": "◎町村しおりが署名を集めていた場所(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.720133,
+					35.673625
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "扇屋ビル",
+				"description": "○伊東一馬が裁判での証言を頼みに行くときに歩いていた場所(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.736411,
+					35.676989
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "赤坂濱寿司赤坂本店",
+				"description": "○伊東一馬が証言を頼みに行った寿司屋(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.737944,
+					35.673508
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日野自動車板橋支店",
+				"description": "△金太が裁判での証言を頼みに行った運送会社(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.685822,
+					35.781906
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カシオ計算機本社",
+				"description": "○伊東一馬が訪問した「日本警備協会」(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.684911,
+					35.680764
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Fireking cafe",
+				"description": "○伊東一馬と古瀬刑事が話していた店(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.679489,
+					35.668589
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アートヴィレッジ大崎セントラルタワー",
+				"description": "○伊東一馬が林誠一郎に会いに行った警察庁国家公安委員会(終) ※警察庁の喫茶スペース(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.727433,
+					35.622372
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "タヒチアンノニカフェ　東京",
+				"description": "○北川検察官が窓際の席でコーヒーを飲んでいた店(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.694242,
+					35.687058
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿中央公園",
+				"description": "◎伊東一馬たちが林誠一郎を探していた公園(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.689725,
+					35.689428
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿中央公園南交差点",
+				"description": "○伊東一馬の前に林誠一郎が現れた交差点(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.690847,
+					35.688589
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長久保公園",
+				"description": "○早川ビトが多国籍料理の店を出している三島花に会いに行った公園(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.467219,
+					35.333494
+				]
+			}
+		}
+	]
+}

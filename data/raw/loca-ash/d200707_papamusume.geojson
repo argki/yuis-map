@@ -1,0 +1,470 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "パパとムスメの7日間 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "赤坂ガーデンシティ",
+				"description": "◎美生化粧品"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.731556,
+					35.674389
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜国際女学院翠陵中学・高等学校",
+				"description": "○桜台北高校"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.510569,
+					35.511453
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜北部病院東側の道",
+				"description": "◎川原恭一郎の家の近くの長い階段が見える道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.570372,
+					35.547219
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都筑中央公園",
+				"description": "◎よく出てくる公園沿いの歩道橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.571819,
+					35.547614
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜国際プール南側の階段",
+				"description": "◎家の近くの階段"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.593747,
+					35.562522
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ベイサイドホテルアジュール竹芝",
+				"description": "○同級生の妄想の中で川原恭一郎が女といたホテル(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.763239,
+					35.655294
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東葉高速鉄道船橋日大前駅",
+				"description": "◎川原恭一郎が電車に乗り遅れた駅(1) ※ホームに9.8kmポストがあった"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.058875,
+					35.726922
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜市営地下鉄センター南駅",
+				"description": "○川原家の最寄り駅(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.574181,
+					35.544919
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都築区役所前の道",
+				"description": "○川原小梅が自転車でカラオケに行った道(1) ※大杉健太が落ち込んで帰る川原小梅に声をかけた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.571097,
+					35.545406
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "BIG ECHO五反田店",
+				"description": "○川原小梅が大杉健太の隣に座ったカラオケ店(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.724417,
+					35.626572
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "まちづくり歩道橋",
+				"description": "○大杉健太と川原小梅が一緒にいたときに川原恭一郎が現われた歩道橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.569525,
+					35.545492
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "養老川の小湊鉄道第四養老川橋梁",
+				"description": "◎川原恭一郎が乗った電車が走っていた谷あいの橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.149856,
+					35.281239
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "小湊鉄道養老渓谷駅",
+				"description": "◎国枝ひそかの家の最寄り駅「養老川駅」(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.159383,
+					35.266458
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "麻生リハビリ総合病院",
+				"description": "○川原恭一郎と川原小梅が運ばれた「市川中央市立病院」(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.49715,
+					35.584864
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "赤坂氷川神社",
+				"description": "◎川原恭一郎と川原小梅が転げ落ちた神社の階段(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.735628,
+					35.668283
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "円形広場",
+				"description": "○川原小梅が山脇優司に説教した場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.572661,
+					35.547739
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "LA CITTADELLA",
+				"description": "◎川原恭一郎と川原小梅が話していたオープンカフェ(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698156,
+					35.528908
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本丸メモリアルパーク",
+				"description": "◎川原小梅がデートの待ち合わせをした場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.632706,
+					35.453625
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "木更津東映",
+				"description": "◎川原小梅と大杉健太が映画を見に行った映画館(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.920344,
+					35.38225
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京国立博物館",
+				"description": "◎川原小梅が夢で見た洋館(2) ※表慶館"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776208,
+					35.718511
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "赤レンガパーク",
+				"description": "○川原小梅と大杉健太がデートで話していた海岸(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.644036,
+					35.453625
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜赤レンガ倉庫",
+				"description": "◎川原小梅と川原恭一郎が携帯電話で話していた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.642981,
+					35.452683
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "MOONEYES Area1",
+				"description": "○川原小梅と大杉健太がデートで入ったファーストフード店「Moon Cafe」(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.665158,
+					35.428456
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜国際プール",
+				"description": "◎大杉健太が川原小梅に告白しようとした場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.593761,
+					35.565222
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "エム・ベイポイント幕張",
+				"description": "○美生化粧品の会議室(2) ※放映時は、NTT幕張ビル"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.0393,
+					35.652053
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ラドリオ",
+				"description": "○川原小梅が川原恭一郎と携帯電話で話していた喫茶店(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.759819,
+					35.695639
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "汐留シオサイト5区イタリア街",
+				"description": "○西野和歌子と川原恭一郎が歩いていた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.757683,
+					35.661267
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "COMODIO shiodome",
+				"description": "○西野和歌子と川原恭一郎がレストランに入るのを川原小梅が止めようとしたビル(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.757447,
+					35.660703
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "CARDENAS charcoal grill",
+				"description": "○西野和歌子と川原恭一郎が食事をしたレストラン(3) ※2013年12月閉店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.707358,
+					35.647739
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "のれん小路",
+				"description": "○中嶋耕介が川原恭一郎を呼び出した居酒屋(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.578931,
+					35.7036
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東洋英和女学院大学横浜キャンパス",
+				"description": "○川原小梅が両角先生から逃げていた校舎(4) ※川原小梅が応援に行ったサッカー大会地区予選の会場の門(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.508381,
+					35.509089
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "そば処奥義",
+				"description": "○中嶋耕介と梶野勇児が食事をしていたそば店(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.569364,
+					35.659931
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "若葉東公園",
+				"description": "◎川原恭一郎の妄想の中で、川原小梅と大杉健太がキスしようとした公園(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.729186,
+					35.683375
+				]
+			}
+		}
+	]
+}

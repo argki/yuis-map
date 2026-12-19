@@ -1,0 +1,764 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "空飛ぶ広報室 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本科学未来館",
+				"description": "◎帝都テレビ"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776708,
+					35.619233
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "防衛省",
+				"description": "◎防衛省"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.728908,
+					35.692903
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "百里基地",
+				"description": "◎航空自衛隊百里基地"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.424386,
+					36.182925
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "航空自衛隊入間基地",
+				"description": "◎航空自衛隊入間基地 ※芳川秋恵が働く入間基地(8,9) ※中部航空警戒管制団基地業務群 歩哨犬管理班(10)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.410339,
+					35.842272
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "航空自衛隊松島基地",
+				"description": "◎宮城県松島基地"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.217953,
+					38.409225
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "店舗",
+				"description": "○稲葉リカが取材をしたからあげ店(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.765536,
+					35.727583
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "市ヶ谷橋",
+				"description": "◎稲葉リカが文句を言いながら歩いていた橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.735317,
+					35.691811
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "飯田橋歩道橋",
+				"description": "◎空井大祐が歩いていた歩道橋(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.744869,
+					35.702828
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "すき家水道橋三崎町店",
+				"description": "○空井大祐が牛丼を食べていた店(1)]"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.753497,
+					35.699706
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "レストランサンライズ",
+				"description": "○稲葉リカが街角グルメで取材した「洋食ナポリ」(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.688511,
+					35.628769
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "日本科学未来館前のウエストプロムナード",
+				"description": "○稲葉リカが空井大祐にかつて自分起こしたことを話した場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.777514,
+					35.619636
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "古賀オール株式会社",
+				"description": "○稲葉リカがかつて取材した会社(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.777878,
+					35.691847
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "杉大門通り",
+				"description": "○懇親会の後に歩いていた商店街(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.721794,
+					35.688883
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "深大寺",
+				"description": "◎鷺坂正司が妻といた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.550092,
+					35.66725
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "石垣のある坂道",
+				"description": "◎鷺坂正司が妻といた坂道(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.5499,
+					35.667914
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "峯岡山分屯基地",
+				"description": "○片山和宣が勤務していたレーダーサイト(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.987686,
+					35.113042
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ホテルグランドヒル市ヶ谷",
+				"description": "◎峰永圭介と安奈の結婚式場(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.733353,
+					35.692042
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Ariapita Food Delight",
+				"description": "○片山和宣たちが合コンに行ったレストランの外観(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.707206,
+					35.660111
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "京急本線馬堀海岸駅",
+				"description": "○稲葉リカが電車を降りた駅(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.7075,
+					35.259581
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "観音崎自然博物館",
+				"description": "○稲葉リカと柚木典子が待ち合わせた馬掘海岸バス停(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.741867,
+					35.251936
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "防衛大への道",
+				"description": "○稲葉リカと柚木典子が歩いていた坂道(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.719081,
+					35.257133
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "防衛大学校",
+				"description": "○稲葉リカと柚木典子が訪問した防衛大学校(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.721986,
+					35.257619
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "南青山五丁目交差点",
+				"description": "○稲葉リカと柚木典子がバーを飛び出して話していた交差点(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.710631,
+					35.663158
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "第八蛸華丸原宿表参道店",
+				"description": "○稲葉リカがたこ焼きを食べながら話していた場所(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.706189,
+					35.666683
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "浜松基地",
+				"description": "◎航空自衛隊浜松基地(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					137.703494,
+					34.750889
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "飯田橋駅南側の道",
+				"description": "○片山和宣が街頭テレビを見ていた場所(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.744847,
+					35.701347
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "遠州灘",
+				"description": "○航空自衛隊を撮影した砂浜(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					137.618886,
+					34.676492
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神宮前交差点",
+				"description": "○空井大祐と佐藤珠輝が話しながら渡った原宿の交差点(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.705408,
+					35.668497
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "甘味茶房かすが",
+				"description": "○鷺坂正司が立ち寄った団子屋(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.483003,
+					35.922914
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "CARDENAS charcoal grill",
+				"description": "○空井大祐と佐藤珠輝が食事をしたレストラン(7) ※2013年12月閉店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.707358,
+					35.647739
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "代々木大山公園",
+				"description": "◎鷺坂正司が子供と野球をしていた場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.675536,
+					35.671808
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ベニースーパー佐野店",
+				"description": "○稲葉リカと空井大祐と鷺坂正司が買い出しをしたスーパー(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.837614,
+					35.788633
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "手前みそ御徒町店",
+				"description": "☆稲葉リカと空井大祐が飲んでいた居酒屋(7) ※閉店した"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.774003,
+					35.706439
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都営大江戸線汐留駅",
+				"description": "○空井大祐が稲葉リカを見送った駅(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.760403,
+					35.663394
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "麓山",
+				"description": "○かつて稲葉リカが父親に水田を見に連れて行かれた湖が見える高台(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.153833,
+					37.428917
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "宝泉寺",
+				"description": "○稲葉リカたちが取材に行った芳川家の墓がある墓地(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.447544,
+					35.823922
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "成蹊大学",
+				"description": "○稲葉リカが急きょ講演することになった「札幌学園大学」(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.572961,
+					35.711003
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "OK Doughnuts",
+				"description": "○稲葉リカが取材に行った飲食店(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.700686,
+					35.64445
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Le Patissier JOUVAUD Provencal 広尾店",
+				"description": "○稲葉リカが空井大祐のメッセージを聞いた取材先の店(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.722389,
+					35.6526
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "EASTCONTENTS CAFE",
+				"description": "○空井大祐と芳川秋恵が飲んでいたバー(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.398214,
+					35.832197
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "あずきや安堂",
+				"description": "○稲葉リカが取材に行った「あずきや安堂」(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.544442,
+					35.653506
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "アートヴィレッジ大崎セントラルタワー",
+				"description": "○空井大祐が営業に行ったテレビ局(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.727433,
+					35.622372
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "加賀屋東出商店",
+				"description": "○稲葉リカが街角グルメで取材に行ったせんべい屋(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.811536,
+					35.703611
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "丸の内仲通り(丸の内3rd)",
+				"description": "○稲葉リカたち4人が話していたオフィス街(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.762708,
+					35.679644
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都立潮風公園",
+				"description": "○稲葉リカが空井大祐のメールを見ていた海沿いの公園(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.768742,
+					35.626189
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR仙石線",
+				"description": "◎高城町行き快速が走っていた海沿いの線路(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.037614,
+					38.3437
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR仙石線松島海岸駅",
+				"description": "◎稲葉リカが電車を降りてバスに乗り換えた駅(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.058853,
+					38.368022
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "奥松島パークライン",
+				"description": "◎稲葉リカの乗ったバスが走っていた運河沿いの道(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.148692,
+					38.369472
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国道45号線",
+				"description": "◎稲葉リカの乗ったバスが走っていたブルーインパルスT-2のオブジェのある道路(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.190578,
+					38.402836
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "JR仙石線矢本駅",
+				"description": "◎空井大祐が稲葉リカを迎えに行った駅(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.209636,
+					38.420569
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "滝山公園",
+				"description": "○鷺坂正司と稲葉リカが話していた高台の公園(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.182125,
+					38.412089
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "松島基地北側の道",
+				"description": "◎鷺坂正司が、空井大祐と稲葉リカが抱き合う写真を撮った場所(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.216219,
+					38.416108
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カフェ ラ・ボエム新宿御苑",
+				"description": "○片山和宣が女と食事をしたレストラン(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.712886,
+					35.687628
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東松島市立赤井南小学校",
+				"description": "◎鷺坂正司が少年たちに野球を教えていたグランド(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					141.242742,
+					38.433625
+				]
+			}
+		}
+	]
+}

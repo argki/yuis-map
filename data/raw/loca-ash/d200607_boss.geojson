@@ -1,0 +1,694 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "マイ☆ボス マイ☆ヒーロー ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東洋英和女学院大学横浜キャンパス",
+				"description": "○セント・アグネス学園高校 ※敷地内は立入禁止"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.508381,
+					35.509089
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都立秋留台公園",
+				"description": "◎セント・アグネス学園高校のグランド"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.299386,
+					35.730875
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都立野川公園",
+				"description": "◎よく出てくる公園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.524536,
+					35.687675
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "武蔵野公園",
+				"description": "◎「ゑびす屋」がある公園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.520542,
+					35.690361
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "住宅街",
+				"description": "◎通学路の住宅地の高台"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.533347,
+					35.567156
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ヒルサイドクラブ迎賓館",
+				"description": "○榊真喜男が卒業式で胴上げされるのを想像した場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.326361,
+					35.632719
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "LA CITTADELLA",
+				"description": "○榊真喜男が想像した卒業式のパレードが行われた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.698156,
+					35.528908
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "高台の道路",
+				"description": "○榊真喜男と南孝之が高校を見ていた高台(1) ※黒井照之と真鍋和弥が高校生活初日が終わった榊真喜男を出迎えた場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.445792,
+					35.644003
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "光と風のミュージアム",
+				"description": "○榊美喜男がいたフロリダのプール(1) ※私有地のため立ち入りには許可が必要。結婚式、発表会などで利用可能"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.241294,
+					35.290281
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ナビオス横浜",
+				"description": "◎榊真喜男が熊田組の人を殴ろうとした場所(1)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.638925,
+					35.452656
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "入船公園",
+				"description": "△榊真喜男が「クラブゆうこ」のママとすれ違った場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.693839,
+					35.498517
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "住宅街",
+				"description": "◎リムジンを止めた場所(2)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.532661,
+					35.566217
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京都市大学横浜キャンパス",
+				"description": "○榊真喜男が初めてアグネス体操をやった場所(2) ※関係者以外立入禁止、旧武蔵工業大学 ※球技大会のバスケットボールが行われた体育館"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.574753,
+					35.561883
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カジノヴィーナス",
+				"description": "○榊真喜男がカジノをやっていた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.780372,
+					35.625011
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "横浜市営地下鉄 センター北駅",
+				"description": "◎榊真喜男が関東鋭牙会の人といるときにクラスメイトに声をかけられた場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.578425,
+					35.553436
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "多摩川の河原",
+				"description": "？榊真喜男と桜小路順と梅村ひかりが夕日を見ていた堤防(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.566142,
+					35.632731
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "有明コロシアム",
+				"description": "◎榊美喜男が帰国した場所(3)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.789822,
+					35.637075
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Asao Garden",
+				"description": "○榊真喜男が小説「はつ恋」を読んでいたプール(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.504183,
+					35.600578
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "上柚木公園",
+				"description": "○榊真喜男が、橋に止まったリムジンから夕日を見ていた場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.367919,
+					35.618706
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都立武蔵野公園野球場",
+				"description": "◎榊真喜男と梅村ひかりが一緒に登校した場所(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.521897,
+					35.688786
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "府中の森公園",
+				"description": "○きもだめしのスタート地点(4)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.491875,
+					35.675925
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "滝山城跡",
+				"description": "◎きもだめしが行われた森(4) ※ゴールの祠は金比羅社"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.329194,
+					35.701511
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "プチショップますや",
+				"description": "◎星野陸生が榊真喜男を連れて行ったコンビニ「ますや」(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.522781,
+					35.660569
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Ray",
+				"description": "○関東鋭牙会のメンバーに榊真喜男が謝った店(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.734031,
+					35.663089
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "平和通り商店街",
+				"description": "○関東鋭牙会のメンバーが歩いていた商店街(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.701428,
+					35.528361
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "柳通り",
+				"description": "○桜小路順が榊真喜男を説得していた商店街(5)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.480603,
+					35.670806
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "合気道小林道場",
+				"description": "？榊真喜男がいた道場(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.483706,
+					35.672294
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "WENDY’SみらいCAN店",
+				"description": "○3Aの生徒が他校の生徒に絡まれたファーストフード店「WENDY’S」(6) ※閉店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776708,
+					35.619233
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "井の頭通り",
+				"description": "◎3Aの生徒が車から降ろされるのを真鍋和弥が見た場所(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.684481,
+					35.667853
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "生田スタジオ",
+				"description": "◎正義の味方（榊真喜男）が現われた場所(6)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.525944,
+					35.622042
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八王子市立長池小学校",
+				"description": "◎榊真喜男が目安箱を持って歩いていた場所(7) ※榊真喜男が梅村ひかりに忘れ物（勝負ペン）を届けるために走り出した場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.389275,
+					35.61175
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長池公園",
+				"description": "◎アグネスロード(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.392081,
+					35.611264
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長池公園の築池",
+				"description": "◎萩原早紀と桜小路順が帰っていった場所(7) ※築池のウッドデッキの脇にある階段"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.392081,
+					35.611264
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "都立桜ヶ丘公園「ゆうひの丘」",
+				"description": "◎榊真喜男と梅村ひかりが夕日を見ていた公園(7) ※梅村ひかりが試験の後に榊真喜男を待っていた公園(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.460969,
+					35.64235
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "多摩中央公園通り",
+				"description": "◎榊真喜男と梅村ひかりが男に絡まれた場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.425672,
+					35.622217
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "城山公園",
+				"description": "◎榊真喜男が走っていた場所(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.488528,
+					35.640983
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "上谷戸大橋",
+				"description": "○榊真喜男が走っていた橋(7)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.480736,
+					35.626611
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "八王子市南大沢文化会館",
+				"description": "○3Aが発表したホール(8)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.379572,
+					35.611497
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "厚木アクスト",
+				"description": "○矢崎藤十郎が現われた場所(8) ※市民ホール"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.360725,
+					35.423358
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "愛宕神社",
+				"description": "◎榊真喜男が絵馬を書いて、南百合子に会った神社(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.748714,
+					35.664739
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東京海洋大学越中島キャンパス",
+				"description": "○榊美喜男が通い、3Aの生徒が受験した明応大学(9)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.791183,
+					35.668156
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ホテルイースト21東京",
+				"description": "◎関東鋭牙会次期代表選挙が行われたホテル(9) ※内部は旧日本テレビ社屋の大会議室"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.814819,
+					35.674683
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東八道路",
+				"description": "○榊喜一が乗った車が走っていた道(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.520164,
+					35.687061
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "東芝エレベータ人材開発センター",
+				"description": "☆榊真喜男が拘留された「武蔵戸田山警察署」(終) ※2014年解体"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.585783,
+					35.540267
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新宿住友ビル前の中央通",
+				"description": "○関東鋭牙会と熊田一家が向き合った場所(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.692742,
+					35.690736
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "GAIA渋谷2",
+				"description": "○星野陸生が榊真喜男を学校に連れ戻したスロット店(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.699278,
+					35.65985
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "高架橋",
+				"description": "○星野陸生たちが榊真喜男を引き連れて歩いていた線路上の橋(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.553103,
+					35.565456
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○榊真喜男が星野陸生とのことを思い出しながら学校に連れ戻されていた道(終)"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.553847,
+					35.566806
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "拓殖大学八王子キャンパス",
+				"description": "○榊真喜男が入学した「私立宙船高等学校」(終) ※恩賜記念館"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.280333,
+					35.626842
+				]
+			}
+		}
+	]
+}

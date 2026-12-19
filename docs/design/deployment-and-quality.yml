@@ -1,0 +1,62 @@
+設計領域: デプロイ・CI/CD・環境変数・品質保証設計
+作成日: "2026-12-20"
+参照したルール:
+  - .agents/rules-yml/coding-and-tech-policy.yml
+  - .agents/rules-yml/git-and-github-rules.yml
+  - .agents/rules-yml/command-and-environment.yml
+
+GitHub Pages 公開および GitHub Actions 設計:
+  公開先URL想定: "https://<owner>.github.io/yuis-map/（Vite の base パス設定を環境変数またはリポジトリ名に合わせて構成）"
+  ワークフロー構成:
+    CIワークフロー（.github/workflows/ci.yml の拡張）:
+      トリガー: main ブランチへの push および Pull Request
+      実行ステップ:
+        1: 依存関係のクリーンインストール（`npm ci`、キャッシュ活用）
+        2: スポット・作品 YAML 整合性検証（`npm run data:validate`）
+        3: ビルド用インデックス生成（`npm run data:build`）
+        4: Biome 厳格チェック（lint + format 検証）
+        5: TypeScript 厳格型チェック（`tsc --noEmit`）
+        6: Vitest 単体テスト実行（変換スクリプト・フィルタ・距離計算・URL 生成）
+        7: Vite 本番ビルド確認（`npm run build`）
+    デプロイワークフロー（.github/workflows/deploy-pages.yml 新設想定）:
+      トリガー: main ブランチへの push および workflow_dispatch
+      権限: "contents: read / pages: write / id-token: write"
+      方式: "actions/upload-pages-artifact と actions/deploy-pages の最新安定版を用いて dist/ を自動公開"
+
+環境変数および設定管理:
+  変数一覧:
+    VITE_GEOAPIFY_API_KEY:
+      用途: Geoapify Autocomplete API の無料プランキー（クライアント利用前提）
+      格納場所: GitHub Repository Variables または Secrets（ローカル開発時は .env.local を使用し .gitignore 対象）
+      未設定時の挙動: エラーで落とさず国土地理院住所検索 API フォールバックへ自動切替する。
+    VITE_BASE_PATH:
+      用途: GitHub Pages サブパス配信用の base 設定（デフォルト `/yuis-map/`）
+  課金・セキュリティ方針:
+    - クレジットカード紐付けを伴うシークレットやサーバー専用秘密鍵はリポジトリ・ビルド成果物のどちらにも一切含めない。
+
+フォーマッタ・リンター・型安全の厳格ルール:
+  Biome設定（biome.json）:
+    対象: "src/, scripts/, tests/, 設定 JSON"
+    方針:
+      - recommended ルールに加えて unused variables / unused imports / explicit any 禁止等の厳格ルールを有効化。
+      - import 自動整列とコードスタイル統一を強制。
+      - 実装時は事前チェックなしで `biome check --write` を直接実行する（プロジェクトルール準拠）。
+  TypeScript設定（tsconfig.json）:
+    主要オプション:
+      - "strict: true"
+      - "noUncheckedIndexedAccess: true"
+      - "noImplicitOverride: true"
+      - "noUnusedLocals: true"
+      - "noUnusedParameters: true"
+      - "exactOptionalPropertyTypes: true"
+
+テスト戦略（Vitest）:
+  優先テスト領域:
+    - KML / KMZ 変換パイプライン（座標反転、HTML 除去、閉店キーワード抽出、重複統合、オーバーライド非破壊マージ、冪等性）
+    - 複合フィルタエンジン（説明文検索、ひらがな/カタカナ・全角半角正規化、作品・時期・営業状態フィルタ）
+    - 距離計算（Haversine 公式の精度、半径フィルタ、距離順ソート）
+    - 外部地図アプリ URL 生成（Google マップ検索・ルート案内、Apple マップ iOS URL、URL エンコード）
+    - 場所検索プロバイダのフォールバック切替（Geoapify 429/障害時の国土地理院フォールバック）
+
+依存関係継続アップデート（Dependabot）:
+  方針: 実装フェーズで `package.json` を導入したタイミングで `.github/dependabot.yml` の npm エコシステム設定のコメントを解除し、毎週月曜の自動更新 PR＋自動マージ運用を有効化する。

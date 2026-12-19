@@ -1,0 +1,218 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "もう誘拐なんてしない ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "Sun Street",
+				"description": "◎樽井翔太郎が特撮の役者を解雇されたイベント会場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.828789,
+					35.696208
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "銀屋",
+				"description": "◎甲本一樹の店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.802483,
+					35.679847
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "モデル ワム",
+				"description": "◎樽井翔太郎がポスターをもらった店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.766864,
+					35.736106
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "J・PARK西日暮里",
+				"description": "○樽井翔太郎が花園絵里香を助けたコインパーキング"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.767144,
+					35.736528
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "洲崎神社",
+				"description": "◎樽井翔太郎が花園絵里香を車から降ろそうとした神社"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.807514,
+					35.668464
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "路地",
+				"description": "○安川忠雄と花園皐月が向かい合って話していた路地"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.796806,
+					35.670831
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "芝浦工業大学豊洲キャンパス",
+				"description": "◎樽井翔太郎が花園絵里香を送って行った「九十九医科大学病院」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.795456,
+					35.660981
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "茶道会館",
+				"description": "◎花園家の門"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.695267,
+					35.712889
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "運河",
+				"description": "○船が置いてある埠頭"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.8158,
+					35.660278
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "海老取川の稲荷橋",
+				"description": "◎現金を引き渡した橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.752886,
+					35.549919
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "六間堀緑地",
+				"description": "◎桜井翔が樽井翔太郎を占ったガード下の公園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.744425,
+					35.5493
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "？樽井翔太郎が子供たちのヒーローを見ていた場所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.716814,
+					35.637458
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "大横川の新田橋",
+				"description": "◎花園絵里香と樽井翔太郎が逃げるときに話していた橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.806986,
+					35.668825
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "丸水マンションの駐車場",
+				"description": "○樽井翔太郎が甲本一樹の車を見つけたマンションの駐車場"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.793694,
+					35.686878
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "海岸",
+				"description": "◎樽井翔太郎が花園絵里香たちが乗る船に飛び乗った埠頭"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.749456,
+					35.545192
+				]
+			}
+		}
+	]
+}

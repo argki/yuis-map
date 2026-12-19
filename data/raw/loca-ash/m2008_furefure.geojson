@@ -1,0 +1,176 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "フレフレ少女 ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "旧田沼高等学校",
+				"description": "○櫻木高等学校"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.592477,
+					36.358504
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "御殿山公園",
+				"description": "○練習試合が行われていた野球グラウンド"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.743234,
+					36.567522
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "医王寺",
+				"description": "○応援団のOB合宿会が行われた「櫻照寺」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.732923,
+					36.496926
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "多田良西浜沿いの道",
+				"description": "◎百田桃子、山本龍太郎、遠藤譲二、大坪泰平、田村晃が柳原源蔵の指導でランニングしていた場所 ※百田桃子、山本龍太郎、遠藤譲二、大坪泰平、田村晃が団旗行軍していた場所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.827713,
+					35.033381
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "多田良西浜",
+				"description": "◎よく出てくる緑地"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.827719,
+					35.033164
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "金魚の湯",
+				"description": "○銭湯 ※別名・玉川の湯"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.731245,
+					36.3771
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "保田食堂 萬壽山",
+				"description": "○百田桃子がバスに乗車した場所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.83745,
+					35.138351
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "砂山",
+				"description": "○団旗行軍のゴール地点となる砂丘"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.811796,
+					34.955069
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "栃木高校記念館",
+				"description": "◎「第九十回全国高校野球大会栃木県予選・応援団団長会議」が行われた講堂"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.730347,
+					36.384098
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "藤代スポーツセンター野球場",
+				"description": "○「第九十回全国高校野球大会栃木県予選・第2回戦、第3回戦」が行われた「佐野市営グラウンド」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.09275,
+					35.931828
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "県道115号線",
+				"description": "○百田桃子と山本龍太郎が田村晃と別れた場所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.591637,
+					36.359242
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "桐生球場",
+				"description": "○「第九十回全国高校野球大会栃木県予選・決勝」が行われた「桐生球場」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.297335,
+					36.420772
+				]
+			}
+		}
+	]
+}

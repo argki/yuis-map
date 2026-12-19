@@ -1,0 +1,176 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "リーガルハイSP(2014) ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "厚木アクスト",
+				"description": "◎東都総合病院の外観"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.360725,
+					35.423358
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "新栄運輸",
+				"description": "○中原さやかが就職したタクシー会社"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.690397,
+					35.515761
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鶴見線沿いの首都高速神奈川1号横羽線のガード下",
+				"description": "○中原さやかが九條和馬に弁護を頼んだガード下"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.682093,
+					35.495835
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ぐいのみ大",
+				"description": "○中原さやかが働く居酒屋「きよ志」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.727122,
+					35.730308
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "ラ・ビュット・ボワゼ",
+				"description": "◎古美門家"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.664378,
+					35.603411
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "生命の森リゾート",
+				"description": "？パーティー会場の赤目義二の自宅"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					140.245972,
+					35.476092
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "国立科学博物館上野本館",
+				"description": "◎裁判所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.776431,
+					35.716344
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "熊野前ダイニング Hare‐Zou",
+				"description": "○中原さやかが夫と開店する予定だった空き店舗にある飲食店"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.771456,
+					35.747881
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "埼玉医科大学国際医療センター",
+				"description": "○広瀬史也が九條和馬調査報告書を受け取った東都総合病院のロビー"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.32225,
+					35.921511
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "富士急ハイランド",
+				"description": "◎九條和馬が広瀬史也に話を聞こうとした遊園地"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					138.779061,
+					35.484964
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "有明南運河の夢の大橋",
+				"description": "○広瀬史也と赤目好美が裁判のことを話しながら歩いていた橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.784378,
+					35.628717
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "神明院",
+				"description": "○赤目義二の墓地がある霊園"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					139.123937,
+					35.15284
+				]
+			}
+		}
+	]
+}

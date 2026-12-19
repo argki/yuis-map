@@ -1,0 +1,288 @@
+{
+	"type": "FeatureCollection",
+	"metadata": {
+		"name": "くちびるに歌を ロケ地マップ"
+	},
+	"features": [
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "五島市立福江中学校",
+				"description": "○中五島中学校"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.84012,
+					32.70096
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "丸尾のカーブのある道",
+				"description": "○よく出てくるカーブ"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					129.088895,
+					33.008649
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "カトリック水の浦教会",
+				"description": "○教会 ※柏木ユリと仲村ナズナが出会った教会 ※昔、仲村静流が仲村ナズナに船の出発の合図として「ド＃」の音をオルガンで弾いて聴かせた教会"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.747025,
+					32.748658
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "福江川の中野橋",
+				"description": "○中学校の通学路となっている橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.838982,
+					32.694648
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "五島水産",
+				"description": "○桑原アキオが務める「五島水産」"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.745635,
+					32.750122
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "県道384号線",
+				"description": "○桑原サトルと桑原アキオが歩いていたバス停のある海沿いの道"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					129.04068,
+					32.932046
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長与町民文化ホール",
+				"description": "○仲村ナズナたちの見ていた動画の中で柏木ユリがピアノを弾かないで立ち去ったホール"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					129.883575,
+					32.820134
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "戸岐港",
+				"description": "○桑原アキオといた桑原サトルが発声練習をしながら歩いていた港"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.823559,
+					32.756857
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "高崎海岸",
+				"description": "○塚本哲男が合唱部の部員たちを部活練習させていた砂浜"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.68048,
+					32.77375
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "高佛の突堤",
+				"description": "○柏木ユリが座っていた突堤"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					129.038779,
+					32.934011
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "道路",
+				"description": "○柏木ユリが車の周りでドロップ缶を探す桑原アキオと出会った場所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					129.039162,
+					32.933999
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "戸岐大橋",
+				"description": "○桑原サトルと桑原アキオを乗せた柏木ユリの運転する車が走っていた赤い橋"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.825967,
+					32.756997
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "淵の元カトリック墓地",
+				"description": "○柏木ユリが亡くなった婚約者のお墓参りをしていた墓地"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.648477,
+					32.749095
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "五島中央病院",
+				"description": "○松山ハルコが入院した病院 ※松山ハルコが緊急搬送された病院"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.817214,
+					32.689939
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "県道233号線",
+				"description": "○柏木ユリが合唱部の部員たちをマラソン練習させていた場所"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.68032,
+					32.773533
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "鬼岳",
+				"description": "○柏木ユリと指導で合唱部の部員たちが歌の練習をしていた五島の街を見下ろせる高台"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.847366,
+					32.6573
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "五島市立富江中学校",
+				"description": "○仲村ナズナが柏木ユリのピアノ演奏を聴いて泣いていた学校の屋上"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					128.762875,
+					32.613845
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "にっしょうかん 新館 梅松鶴",
+				"description": "○柏木ユリと合唱部の部員たちが宿泊した長崎の街が見下ろせるホテル"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					129.875123,
+					32.758537
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "長崎市公会堂",
+				"description": "○「第81回全国学校合唱コンクール・長崎県大会」が行われてたホール ※2015年3月閉館、解体予定"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					129.879631,
+					32.749578
+				]
+			}
+		},
+		{
+			"type": "Feature",
+			"properties": {
+				"name": "若松港ターミナル",
+				"description": "○松山ハルコ、塚本哲男、合唱部の部員たちが船に乗る柏木ユリを見送った港"
+			},
+			"geometry": {
+				"type": "Point",
+				"coordinates": [
+					129.022389,
+					32.888768
+				]
+			}
+		}
+	]
+}
