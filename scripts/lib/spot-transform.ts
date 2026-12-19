@@ -1,0 +1,670 @@
+import type {
+  BusinessStatus,
+  DecadeBucket,
+  OverridesDocument,
+  SpotAppearance,
+  SpotCategory,
+  SpotRecord,
+  SpotSource,
+  SpotsDocument,
+  WorkCategory,
+  WorkMaster,
+  WorksDocument,
+} from '../../src/shared/schema/spot-schema.js';
+import { SpotsDocumentSchema, WorksDocumentSchema } from '../../src/shared/schema/spot-schema.js';
+import type { ImportedRawFeature } from '../adapters/import-types.js';
+import {
+  buildDeterministicSpotId,
+  resolveDecadeBucket,
+  stripHtmlToPlainText,
+  uniqueNonEmptyStrings,
+} from './text-normalize.js';
+
+/**
+ * 作品タイトルに対する検索補助用の既知略称・別名辞書。
+ * ユーザーが「逃げ恥」「けもなれ」「リーガルハイ」等の通称で検索した際も確実にヒットさせる。
+ */
+const DEFAULT_WORK_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  d201610_nigehaji: ['逃げ恥', 'にげはじ'],
+  e2021_nigehaji: ['逃げ恥SP', '逃げ恥新春スペシャル', 'にげはじ'],
+  d201810_kemonare: ['けもなれ', 'ケモナレ'],
+  d201204_legalhigh: ['リーガルハイ', 'リーハイ'],
+  e2013_legalhigh: ['リーガルハイSP', 'リーガルハイ'],
+  d201310_legalhigh: ['リーガル・ハイ2', 'リーガルハイ2'],
+  e2014_legalhigh: ['リーガル・ハイSP', 'リーガルハイSP'],
+  d201304_soratobu: ['そらとぶ', '空飛ぶ'],
+  d201510_okitegami: ['今日子さん', '掟上今日子'],
+  d200607_boss: ['マイボス', 'マイボスマイヒーロー'],
+  d200707_papamusume: ['パパムス'],
+  d200807_codeblue: ['コードブルー', 'コードブルー1'],
+  e2009_codeblue: ['コードブルーSP'],
+  d201001_codeblue: ['コードブルー2'],
+  d201707_codeblue: ['コードブルー3'],
+  e2018_codeblue: ['コードブルーSP'],
+  m2018_codeblue: ['劇場版コード・ブルー', 'コードブルー映画'],
+  d202008_oyabaka: ['オヤハル', '親バカ'],
+  d202104_dragon: ['ドラゴン桜2'],
+  t2022_kamakura: ['鎌倉殿'],
+};
+
+/**
+ * 制作年表記（例: "2016年10月", "2022年"）および作品IDから時期情報を解析する。
+ */
+export function parseWorkPeriod(
+  yearText: string | null,
+  workId: string | null,
+): {
+  readonly startYear: number;
+  readonly startMonth: number | null;
+  readonly label: string;
+  readonly decade: DecadeBucket;
+} | null {
+  if (yearText) {
+    const ymMatch = yearText.match(/(\d{4})年\s*(\d{1,2})月/);
+    if (ymMatch?.[1] && ymMatch[2]) {
+      const startYear = Number.parseInt(ymMatch[1], 10);
+      const startMonth = Number.parseInt(ymMatch[2], 10);
+      return {
+        startYear,
+        startMonth,
+        label: `${startYear}年${startMonth}月`,
+        decade: resolveDecadeBucket(startYear),
+      };
+    }
+
+    const yMatch = yearText.match(/(\d{4})/);
+    if (yMatch?.[1]) {
+      const startYear = Number.parseInt(yMatch[1], 10);
+      return {
+        startYear,
+        startMonth: null,
+        label: `${startYear}年`,
+        decade: resolveDecadeBucket(startYear),
+      };
+    }
+  }
+
+  // 制作年テキストが無い場合は作品ID（例: d201610_nigehaji / m2018_codeblue）からフォールバック抽出
+  if (workId) {
+    const idYmMatch = workId.match(/^[a-z](\d{4})(\d{2})_/i);
+    if (idYmMatch?.[1] && idYmMatch[2]) {
+      const startYear = Number.parseInt(idYmMatch[1], 10);
+      const startMonth = Number.parseInt(idYmMatch[2], 10);
+      if (startMonth >= 1 && startMonth <= 12) {
+        return {
+          startYear,
+          startMonth,
+          label: `${startYear}年${startMonth}月`,
+          decade: resolveDecadeBucket(startYear),
+        };
+      }
+    }
+    const idYMatch = workId.match(/^[a-z](\d{4})_/i);
+    if (idYMatch?.[1]) {
+      const startYear = Number.parseInt(idYMatch[1], 10);
+      return {
+        startYear,
+        startMonth: null,
+        label: `${startYear}年`,
+        decade: resolveDecadeBucket(startYear),
+      };
+    }
+  }
+
+  return null;
+}
+
+/**
+ * 作品IDに対応する既定の別名配列を返す。
+ */
+export function getDefaultWorkAliases(workId: string): string[] {
+  const aliases = DEFAULT_WORK_ALIASES[workId];
+  return aliases ? [...aliases] : [];
+}
+
+/**
+ * 説明文（HTML 含む場合あり）から先頭の独自記号（◎/○/△/☆/？）と HTML をクレンジングし、
+ * 本文と ※ 注釈セグメント一覧へ分解する。
+ */
+export function parseRawDescription(rawDescription: string): {
+  readonly leadingSymbol: string | null;
+  readonly cleanedText: string;
+  readonly notes: readonly string[];
+} {
+  const plain = stripHtmlToPlainText(rawDescription);
+  const symbolMatch = plain.match(/^([◎○△☆？?])\s*(.*)$/s);
+  const leadingSymbol = symbolMatch?.[1] ?? null;
+  const body = (symbolMatch?.[2] ?? plain).trim();
+
+  // 全国ロケ地ガイドでは注釈・複数シーンが "※..." で区切られている
+  const segments = body
+    .split(/\s*※\s*/)
+    .map((segment) => segment.trim())
+    .filter((segment) => segment.length > 0);
+
+  const notes = segments.slice(1);
+  const cleanedText = body.length > 0 ? body : '説明なし';
+
+  return {
+    leadingSymbol,
+    cleanedText,
+    notes,
+  };
+}
+
+/**
+ * 営業状態の確度優先順位（同一スポットを複数作品で統合する際の優先基準）。
+ * 解体・閉業・閉店などの確定的な営業終了シグナルを「不明」で上書きしないために用いる。
+ */
+const BUSINESS_STATUS_PRIORITY: Readonly<Record<BusinessStatus, number>> = {
+  '解体・現存せず': 6,
+  閉業: 5,
+  閉店: 4,
+  休業中: 3,
+  開店中: 2,
+  '常設施設・屋外': 1,
+  不明: 0,
+};
+
+const DEMOLISHED_PATTERN = /解体|取り壊|取壊|跡地|現存せず|建て替え|建替え|建替|撤去|消失/;
+const CLOSED_BUSINESS_PATTERN = /閉業|廃業|閉館|閉園|閉院|閉校|営業終了|サービス終了/;
+const CLOSED_SHOP_PATTERN = /閉店/;
+const SUSPENDED_PATTERN = /休業中|臨時休業|休館中|改修中/;
+const STATUS_NOTE_PATTERN =
+  /閉店|閉業|廃業|閉館|閉園|閉院|閉校|解体|取り壊|跡地|移転|建て替え|建替|改築|改修|休業|立入禁止|立ち入り/;
+const OUTDOOR_OR_PERMANENT_PATTERN =
+  /公園|緑地|広場|神社|八幡|稲荷|天満宮|神宮|大社|寺$|寺院|教会|駅$|空港|港$|埠頭|ふ頭|桟橋|海岸|海浜|海水浴場|砂浜|浜$|岬$|山$|峠$|丘$|渓谷|滝$|湖$|池$|川$|河川敷|運河|橋$|歩道橋|交差点|道路|通り|坂$|並木|踏切|トンネル|城跡|城址|史跡|古墳|牧場|展望台|プロムナード|遊歩道|堤防|高台|ガード下|駅前|ロータリー|階段|駐車場|霊園|墓地|運動場|競技場|スタジアム/;
+
+/**
+ * スポット名称・説明文・注釈から初期の営業状態ステータスと補足メモを自動推定する。
+ * 原本に閉店記載が無い一般店舗・商業施設は誤断定を避けるため「不明」とし、手動確認でオーバーライドする。
+ */
+export function inferBusinessStatus(
+  spotName: string,
+  cleanedDescription: string,
+  notes: readonly string[],
+): {
+  readonly status: BusinessStatus;
+  readonly statusMemo: string | null;
+} {
+  const combined = `${spotName} ${cleanedDescription}`;
+
+  // 営業状態や立入制限に関する注釈ブロックを抽出
+  const statusNotes = notes.filter((note) => STATUS_NOTE_PATTERN.test(note));
+  const statusMemo = statusNotes.length > 0 ? statusNotes.join(' / ') : null;
+
+  if (DEMOLISHED_PATTERN.test(combined)) {
+    return { status: '解体・現存せず', statusMemo };
+  }
+  if (CLOSED_BUSINESS_PATTERN.test(combined)) {
+    return { status: '閉業', statusMemo };
+  }
+  if (CLOSED_SHOP_PATTERN.test(combined)) {
+    return { status: '閉店', statusMemo };
+  }
+  if (SUSPENDED_PATTERN.test(combined)) {
+    return { status: '休業中', statusMemo };
+  }
+  if (OUTDOOR_OR_PERMANENT_PATTERN.test(spotName)) {
+    return { status: '常設施設・屋外', statusMemo };
+  }
+  return { status: '不明', statusMemo };
+}
+
+/**
+ * スポット名称と説明文から施設カテゴリを自動分類する。
+ */
+export function inferSpotCategory(spotName: string, cleanedDescription: string): SpotCategory {
+  const nameAndDesc = `${spotName} ${cleanedDescription}`;
+
+  if (
+    /カフェ|cafe|coffee|珈琲|喫茶|レストラン|食堂|居酒屋|バー|bar|寿司|鮨|ラーメン|蕎麦|そば|うどん|焼肉|焼鳥|中華|ベーカリー|パン|スイーツ|ケーキ|ダイニング|ビストロ|バル|パスタ|ピザ|酒場|料理|店$|wendy|スターバックス|マクドナルド/i.test(
+      spotName,
+    )
+  ) {
+    return '飲食店';
+  }
+  if (
+    /駅$|空港|バスターミナル|港$|埠頭|ふ頭|桟橋|インターチェンジ|サービスエリア|パーキングエリア|踏切|モノレール/.test(
+      spotName,
+    )
+  ) {
+    return '駅・交通';
+  }
+  if (
+    /公園|緑地|広場|海岸|海浜|砂浜|岬$|山$|峠$|丘$|湖$|池$|河川敷|牧場|庭園|植物園|動物園|森$|海岸/.test(
+      spotName,
+    )
+  ) {
+    return '公園・屋外';
+  }
+  if (/ホテル|旅館|宿$|リゾート|ペンション|ゲストハウス|イン$/i.test(spotName)) {
+    return '宿泊施設';
+  }
+  if (
+    /大学|高校|高等学校|中学|小学校|学園|学校|幼稚園|保育園|予備校|塾$|病院|クリニック|医院|医療センター/.test(
+      spotName,
+    )
+  ) {
+    return '学校・病院';
+  }
+  if (
+    /神社|八幡|稲荷|神宮|大社|寺$|教会|市役所|区役所|町役場|庁舎|警察署|裁判所|図書館|博物館|美術館|科学館|資料館|記念館|ホール|会館|公会堂|劇場|競技場|スタジアム|体育館|スタジオ|放送|公民館|水族館|ミュージアム|文化センター|市民センター/.test(
+      spotName,
+    )
+  ) {
+    return '公共・文化施設';
+  }
+  if (
+    /プラザ|モール|センター|スクエア|ビル$|タワー|百貨店|デパート|ショッピング|マーケット|スーパー|ストア|ショップ|商店街|アウトレット|ヒルズ|テラス|ガーデン|ゲート|アベニュー|パルコ|ルミネ|丸井|イオン|ららぽーと/.test(
+      spotName,
+    )
+  ) {
+    return '商業施設';
+  }
+  if (
+    /通り|道路|交差点|橋$|歩道橋|坂$|階段|ガード下|トンネル|並木|遊歩道|堤防|高台|プロムナード|街並み|運河|路地/.test(
+      spotName,
+    )
+  ) {
+    return '街並み・道路';
+  }
+  if (/喫茶店|レストラン|居酒屋|カフェ|ラーメン|バー|飲食店/.test(nameAndDesc)) {
+    return '飲食店';
+  }
+  return 'その他';
+}
+
+const PREFECTURES = [
+  '北海道',
+  '青森県',
+  '岩手県',
+  '宮城県',
+  '秋田県',
+  '山形県',
+  '福島県',
+  '茨城県',
+  '栃木県',
+  '群馬県',
+  '埼玉県',
+  '千葉県',
+  '東京都',
+  '神奈川県',
+  '新潟県',
+  '富山県',
+  '石川県',
+  '福井県',
+  '山梨県',
+  '長野県',
+  '岐阜県',
+  '静岡県',
+  '愛知県',
+  '三重県',
+  '滋賀県',
+  '京都府',
+  '大阪府',
+  '兵庫県',
+  '奈良県',
+  '和歌山県',
+  '鳥取県',
+  '島根県',
+  '岡山県',
+  '広島県',
+  '山口県',
+  '徳島県',
+  '香川県',
+  '愛媛県',
+  '高知県',
+  '福岡県',
+  '佐賀県',
+  '長崎県',
+  '熊本県',
+  '大分県',
+  '宮崎県',
+  '鹿児島県',
+  '沖縄県',
+] as const;
+
+const PREF_CITY_REGEX = new RegExp(
+  `(${PREFECTURES.join('|')})([^\\s、。・,()（）※]{1,10}?(?:市|区|町|村))?`,
+);
+
+/**
+ * テキスト中から明確な都道府県・市区町村の記述を抽出する（確証が無い場合は null）。
+ */
+export function extractLocationHint(
+  spotName: string,
+  cleanedDescription: string,
+): {
+  readonly prefecture: string | null;
+  readonly city: string | null;
+  readonly address: string | null;
+} {
+  const combined = `${spotName} ${cleanedDescription}`;
+  const match = combined.match(PREF_CITY_REGEX);
+  if (!match?.[1]) {
+    return { prefecture: null, city: null, address: null };
+  }
+  const prefecture = match[1];
+  const city = match[2] ?? null;
+  return { prefecture, city, address: null };
+}
+
+/**
+ * 注釈や名称から検索に役立つ補助タグ（旧名称・立入制限・移転・解体情報など）を抽出する。
+ */
+function buildSearchTags(
+  category: SpotCategory,
+  status: BusinessStatus,
+  notes: readonly string[],
+): string[] {
+  const tags: string[] = [category];
+  if (status === '閉店' || status === '閉業' || status === '解体・現存せず') {
+    tags.push(status);
+  }
+  const joinedNotes = notes.join(' ');
+  if (/立入禁止|立ち入り/.test(joinedNotes)) {
+    tags.push('立入注意');
+  }
+  if (/移転/.test(joinedNotes)) {
+    tags.push('移転');
+  }
+  return uniqueNonEmptyStrings(tags);
+}
+
+/**
+ * 複数の ImportedRawFeature と作品マスタ、および手動オーバーライドを統合・正規化し、
+ * 検証済みの WorksDocument と SpotsDocument を生成する純粋関数。
+ */
+export function buildNormalizedDocuments(params: {
+  readonly rawWorks: readonly WorkMaster[];
+  readonly rawFeatures: readonly ImportedRawFeature[];
+  readonly overrides: OverridesDocument;
+}): {
+  readonly worksDoc: WorksDocument;
+  readonly spotsDoc: SpotsDocument;
+  readonly mergedDuplicateCount: number;
+} {
+  // 1. 作品マスタの重複統合＋オーバーライド適用
+  const workMap = new Map<string, WorkMaster>();
+  for (const work of params.rawWorks) {
+    const existing = workMap.get(work.作品ID);
+    if (!existing) {
+      workMap.set(work.作品ID, {
+        ...work,
+        別名一覧: uniqueNonEmptyStrings([...work.別名一覧, ...getDefaultWorkAliases(work.作品ID)]),
+      });
+    } else {
+      workMap.set(work.作品ID, {
+        ...existing,
+        別名一覧: uniqueNonEmptyStrings([...existing.別名一覧, ...work.別名一覧]),
+      });
+    }
+  }
+
+  for (const workOverride of params.overrides.作品上書き一覧) {
+    const target = workMap.get(workOverride.作品ID);
+    if (!target) {
+      continue;
+    }
+    workMap.set(workOverride.作品ID, {
+      ...target,
+      タイトル: workOverride.タイトル ?? target.タイトル,
+      別名一覧: uniqueNonEmptyStrings([...target.別名一覧, ...(workOverride.別名追加 ?? [])]),
+      役名: workOverride.役名 !== undefined ? workOverride.役名 : target.役名,
+      時期: {
+        ...target.時期,
+        終了年: workOverride.終了年 !== undefined ? workOverride.終了年 : target.時期.終了年,
+      },
+    });
+  }
+
+  // 2. スポット統合用の中間アキュムレータ
+  interface SpotAccumulator {
+    spotId: string;
+    name: string;
+    aliases: string[];
+    lat: number;
+    lng: number;
+    prefecture: string | null;
+    city: string | null;
+    address: string | null;
+    status: BusinessStatus;
+    statusMemos: string[];
+    category: SpotCategory;
+    descriptions: string[];
+    appearances: SpotAppearance[];
+    searchTags: string[];
+    sources: SpotSource[];
+  }
+
+  const spotMap = new Map<string, SpotAccumulator>();
+  let mergedDuplicateCount = 0;
+
+  for (const feature of params.rawFeatures) {
+    const spotId = buildDeterministicSpotId(feature.spotName, feature.lat, feature.lng);
+    const parsedDesc = parseRawDescription(feature.rawDescription);
+    const inferredStatus = inferBusinessStatus(
+      feature.spotName,
+      parsedDesc.cleanedText,
+      parsedDesc.notes,
+    );
+    const category = inferSpotCategory(feature.spotName, parsedDesc.cleanedText);
+    const locationHint = extractLocationHint(feature.spotName, parsedDesc.cleanedText);
+    const tags = buildSearchTags(category, inferredStatus.status, parsedDesc.notes);
+
+    const linkedWork = feature.workId ? workMap.get(feature.workId) : undefined;
+    const appearanceYear = linkedWork?.時期.開始年 ?? feature.workYear;
+    const appearanceLabel = linkedWork?.時期.時期表示ラベル ?? feature.workPeriodLabel;
+    const appearanceDecade =
+      linkedWork?.時期.年代区分 ??
+      (appearanceYear !== null ? resolveDecadeBucket(appearanceYear) : null);
+
+    const appearance: SpotAppearance = {
+      作品ID: feature.workId,
+      作品タイトル: linkedWork?.タイトル ?? feature.workTitle,
+      作品種別: (linkedWork?.作品種別 ?? feature.workCategory) as WorkCategory,
+      時期年: appearanceYear,
+      時期ラベル: appearanceLabel,
+      年代区分: appearanceDecade,
+      シーン概要: parsedDesc.cleanedText,
+    };
+
+    const source: SpotSource = {
+      ソースID: feature.sourceId,
+      ソース名: feature.sourceName,
+      参照URL: feature.referenceUrl,
+      元ファイル名: feature.sourceFileRelativePath,
+      取得日: feature.fetchedDate,
+    };
+
+    const existing = spotMap.get(spotId);
+    if (!existing) {
+      spotMap.set(spotId, {
+        spotId,
+        name: feature.spotName,
+        aliases: [],
+        lat: Number(feature.lat.toFixed(6)),
+        lng: Number(feature.lng.toFixed(6)),
+        prefecture: locationHint.prefecture,
+        city: locationHint.city,
+        address: locationHint.address,
+        status: inferredStatus.status,
+        statusMemos: inferredStatus.statusMemo ? [inferredStatus.statusMemo] : [],
+        category,
+        descriptions: [parsedDesc.cleanedText],
+        appearances: [appearance],
+        searchTags: tags,
+        sources: [source],
+      });
+      continue;
+    }
+
+    mergedDuplicateCount += 1;
+
+    // 同一スポットの表記揺れ（例: 大文字小文字差や空白差）は別名へ保持
+    if (existing.name !== feature.spotName) {
+      existing.aliases.push(feature.spotName);
+    }
+
+    // 所在地ヒントの補完
+    existing.prefecture = existing.prefecture ?? locationHint.prefecture;
+    existing.city = existing.city ?? locationHint.city;
+    existing.address = existing.address ?? locationHint.address;
+
+    // 営業状態は確度優先順位が高い方（解体・閉業・閉店等）を採用
+    if (
+      BUSINESS_STATUS_PRIORITY[inferredStatus.status] > BUSINESS_STATUS_PRIORITY[existing.status]
+    ) {
+      existing.status = inferredStatus.status;
+    }
+    if (inferredStatus.statusMemo) {
+      existing.statusMemos.push(inferredStatus.statusMemo);
+    }
+
+    // カテゴリが「その他」だった場合はより具体的な分類へ補完
+    if (existing.category === 'その他' && category !== 'その他') {
+      existing.category = category;
+    }
+
+    existing.descriptions.push(parsedDesc.cleanedText);
+    existing.searchTags.push(...tags);
+
+    // 同一作品ID＋同一シーン概要の重複追加を避けて登場作品一覧へ追加
+    const alreadyHasAppearance = existing.appearances.some(
+      (item) =>
+        item.作品ID === appearance.作品ID &&
+        item.作品タイトル === appearance.作品タイトル &&
+        item.シーン概要 === appearance.シーン概要,
+    );
+    if (!alreadyHasAppearance) {
+      existing.appearances.push(appearance);
+    }
+
+    // 同一ソース＋同一元ファイル名の重複追加を避けて出典一覧へ追加
+    const alreadyHasSource = existing.sources.some(
+      (item) =>
+        item.ソースID === source.ソースID &&
+        item.元ファイル名 === source.元ファイル名 &&
+        item.参照URL === source.参照URL,
+    );
+    if (!alreadyHasSource) {
+      existing.sources.push(source);
+    }
+  }
+
+  // 3. SpotRecord 化 ＋ 手動オーバーライドの非破壊適用
+  const spotOverrideById = new Map(
+    params.overrides.スポット上書き一覧.map((entry) => [entry.スポットID, entry]),
+  );
+
+  const finalSpots: SpotRecord[] = Array.from(spotMap.values()).map((acc) => {
+    // 登場作品一覧を時期年降順 → 作品ID昇順で安定ソート
+    const sortedAppearances = [...acc.appearances].sort((a, b) => {
+      const yearDiff = (b.時期年 ?? 0) - (a.時期年 ?? 0);
+      if (yearDiff !== 0) {
+        return yearDiff;
+      }
+      return (a.作品ID ?? a.作品タイトル).localeCompare(b.作品ID ?? b.作品タイトル, 'en');
+    });
+
+    // 複数作品がある場合は作品タイトル付きで要約説明を作成し、説明文検索でも網羅的にヒットさせる
+    const uniqueDescriptions = uniqueNonEmptyStrings(acc.descriptions);
+    const mergedDescription =
+      sortedAppearances.length > 1
+        ? sortedAppearances
+            .map((app) => `【${app.作品タイトル}】${app.シーン概要 ?? ''}`)
+            .join('\n')
+        : (uniqueDescriptions[0] ?? '説明なし');
+
+    const sortedSources = [...acc.sources].sort((a, b) =>
+      `${a.ソースID}:${a.元ファイル名 ?? ''}`.localeCompare(
+        `${b.ソースID}:${b.元ファイル名 ?? ''}`,
+        'en',
+      ),
+    );
+
+    const uniqueMemos = uniqueNonEmptyStrings(acc.statusMemos);
+    const baseRecord: SpotRecord = {
+      スポットID: acc.spotId,
+      名称: acc.name,
+      別名一覧: uniqueNonEmptyStrings(acc.aliases),
+      所在地: {
+        都道府県: acc.prefecture,
+        市区町村: acc.city,
+        住所: acc.address,
+      },
+      座標: {
+        緯度: acc.lat,
+        経度: acc.lng,
+      },
+      営業状態: {
+        ステータス: acc.status,
+        補足メモ: uniqueMemos.length > 0 ? uniqueMemos.join(' / ') : null,
+        最終確認日: null,
+      },
+      カテゴリ: acc.category,
+      説明: mergedDescription,
+      登場作品一覧: sortedAppearances,
+      検索タグ: uniqueNonEmptyStrings(acc.searchTags),
+      出典一覧: sortedSources,
+    };
+
+    const override = spotOverrideById.get(baseRecord.スポットID);
+    if (!override) {
+      return baseRecord;
+    }
+
+    return {
+      ...baseRecord,
+      名称: override.名称 ?? baseRecord.名称,
+      別名一覧: uniqueNonEmptyStrings([...baseRecord.別名一覧, ...(override.別名追加 ?? [])]),
+      所在地: {
+        都道府県:
+          override.所在地?.都道府県 !== undefined
+            ? override.所在地.都道府県
+            : baseRecord.所在地.都道府県,
+        市区町村:
+          override.所在地?.市区町村 !== undefined
+            ? override.所在地.市区町村
+            : baseRecord.所在地.市区町村,
+        住所: override.所在地?.住所 !== undefined ? override.所在地.住所 : baseRecord.所在地.住所,
+      },
+      営業状態: {
+        ステータス: override.営業状態?.ステータス ?? baseRecord.営業状態.ステータス,
+        補足メモ:
+          override.営業状態?.補足メモ !== undefined
+            ? override.営業状態.補足メモ
+            : baseRecord.営業状態.補足メモ,
+        最終確認日:
+          override.営業状態?.最終確認日 !== undefined
+            ? override.営業状態.最終確認日
+            : baseRecord.営業状態.最終確認日,
+      },
+      カテゴリ: override.カテゴリ ?? baseRecord.カテゴリ,
+      説明: override.説明 ?? baseRecord.説明,
+      検索タグ: uniqueNonEmptyStrings([...baseRecord.検索タグ, ...(override.検索タグ追加 ?? [])]),
+    };
+  });
+
+  // 決定論的ソートで冪等性と Git diff の可読性を保証する
+  finalSpots.sort((a, b) => a.スポットID.localeCompare(b.スポットID, 'en'));
+
+  const finalWorks = Array.from(workMap.values()).sort((a, b) => {
+    const yearDiff = b.時期.開始年 - a.時期.開始年;
+    if (yearDiff !== 0) {
+      return yearDiff;
+    }
+    const monthDiff = (b.時期.開始月 ?? 0) - (a.時期.開始月 ?? 0);
+    if (monthDiff !== 0) {
+      return monthDiff;
+    }
+    return a.作品ID.localeCompare(b.作品ID, 'en');
+  });
+
+  return {
+    worksDoc: WorksDocumentSchema.parse({ 作品一覧: finalWorks }),
+    spotsDoc: SpotsDocumentSchema.parse({ スポット一覧: finalSpots }),
+    mergedDuplicateCount,
+  };
+}

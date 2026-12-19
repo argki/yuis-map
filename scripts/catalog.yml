@@ -33,3 +33,38 @@
       - "npm run data:fetch -- --limit 1"
       - "npm run data:fetch -- --work-id d201610_nigehaji --format geojson"
       - "npm run data:fetch"
+
+  - スクリプト名: import-map-data
+    ファイルパス: scripts/import-map-data.ts
+    npmコマンド: npm run data:import
+    用途: >-
+      保管済みの原本マップデータ（GeoJSON / KML / KMZ）から検索・フィルタ最適化済みの
+      構造化 YAML（data/spots/spots.yml, data/spots/works.yml）を生成する。
+      同一スポットの複数作品統合と手動オーバーライド（data/overrides/spot-overrides.yml）の非破壊マージを行う。
+    対応ソース:
+      - loca-ash（GeoJSON / KML / KMZ）
+    主要引数:
+      - "--source <id>（デフォルト: loca-ash）"
+      - "--input <path>（デフォルト: data/raw/loca-ash）"
+      - "--index <path>（デフォルト: data/raw/index.yml）"
+      - "--output <path>（デフォルト: data/spots/spots.yml）"
+      - "--works <path>（デフォルト: data/spots/works.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--dry-run（書き込みを行わず変換統計と警告のみ表示）"
+    実行例:
+      - "npm run data:import -- --dry-run"
+      - "npm run data:import"
+
+  - スクリプト名: validate-spots
+    ファイルパス: scripts/validate-spots.ts
+    npmコマンド: npm run data:validate
+    用途: >-
+      data/spots/works.yml・data/spots/spots.yml・data/overrides/spot-overrides.yml の
+      Zod スキーマ検証、ID 一意性、作品ID 参照整合性、座標範囲、近接重複候補を検査する。
+    主要引数:
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--works <path>（デフォルト: data/spots/works.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--strict-warnings（警告あり時も非ゼロ終了コードにする）"
+    実行例:
+      - "npm run data:validate"

@@ -6,12 +6,16 @@
   "description": "新垣結衣さん関連のロケ地を地図上で閲覧・検索できる Web アプリケーション",
   "scripts": {
     "data:fetch": "tsx scripts/fetch-raw-data.ts",
-    "format": "biome check --write scripts tests package.json tsconfig.json biome.json",
-    "lint": "biome check scripts tests package.json tsconfig.json biome.json",
+    "data:import": "tsx scripts/import-map-data.ts",
+    "data:validate": "tsx scripts/validate-spots.ts",
+    "format": "biome check --write src scripts tests package.json tsconfig.json biome.json",
+    "lint": "biome check src scripts tests package.json tsconfig.json biome.json",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.4",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },

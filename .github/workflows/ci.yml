@@ -78,3 +78,6 @@ jobs:
 
       - name: Vitest 単体テストの実行
         run: npm test
+
+      - name: スポットおよび作品 YAML データの整合性検証
+        run: npm run data:validate
