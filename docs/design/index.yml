@@ -77,3 +77,8 @@
     概要: 最寄りスポット最下部移設、Web版リンク文言短縮、飲食メモ・複数出典スキーマ拡張、未リンク出典88件URL補完、飲食店60件データ拡充およびカテゴリフィルタの設計
     参照するタイミング:
       - スポット詳細の飲食メモセクション・最寄りスポット配置、カテゴリフィルタ、複数出典マージ、飲食店メニュー/エピソードデータを実装・保守するとき
+
+  - ファイルパス: docs/design/hours-enrichment-and-periodic-automation.yml
+    概要: 本人登場122件の営業時間・ステータス・公式URL非破壊反映、JSON-LD営業時間抽出、URL死活・閉業兆候・ホットペッパーAPI差分チェック、および週次GitHub Actions自動PR/Issueワークフローの設計
+    参照するタイミング:
+      - enrich-opening-hours 拡張、check-spot-health 実装、および .github/workflows/periodic-data-sync.yml の構築・運用を行うとき
