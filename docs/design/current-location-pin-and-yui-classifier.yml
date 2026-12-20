@@ -1,0 +1,72 @@
+設計領域: 現在地アイコンの独立保持および本人出演シーン判定の除外限定方式への刷新
+作成日: "2026-12-21"
+参照した調査資料:
+  - docs/research/current-location-pin-and-yui-classifier.yml
+参照した既存設計:
+  - docs/design/opening-hours-yui-filter-and-nearest-spot.yml
+  - docs/design/compass-and-heading-control.yml
+
+1_現在地アイコン独立保持設計:
+  状態分離（src/App.tsx）:
+    新規型_CurrentLocation:
+      構造: "{ lat: number; lng: number; accuracyMeters?: number | undefined }"
+    状態設計:
+      - "`currentLocation: CurrentLocation | null` を `filter.origin` とは独立した state として保持する。"
+      - "現在地取得（`handleRequestCurrentLocation`）成功時に `currentLocation` と `filter.origin` の両方を更新する。"
+      - "「現在地周辺」解除（`onClearOrigin`）、フィルタ全リセット（`handleResetFilters`）、別場所検索（`handleSelectPlace`）を行っても `currentLocation` は消去せず保持する。"
+      - "初回マウント時に `navigator.permissions?.query({ name: 'geolocation' })` が `'granted'` の場合のみ、許可ダイアログを出さずにサイレントで現在地を取得して `currentLocation` をセットする（`filter.origin` による絞り込みやカメラ強制移動は行わず、アイコン表示のみ行う）。"
+    方位センサー連動:
+      - "`shouldListenOrientation` の条件を `isOrientationAuthorized && (compassMode === 'heading-up' || currentLocation !== null)` へ変更し、現在地周辺フィルタ解除後も現在地アイコンの方向ビームを継続追従させる。"
+  地図レイヤー分離（src/features/map/SpotMapView.tsx）:
+    追加Prop: "currentLocation: CurrentLocation | null"
+    描画レイヤー設計:
+      検索半径サークル（origin-radius-source）: >-
+        `filter.origin` が設定されているときのみ表示する。現在地周辺フィルタ解除時は検索半径円を非表示にし、
+        フィルタが解除されたことを視覚的に分かりやすくする。
+      場所検索ピン（place-origin-source）: >-
+        `filter.origin?.type === 'place'` のときのみ緑色の検索中心ピン・ハローを表示する。
+      現在地アイコン（current-location-source）: >-
+        `currentLocation !== null` の間は `filter.origin` の有無・種別に関わらず常に
+        青い現在地ドット・青いハロー・方位扇形ビーム（`origin-heading-cone`）を表示し続ける。
+
+2_本人出演シーン判定の除外限定方式設計:
+  基本原則（scripts/lib/yui-appearance-classifier.ts）: >-
+    ホワイトリスト方式（役名一致のみ true）を廃止し、
+    「原則 true（表示）、明確な本人未出演条件に該当する場合に限って false（除外）」へ転換する。
+  セグメント単位判定:
+    方針: >-
+      シーン概要を `※` で分割し、単なる補足注釈（閉店・解体・移転・放映当時の名称・外観・碑の説明等）を
+      除いたシーン記述セグメントごとに判定する。
+      1つでも「本人出演の可能性がある（除外条件に該当しない）」セグメントがあれば `true` とする。
+  各セグメントの判定優先順位:
+    1_本人名明記: "「新垣結衣」「ガッキー」を含む場合は即座に true。"
+    2_本人役名判定: >-
+      `YUI_ROLE_KEYWORDS_BY_WORK[workId]` に一致し、かつ話題のみパターン
+      （`〜について話`, `〜のことを話`, `〜の話をして`, `〜の噂`, `〜の行方`, `〜を探し`, `〜に似た`）
+      でない場合は true（ただし大河ドラマ紀行コーナーの史跡紹介は除く）。
+      逆に本人役名が話題のみとしてしか言及されていない場合は false。
+    3_確実な情報ソースによる非出演枠判定:
+      - "t2022_kamakura: 大河ドラマ紀行コーナー（史跡・寺社・観光地紹介パターン）は false。"
+      - "d202104_dragon: 話数表記があり `(終)`・`(10)` を含まない（第1〜9話のみの）シーンは false。"
+      - "d202304_kyojo0: 話数表記があり `3`・`4` を含まない他新人刑事担当回のシーンは false。"
+      - "d202008_oyabaka: 故人役のため、現代軸の大学・学生イベント・出版社シーン（立青大学・ミスコン・インカレ・落研・想英社等）は false。"
+    4_本人以外の役柄しか書かれていないシーン判定:
+      対象: >-
+        シーンの主語・動作主または個人所有格（例: `〇〇が〜`, `〇〇と△△が〜`, `〇〇の住む〜`,
+        `〇〇の実家`, `〇〇の行きつけ`, `〇〇のバイト先`, `〇〇の運転する〜`, `〇〇を乗せた〜` 等）に
+        本人以外の特定の登場人物（個人名・固有役名・他キャラ役職）のみが記載されている場合は false。
+      誤除外防止（除外しないケース）:
+        - "主要拠点・本人所属拠点（例: 津崎家、森山家、古美門家、花園家、天道道場、川原家、翔陽大学附属北部病院 等）"
+        - "グループ・集合表現（例: 5人、3A、生徒たち、クラス、エンゼルハート/エンジェルハート、合唱部、応援団、メンバー 等）"
+        - "施設名・イベント名・事象・乗り物のみ（例: ドクターヘリ、事故、試合、大会、コンクール、相馬野馬追、通学路、外観 等）"
+    5_フォールバック: >-
+      上記いずれの除外条件にも該当しない（人物名省略の施設・イベント・集合シーン等）場合は true とする。
+
+3_データ再生成およびテスト設計:
+  データパイプライン実行:
+    - "`npm run data:import` で `data/spots/spots.yml` と `data/spots/works.yml` を再生成する。"
+    - "`npm run data:build` で `public/generated/spots-index.json` を再生成する。"
+    - "`npm run data:validate` で全スポットデータのスキーマ整合性を検証する。"
+  単体テスト拡張:
+    - "tests/scripts/yui-appearance-classifier.test.ts: 人物名省略の施設・イベント・集合シーンが true になること、他キャラ専用・話題のみ・大河紀行・限定話数外・故人役の現代大学シーンが false になることを網羅検証する。"
+    - "既存テスト（`npm test`）、型チェック（`npm run typecheck`）、フォーマット（`npm run format`）、ビルド（`npm run build`）をすべてパスさせる。"

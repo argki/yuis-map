@@ -24,6 +24,7 @@ import {
   smoothHeadingDegrees,
 } from './features/map/compassHeading.js';
 import {
+  type CurrentLocation,
   type MapCameraTarget,
   type SpotMapControl,
   SpotMapView,
@@ -57,6 +58,8 @@ export function App() {
   const [clusterSpotIds, setClusterSpotIds] = useState<readonly string[]>([]);
   const [sheetMode, setSheetMode] = useState<SheetMode>('closed');
   const [cameraTarget, setCameraTarget] = useState<MapCameraTarget | null>(null);
+  // フィルタの基準点（filter.origin）とは独立して現在地を保持し、現在地周辺解除後もアイコンを残す
+  const [currentLocation, setCurrentLocation] = useState<CurrentLocation | null>(null);
   const [isLocating, setIsLocating] = useState(false);
   const [compassMode, setCompassMode] = useState<CompassMode>('north-up');
   const [isMapRotated, setIsMapRotated] = useState(false);
@@ -314,6 +317,54 @@ export function App() {
     });
   }, []);
 
+  // 位置情報権限が既に許可済みのブラウザでは、許可ダイアログを出さずに現在地アイコンのみ静かに表示する
+  useEffect(() => {
+    if (
+      typeof navigator === 'undefined' ||
+      !navigator.geolocation ||
+      !navigator.permissions?.query
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+    void navigator.permissions
+      .query({ name: 'geolocation' })
+      .then((status) => {
+        if (cancelled || status.state !== 'granted') {
+          return;
+        }
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            if (cancelled) {
+              return;
+            }
+            const { latitude, longitude, accuracy } = position.coords;
+            setCurrentLocation({
+              lat: latitude,
+              lng: longitude,
+              accuracyMeters: accuracy,
+            });
+          },
+          () => {
+            // 初回のサイレント取得失敗時はエラー通知せず、ユーザーの明示操作に委ねる
+          },
+          {
+            enableHighAccuracy: true,
+            timeout: 10_000,
+            maximumAge: 60_000,
+          },
+        );
+      })
+      .catch(() => {
+        // Permissions API 未対応環境（一部 Safari 等）ではスキップする
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const handleRequestCurrentLocation = useCallback(() => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
       setSnackbarMessage('お使いのブラウザでは現在地取得に対応していません。');
@@ -335,6 +386,11 @@ export function App() {
       (position) => {
         const { latitude, longitude, accuracy } = position.coords;
         setIsLocating(false);
+        setCurrentLocation({
+          lat: latitude,
+          lng: longitude,
+          accuracyMeters: accuracy,
+        });
         setFilter((prev) => ({
           ...prev,
           origin: {
@@ -403,14 +459,14 @@ export function App() {
     });
   }, []);
 
-  const hasCurrentLocationOrigin = filter.origin?.type === 'current';
+  const hasCurrentLocation = currentLocation !== null;
   const compassModeRef = useRef<CompassMode>(compassMode);
   compassModeRef.current = compassMode;
 
-  // 方位センサー許可済みかつ（現在地表示中またはスマホ方向基準有効中）に方位を購読し、
+  // 方位センサー許可済みかつ（現在地アイコン表示中またはスマホ方向基準有効中）に方位を購読し、
   // 現在地の方向ビームおよび（heading-up時のみ）地図の回転をリアルタイム追従させる
   const shouldListenOrientation =
-    isOrientationAuthorized && (compassMode === 'heading-up' || hasCurrentLocationOrigin);
+    isOrientationAuthorized && (compassMode === 'heading-up' || hasCurrentLocation);
 
   useEffect(() => {
     if (!shouldListenOrientation || typeof window === 'undefined') {
@@ -539,6 +595,7 @@ export function App() {
         spots={filteredSpotsOnly}
         selectedSpotId={selectedSpotId}
         origin={filter.origin}
+        currentLocation={currentLocation}
         radiusMeters={filter.radiusMeters}
         cameraTarget={cameraTarget}
         showGeoapifyAttribution={usedGeoapify}
