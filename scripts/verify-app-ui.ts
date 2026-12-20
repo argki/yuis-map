@@ -496,6 +496,99 @@ async function main(): Promise<void> {
         スクリーンショット: path.relative(repoRoot, shot7),
       });
       await pcContext.close();
+
+      // 8. スポット詳細の共有ボタン（Web Share API / クリップボードフォールバック）・URL同期・?spot=<id> 直リンク直接表示の確認
+      const shareContext = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+        hasTouch: true,
+        isMobile: true,
+        permissions: ['clipboard-read', 'clipboard-write'],
+        locale: 'ja-JP',
+      });
+      // PC等の非対応ブラウザ挙動（クリップボードコピー＋通知）を確実に検証するため navigator.share を無効化する
+      await shareContext.addInitScript(() => {
+        Object.defineProperty(Navigator.prototype, 'share', {
+          value: undefined,
+          configurable: true,
+        });
+      });
+      const sharePage = await shareContext.newPage();
+      sharePage.on('pageerror', (err) => {
+        consoleErrors.push(`share pageerror: ${err.message}`);
+      });
+      sharePage.on('console', (msg) => {
+        if (msg.type() === 'error') {
+          consoleErrors.push(`share console.error: ${msg.text()}`);
+        }
+      });
+
+      // 8-1. 一覧からスポットを開いたときに URL が ?spot=<id> に同期され、共有ボタン押下でコピー通知が出ること
+      await sharePage.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+      await sharePage.getByText('一覧を見る').waitFor({ state: 'visible', timeout: 15_000 });
+      await sharePage.getByText('一覧を見る').click();
+      const firstListItem = sharePage.locator('.MuiListItemButton-root').first();
+      await firstListItem.waitFor({ state: 'visible', timeout: 10_000 });
+      await firstListItem.click();
+      const shareButton = sharePage.getByRole('button', { name: 'このスポットを共有' });
+      await shareButton.waitFor({ state: 'visible', timeout: 10_000 });
+      const syncedUrl = sharePage.url();
+      const syncedSpotId = new URL(syncedUrl).searchParams.get('spot');
+      const openedSpotHeading = await sharePage.locator('h6').first().textContent();
+
+      // 共有ボタンをタップしてコピー完了 Snackbar が表示されることを確認
+      await shareButton.click();
+      await sharePage
+        .getByText('共有URLをコピーしました。')
+        .waitFor({ state: 'visible', timeout: 5_000 });
+      const copiedUrl = await sharePage.evaluate(async () => {
+        try {
+          return await navigator.clipboard.readText();
+        } catch {
+          return '';
+        }
+      });
+      const shot9 = path.join(outputDir, '09-spot-share-button.png');
+      await sharePage.screenshot({ path: shot9 });
+
+      // スポット詳細を閉じるとアドレスバーから ?spot= が消去されることを確認
+      await sharePage.getByRole('button', { name: 'スポット概要を閉じる' }).click();
+      await sleep(300);
+      const closedSpotParam = new URL(sharePage.url()).searchParams.get('spot');
+
+      // 8-2. 共有された URL（?spot=<id>）へ新規タブで直接アクセスした際、該当スポット詳細が開いた状態で表示されること
+      const directPage = await shareContext.newPage();
+      const deepLinkUrl = copiedUrl || syncedUrl;
+      await directPage.goto(deepLinkUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+      await directPage
+        .getByRole('button', { name: 'このスポットを共有' })
+        .waitFor({ state: 'visible', timeout: 15_000 });
+      await sleep(800);
+      const directHeading = await directPage.locator('h6').first().textContent();
+      const shot10 = path.join(outputDir, '10-spot-deep-link-open.png');
+      await directPage.screenshot({ path: shot10 });
+
+      // 8-3. 存在しないスポット ID の URL で開いた場合、エラー通知が出て URL から無効パラメータが除去されること
+      const invalidUrl = `${targetUrl}?spot=spot-nonexistent-999999`;
+      await directPage.goto(invalidUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });
+      await directPage
+        .getByText('指定されたスポットが見つかりませんでした。')
+        .waitFor({ state: 'visible', timeout: 15_000 });
+      const cleanedInvalidParam = new URL(directPage.url()).searchParams.get('spot');
+
+      const shareOk =
+        Boolean(syncedSpotId) &&
+        copiedUrl.includes(`?spot=${syncedSpotId ?? ''}`) &&
+        closedSpotParam === null &&
+        directHeading?.trim() === openedSpotHeading?.trim() &&
+        cleanedInvalidParam === null;
+
+      checks.push({
+        項目: 'スポット共有ボタン・URL同期・?spot=<id>直リンク直接表示・無効IDハンドリング',
+        結果: shareOk ? '合格' : '不合格',
+        詳細: `spotId=${syncedSpotId ?? 'なし'}, copied=${copiedUrl}, 閉鎖後param=${String(closedSpotParam)}, 直リンク見出し="${directHeading?.trim() ?? ''}" (元="${openedSpotHeading?.trim() ?? ''}"), 無効ID除去=${String(cleanedInvalidParam === null)}`,
+        スクリーンショット: path.relative(repoRoot, shot10),
+      });
+      await shareContext.close();
     } finally {
       await browser.close();
     }
