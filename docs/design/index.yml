@@ -87,3 +87,8 @@
     概要: スポット詳細ヘッダの共有ボタン（Web Share API / Clipboard API）、?spot=<id> によるURLディープリンクとアドレスバー同期、初期アクセス時のフィルタ自動調整および地図カメラ反映保証の設計
     参照するタイミング:
       - スポット共有ボタン、共有URL生成・読み取り、ディープリンク初期表示や履歴同期を実装・改修するとき
+
+  - ファイルパス: docs/design/hoshino-and-friends-sources.yml
+    概要: 星野源さん（ラジオ・番組・差し入れ）および交友関係・共演者発信源のキュレーション原本YAML追加・タグ運用・反映パイプライン設計
+    参照するタイミング:
+      - data/raw/curated-media/hoshino-and-friends-sources.yml を追加・保守するとき
