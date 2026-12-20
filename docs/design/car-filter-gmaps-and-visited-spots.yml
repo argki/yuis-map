@@ -12,20 +12,28 @@
     既存スポットの `nearestStation`（`distanceMeters` / `null`＝最寄り駅5km超または駅なし）をそのまま利用し、
     クライアント側ゼロオーバーヘッドでフィルタリングする。
   フィルタ状態拡張（src/features/filter/filterSpots.ts）:
-    追加フィールド: "minStationDistanceMeters: number | null（デフォルト: null）"
-    プリセット定義:
+    追加フィールド:
+      - "minStationDistanceMeters: number | null（デフォルト: null / 車向け・駅から遠いまたは駅なし）"
+      - "maxStationDistanceMeters: number | null（デフォルト: null / 交通機関向け・最寄り鉄道駅から徒歩圏、本数の少ないバス依存を除外）"
+    交通機関プリセット定義:
+      - "{ label: '駅チカ (徒歩10分 / 〜800m)', value: 800 }"
+      - "{ label: '徒歩15分以内 (〜1.2km)', value: 1200 }（クイックチップ「交通機関」既定）"
+      - "{ label: '徒歩20分以内 (〜1.5km)', value: 1500 }"
+    車向けプリセット定義:
       - "{ label: '指定なし', value: null }"
       - "{ label: '徒歩20分超・駅なし (1.5km〜)', value: 1500 }"
-      - "{ label: '車推奨 (2km超・駅なし)', value: 2000 }"
+      - "{ label: '車推奨 (2km超・駅なし)', value: 2000 }（クイックチップ「車向け」既定）"
       - "{ label: '車必須 (3km超・駅なし)', value: 3000 }"
-    判定条件: "`spot.nearestStation === null || spot.nearestStation.distanceMeters >= filter.minStationDistanceMeters`"
+    判定条件:
+      車向け: "`spot.nearestStation === null || spot.nearestStation.distanceMeters >= filter.minStationDistanceMeters`"
+      交通機関向け: "`spot.nearestStation !== null && spot.nearestStation.distanceMeters <= filter.maxStationDistanceMeters`"
+      排他制御: "交通機関向けと車向けは排他的に切り替える。"
   UI導線（MUI v9標準コンポーネントのみ）:
     検索バー下クイックチップ（SearchOverlay.tsx）: >-
-      `DirectionsCarIcon` 付きのワンタップチップ「車向け」を追加。
-      未選択時タップで `minStationDistanceMeters: 2000`（車推奨）を有効化し、選択中タップで解除する。
-      詳細フィルタで 1500m / 3000m を選んだ場合もラベル（例: `車必須 (3km超)`）で現在状態を可視化する。
+      `DirectionsTransitIcon` 付きのワンタップチップ「交通機関」（既定 1.2km 以内）と
+      `DirectionsCarIcon` 付きのワンタップチップ「車向け」（既定 2km 以上・駅なし）を並置し、排他切替する。
     詳細フィルタパネル（FilterPanel.tsx）: >-
-      「アクセス（車向けスポット）」セクションを追加し、上記プリセットチップと該当件数を表示する。
+      「アクセス（交通機関・車向け）」セクションを設け、指定なし・交通機関プリセット 3 種・車向けプリセット 3 種を提供する。
 
 2_Googleマップリンク改善設計（営業時間・口コミ表示）:
   URL生成モジュール刷新（src/features/spot-detail/externalMapLinks.ts）:

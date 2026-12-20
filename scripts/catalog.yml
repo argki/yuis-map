@@ -125,20 +125,48 @@
     npmコマンド: npm run data:enrich-hours
     用途: >-
       data/spots/spots.yml 内の存続ステータスが「営業中」かつ営業時間未登録のスポットに対し、
-      OpenStreetMap 公式 Map API v0.6 から opening_hours タグを抽出・日本語整形して
-      data/overrides/spot-overrides.yml へ非破壊・冪等に保存する。
+      公式サイトの Schema.org JSON-LD および OpenStreetMap 公式 Map API v0.6 から営業時間を抽出・日本語整形して
+      data/overrides/spot-overrides.yml へ非破壊・冪等に保存する。また --merge-json により
+      Web 調査結果 JSON（営業時間・ステータス・カテゴリ修正・公式URL出典）の一括マージにも対応する。
     主要引数:
+      - "--provider <all|osm|json-ld>（デフォルト: all）"
       - "--spots <path>（デフォルト: data/spots/spots.yml）"
       - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
       - "--radius <meters>（デフォルト: 120）"
       - "--concurrency <n>（デフォルト: 3）"
       - "--delay-ms <ms>（デフォルト: 250）"
       - "--limit <n>（対象件数上限）"
-      - "--force（取得済みも再取得する）"
+      - "--force（取得済みも再取得・上書きする）"
+      - "--merge-json <paths>（Web調査結果 JSON をカンマ区切り指定で非破壊マージ）"
+      - "--report <path>（未設定のまま残った営業中スポット一覧 JSON の出力先）"
       - "--dry-run（ファイル更新を行わずサマリーのみ表示）"
     実行例:
       - "npm run data:enrich-hours -- --limit 20 --dry-run"
-      - "npm run data:enrich-hours"
+      - "npm run data:enrich-hours -- --provider all"
+      - "npm run data:enrich-hours -- --merge-json work/hours-result-all-122.json --dry-run"
+
+  - スクリプト名: check-spot-health
+    ファイルパス: scripts/check-spot-health.ts
+    npmコマンド: npm run data:check-health
+    用途: >-
+      data/spots/spots.yml の出典 URL・公式 URL のリンク切れおよび閉業・移転兆候を定期検査し、
+      さらに環境変数 HOTPEPPER_API_KEY が設定されている場合のみホットペッパーグルメ API（無料）で
+      営業中飲食店の営業時間変更・未登録候補を照合して JSON / Markdown レポートを生成する。
+    主要引数:
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--only-open（営業中・休業中・常設施設のみ対象にする）"
+      - "--only-yui（本人登場スポットのみ対象にする）"
+      - "--concurrency <n>（デフォルト: 4、最大 6）"
+      - "--delay-ms <ms>（同一ホスト待機ミリ秒、デフォルト: 500）"
+      - "--limit <n>（URLチェック上限件数）"
+      - "--skip-hotpepper（ホットペッパー API 照合を明示スキップ）"
+      - "--hotpepper-limit <n>（ホットペッパー API 照合の上限件数）"
+      - "--report-json <path>（構造化 JSON レポート出力先）"
+      - "--report-md <path>（GitHub Issue 向け Markdown レポート出力先）"
+      - "--dry-run（外部リクエストを実行せず対象件数のみ表示）"
+    実行例:
+      - "npm run data:check-health -- --only-open --dry-run"
+      - "npm run data:check-health -- --only-open --limit 30 --report-md work/health-report.md"
 
   - スクリプト名: validate-spots
     ファイルパス: scripts/validate-spots.ts

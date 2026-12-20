@@ -47,6 +47,11 @@ export interface FilterState {
    * または最寄り駅なし（5km超・離島・山間部等）のスポットのみに絞り込む。
    */
   readonly minStationDistanceMeters: number | null;
+  /**
+   * 交通機関（鉄道＋徒歩）アクセス向けフィルタ。最寄り鉄道駅が存在し、かつ指定距離（メートル）以内の
+   * スポットのみに絞り込む（本数の少ない路線バス依存スポットを自動的に除外する）。
+   */
+  readonly maxStationDistanceMeters: number | null;
   readonly origin: SpatialOrigin | null;
   /** 基準地点からの最大半径（メートル）。null の場合は距離制限なし（距離順ソートのみ適用） */
   readonly radiusMeters: number | null;
@@ -62,6 +67,19 @@ const NON_VISITABLE_STATUSES: ReadonlySet<BusinessStatus> = new Set(['閉業', '
 
 /** クイックチップ「車向け」タップ時に適用する標準閾値（最寄り駅から 2km 以上＝徒歩25分超、または駅なし） */
 export const DEFAULT_CAR_ACCESS_DISTANCE_METERS = 2000;
+
+/** クイックチップ「交通機関」タップ時に適用する標準閾値（最寄り鉄道駅から 1.2km 以内＝徒歩15分以内） */
+export const DEFAULT_TRANSIT_ACCESS_DISTANCE_METERS = 1200;
+
+/**
+ * 交通機関（鉄道＋徒歩）で行きやすいスポットの絞り込みプリセット一覧。
+ * バス本数の少ない路線依存を避けるため、最寄り鉄道駅からの徒歩圏距離で判定する。
+ */
+export const TRANSIT_ACCESS_PRESETS = [
+  { label: '駅チカ (徒歩10分 / 〜800m)', shortLabel: '交通機関 (〜800m)', value: 800 },
+  { label: '徒歩15分以内 (〜1.2km)', shortLabel: '交通機関 (〜1.2km)', value: 1200 },
+  { label: '徒歩20分以内 (〜1.5km)', shortLabel: '交通機関 (〜1.5km)', value: 1500 },
+] as const;
 
 /**
  * 車でないと行きにくいスポットの絞り込みプリセット一覧。
@@ -93,6 +111,7 @@ export function createInitialFilterState(): FilterState {
     includeClosedSpots: false,
     includeNonYuiSpots: false,
     minStationDistanceMeters: null,
+    maxStationDistanceMeters: null,
     origin: null,
     radiusMeters: 3000,
   };
@@ -182,6 +201,16 @@ export function filterAndRankSpots(
       }
     }
 
+    // 5.6. 交通機関（鉄道＋徒歩）向けフィルタ（最寄り鉄道駅あり、かつ指定距離以内のスポットに限定）
+    if (filter.maxStationDistanceMeters !== null) {
+      const isTransitAccessible =
+        spot.nearestStation !== null &&
+        spot.nearestStation.distanceMeters <= filter.maxStationDistanceMeters;
+      if (!isTransitAccessible) {
+        continue;
+      }
+    }
+
     // 6. 現在地または指定キーワード地点からの距離計算・半径絞り込み
     let distanceMeters: number | null = null;
     if (filter.origin !== null) {
@@ -240,7 +269,7 @@ export function countActiveFilterGroups(filter: FilterState): number {
   if (filter.includeNonYuiSpots) {
     count += 1;
   }
-  if (filter.minStationDistanceMeters !== null) {
+  if (filter.minStationDistanceMeters !== null || filter.maxStationDistanceMeters !== null) {
     count += 1;
   }
   if (filter.origin !== null) {

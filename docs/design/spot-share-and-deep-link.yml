@@ -1,0 +1,67 @@
+設計概要:
+  テーマ: スポット詳細の共有ボタンおよびURLディープリンク機能
+  作成日: "2026-12-20"
+  参照調査: docs/research/spot-share-and-deep-link.yml
+  作業者合意事項:
+    共有ボタンの動作: スマホは OS 標準の共有メニュー（Web Share API）、PC 等の非対応環境はクリップボードへ URL コピー＋完了通知
+    共有ボタンの配置: スポット詳細ヘッダの閉じる（×）ボタン横に共有アイコンボタンを配置
+    アドレスバーURL同期: スポット選択時に自動で ?spot=<id> へ同期し、詳細を閉じたらパラメータを除去
+
+モジュール設計:
+  新規ユーティリティ:
+    ファイルパス: src/features/spot-detail/spotShare.ts
+    責務:
+      - URL クエリパラメータ名（SPOT_QUERY_PARAM = 'spot'）の定義
+      - "共有用URL生成（buildSpotShareUrl(spotId, currentHref)）: 不要なハッシュを除き、既存パスを維持しつつ ?spot=<spotId> を付与"
+      - "URL からのスポットID読み取り（readSpotIdFromSearch(search)）: 空文字・空白を除外して取得"
+      - "URL 同期用パス生成（buildUrlWithSpotParam(currentHref, spotId)）: spotId が null の場合は spot パラメータのみ除去し他のクエリは保持"
+      - "共有ペイロード生成（buildSpotSharePayload(spot, shareUrl)）: title（\"<スポット名> | Yui's Map\"）、text（説明文＋改行＋URL）を生成。iOS Safari で text と url を別々に渡してコピーすると url が欠落するため、url プロパティは分けず text に含める"
+      - "共有実行（shareSpot(spot, currentHref, deps?)）:"
+      - "  1. navigator.share が利用可能な場合は Web Share API を実行（AbortError は 'cancelled'、成功は 'shared'）"
+      - "  2. 非対応または非 AbortError 時は navigator.clipboard.writeText へフォールバック（成功は 'copied'）"
+      - "  3. Clipboard API も失敗した場合は一時 textarea + execCommand('copy') へフォールバックし、それでも失敗したら 'failed' を返す"
+
+UI設計:
+  変更対象: src/features/spot-detail/SpotBottomSheet.tsx
+  配置とコンポーネント:
+    - スポット詳細ヘッダ右上の閉じる IconButton（CloseIcon）の左隣に MUI 標準の Tooltip + IconButton（ShareIcon）を配置する
+    - aria-label は「このスポットを共有」、Tooltip タイトルは「このスポットを共有」とする
+    - "props に onShareSpot: (spot: CompiledSpot) => void を追加し、タップ時に App 側の共有ハンドラを呼び出す"
+    - カスタム CSS は一切追加せず、MUI Stack / IconButton / Tooltip の標準構成のみを使用する
+
+状態管理とディープリンク制御設計:
+  変更対象: src/App.tsx
+  初期URLパラメータの適用:
+    - 初回データ読み込み完了時（spotIndex 確定時に1回だけ実行）に window.location.search から spotId を読み取る
+    - 該当スポットが存在する場合:
+        - 閉業 / 解体・現存せず なら filter.includeClosedSpots を true に自動調整
+        - yuiAppeared === false なら filter.includeNonYuiSpots を true に自動調整
+        - "selectedSpotId を設定し、sheetMode を 'spot'、cameraTarget を該当座標（zoom: 15, paddingBottom: 280）に設定"
+    - 該当スポットが存在しない場合:
+        - Snackbar に「指定されたスポットが見つかりませんでした。」を表示し、URL から無効な spot パラメータを除去
+  アドレスバーURL同期と履歴対応:
+    - "selectedSpotId および sheetMode の変化に応じて history.replaceState で ?spot=<id> を同期する"
+    - "sheetMode === 'spot' && selectedSpotId がある場合: ?spot=<selectedSpotId> を設定"
+    - "それ以外（閉じた・一覧/クラスタへ切替等）: spot パラメータを除去"
+    - 初回データ読み込み完了前（spotIndex === null）に URL を誤って消去しないよう、初期適用完了後のみ同期を行う
+    - ブラウザの戻る・進む（popstate）イベントにも対応し、URL の spot パラメータに合わせてスポット選択状態を同期する
+  共有アクション通知:
+    - "'copied' 時: Snackbar に「共有URLをコピーしました。」を表示"
+    - "'failed' 時: Snackbar に「共有URLのコピーに失敗しました。」を表示"
+    - "'shared' / 'cancelled' 時: OS 標準シート側で完結するため追加通知は出さない"
+
+地図カメラ初期反映の保証設計:
+  変更対象: src/features/map/SpotMapView.tsx
+  変更内容:
+    - MapView の onLoad コールバックで地図インスタンス準備完了状態（isMapLoaded）を true にする
+    - cameraTarget 追従の useEffect が isMapLoaded と cameraTarget の両方を監視し、
+      初回ロード完了直後でも未適用の cameraTarget（URL 直リンク等）へ確実にカメラ移動する
+
+テスト設計:
+  ファイルパス: tests/features/spot-share.test.ts
+  検証項目:
+    - buildSpotShareUrl がサブパス（/yuis-map/）を維持しつつ ?spot=<id> を正しく生成すること
+    - readSpotIdFromSearch が有効ID・未指定・空白文字を正しく解釈すること
+    - buildUrlWithSpotParam が他クエリパラメータを保ったまま spot の追加・削除を行うこと
+    - buildSpotSharePayload がスポット名と作品名を含む共有テキストを生成すること
+    - shareSpot が Web Share API 成功 / キャンセル（AbortError）/ 非対応時のクリップボードフォールバックを正しく処理すること

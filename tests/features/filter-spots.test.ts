@@ -239,6 +239,15 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
       minStationDistanceMeters: 3000,
     });
     expect(carRequired.map((r) => r.spot.id)).toEqual(['spot-no-station']);
+
+    // 交通機関（徒歩15分以内 / 〜1.2km）→ 400m のみ残り、2400m や駅なしは除外される
+    const transitAccessible = filterAndRankSpots(spotsWithStations, {
+      ...base,
+      includeClosedSpots: true,
+      maxStationDistanceMeters: 1200,
+    });
+    expect(transitAccessible.map((r) => r.spot.id)).toEqual(['spot-near-station']);
+    expect(countActiveFilterGroups({ ...base, maxStationDistanceMeters: 1200 })).toBe(1);
   });
 
   it('本人出演シーン以外のスポットはデフォルト非表示で、スイッチON時のみ表示される', () => {

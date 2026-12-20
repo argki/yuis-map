@@ -87,6 +87,8 @@ export function SpotMapView({
 }: SpotMapViewProps) {
   const mapRef = useRef<MapRef | null>(null);
   const [loadedStyle, setLoadedStyle] = useState<LoadedMapStyle | null>(null);
+  // URL 直リンク等で地図初期化前に cameraTarget がセットされた場合でも、ロード完了直後に確実へ追従するためのフラグ
+  const [isMapLoaded, setIsMapLoaded] = useState(false);
 
   // 初回マウント時に OpenFreeMap スタイルを非同期取得し日本語ラベル優先化を適用する（確定後に1回だけ Map を初期化）
   useEffect(() => {
@@ -103,9 +105,9 @@ export function SpotMapView({
     };
   }, []);
 
-  // 外部からのカメラ移動指示（現在地・キーワード検索・一覧選択）に滑らかに追従する
+  // 外部からのカメラ移動指示（現在地・キーワード検索・一覧選択・URL直リンク）に滑らかに追従する
   useEffect(() => {
-    if (!cameraTarget || !mapRef.current) {
+    if (!cameraTarget || !isMapLoaded || !mapRef.current) {
       return;
     }
     const currentZoom = mapRef.current.getZoom();
@@ -120,7 +122,7 @@ export function SpotMapView({
       },
       duration: 650,
     });
-  }, [cameraTarget]);
+  }, [cameraTarget, isMapLoaded]);
 
   // フィルタ済みスポット一覧を WebGL クラスタリング用 GeoJSON へメモ化変換する
   const spotsGeoJson = useMemo<FeatureCollection<Point>>(() => {
@@ -280,6 +282,7 @@ export function SpotMapView({
       maxPitch={0}
       attributionControl={false}
       interactiveLayerIds={[CLUSTER_CIRCLE_LAYER_ID, UNCLUSTERED_POINT_LAYER_ID]}
+      onLoad={() => setIsMapLoaded(true)}
       onClick={handleMapClick}
     >
       {/* 地図の必須帰属表記（OSM / OpenFreeMap / Geoapify / 全国ロケ地ガイド） */}
