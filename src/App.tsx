@@ -307,32 +307,24 @@ export function App() {
         onRequestCurrentLocation={handleRequestCurrentLocation}
         onClearOrigin={() => setFilter((prev) => ({ ...prev, origin: null }))}
         onChangeRadius={(radiusMeters) => setFilter((prev) => ({ ...prev, radiusMeters }))}
-        onToggleOnlyVisitable={() =>
-          setFilter((prev) => ({
-            ...prev,
-            onlyVisitable: !prev.onlyVisitable,
-            selectedStatuses: !prev.onlyVisitable ? [] : prev.selectedStatuses,
-          }))
-        }
-        onToggleClosedOnly={() =>
-          setFilter((prev) => {
-            const isActive =
-              prev.selectedStatuses.length === 2 &&
-              prev.selectedStatuses.includes('閉業') &&
-              prev.selectedStatuses.includes('解体・現存せず');
-            return {
-              ...prev,
-              onlyVisitable: false,
-              selectedStatuses: isActive ? [] : ['閉業', '解体・現存せず'],
-            };
-          })
-        }
         onToggleCarOnly={() =>
           setFilter((prev) => ({
             ...prev,
             minStationDistanceMeters:
               prev.minStationDistanceMeters !== null ? null : DEFAULT_CAR_ACCESS_DISTANCE_METERS,
           }))
+        }
+        onToggleIncludeClosed={() =>
+          setFilter((prev) => {
+            const nextInclude = !prev.includeClosedSpots;
+            return {
+              ...prev,
+              includeClosedSpots: nextInclude,
+              selectedStatuses: nextInclude
+                ? prev.selectedStatuses
+                : prev.selectedStatuses.filter((s) => s !== '閉業' && s !== '解体・現存せず'),
+            };
+          })
         }
         onToggleIncludeNonYui={() =>
           setFilter((prev) => ({

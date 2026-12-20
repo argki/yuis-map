@@ -75,9 +75,12 @@ export function buildDeterministicSpotId(name: string, lat: number, lng: number)
 }
 
 /**
- * 4桁西暦年から年代区分（2000年代 / 2010年代 / 2020年代 / 2030年代）を算出する。
+ * 4桁西暦年から年代区分（1990年代 / 2000年代 / 2010年代 / 2020年代 / 2030年代）を算出する。
  */
 export function resolveDecadeBucket(year: number): DecadeBucket {
+  if (year < 2000) {
+    return '1990年代';
+  }
   if (year < 2010) {
     return '2000年代';
   }
