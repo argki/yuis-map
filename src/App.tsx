@@ -6,6 +6,7 @@ import {
   countActiveFilterGroups,
   createInitialFilterState,
   DEFAULT_CAR_ACCESS_DISTANCE_METERS,
+  DEFAULT_TRANSIT_ACCESS_DISTANCE_METERS,
   type FilteredSpotItem,
   type FilterState,
   filterAndRankSpots,
@@ -333,11 +334,22 @@ export function App() {
         onRequestCurrentLocation={handleRequestCurrentLocation}
         onClearOrigin={() => setFilter((prev) => ({ ...prev, origin: null }))}
         onChangeRadius={(radiusMeters) => setFilter((prev) => ({ ...prev, radiusMeters }))}
+        onToggleTransitOnly={() =>
+          setFilter((prev) => ({
+            ...prev,
+            maxStationDistanceMeters:
+              prev.maxStationDistanceMeters !== null
+                ? null
+                : DEFAULT_TRANSIT_ACCESS_DISTANCE_METERS,
+            minStationDistanceMeters: null,
+          }))
+        }
         onToggleCarOnly={() =>
           setFilter((prev) => ({
             ...prev,
             minStationDistanceMeters:
               prev.minStationDistanceMeters !== null ? null : DEFAULT_CAR_ACCESS_DISTANCE_METERS,
+            maxStationDistanceMeters: null,
           }))
         }
         onToggleIncludeClosed={() =>
