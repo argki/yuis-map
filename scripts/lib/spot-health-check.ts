@@ -228,9 +228,13 @@ export function hasSignificantHoursDifference(
   return nextTokens.some((token) => !currentSet.has(token));
 }
 
+const HOTPEPPER_CREDIT_MARKDOWN =
+  'Powered by [ホットペッパーグルメ Webサービス](https://webservice.recruit.co.jp/)';
+
 /**
  * GitHub Issue 投稿用の日本語 Markdown レポートを生成する。
- * 規約遵守のため、ホットペッパー API の参照結果は参考通知のみとしリポジトリへ永続保存しない方針を明記する。
+ * 規約遵守のため、ホットペッパー API 利用時は差分候補の有無にかかわらず公式指定のリンク付きクレジットを必ず記載し、
+ * API 応答値はリポジトリ YAML へ永続保存しない方針を明記する。
  */
 export function buildHealthReportMarkdown(report: HealthCheckReport): string {
   const totalIssues =
@@ -253,6 +257,9 @@ export function buildHealthReportMarkdown(report: HealthCheckReport): string {
 
   if (totalIssues === 0 && report.warningUrls.length === 0) {
     lines.push('すべての検査項目で異常は検出されませんでした。');
+    if (report.hotpepperEnabled) {
+      lines.push('', '---', HOTPEPPER_CREDIT_MARKDOWN);
+    }
     return lines.join('\n');
   }
 
@@ -285,7 +292,7 @@ export function buildHealthReportMarkdown(report: HealthCheckReport): string {
   if (report.hotpepperFindings.length > 0) {
     lines.push('## 3. ホットペッパーグルメ API 照合（営業時間差分・要確認候補）', '');
     lines.push(
-      '> ※ リクルートWEBサービス利用規約（24時間キャッシュ制限）を遵守するため、API 取得値はリポジトリ YAML へ自動転載せず確認通知のみ出力しています。Powered by ホットペッパーグルメ Webサービス',
+      '> ※ リクルートWEBサービス利用規約（24時間キャッシュ制限）を遵守するため、API 取得値はリポジトリ YAML へ自動転載せず確認通知のみ出力しています。',
       '',
     );
     lines.push('| スポット名 | 種別 | 現在登録 | API 参照メモ |');
@@ -322,5 +329,8 @@ export function buildHealthReportMarkdown(report: HealthCheckReport): string {
     '---',
     '※ 本 Issue は `.github/workflows/periodic-data-sync.yml` により週次で自動更新されます。',
   );
+  if (report.hotpepperEnabled) {
+    lines.push(HOTPEPPER_CREDIT_MARKDOWN);
+  }
   return lines.join('\n');
 }

@@ -100,8 +100,28 @@ describe('spot-health-check', () => {
         },
       ],
     });
-    expect(md).toContain('Powered by ホットペッパーグルメ Webサービス');
+    expect(md).toContain(
+      'Powered by [ホットペッパーグルメ Webサービス](https://webservice.recruit.co.jp/)',
+    );
     expect(md).toContain('テスト食堂');
     expect(md).toContain('営業時間変更候補');
+  });
+
+  it('ホットペッパー API 有効時は異常 0 件でもリンク付きクレジットを出力する', () => {
+    const md = buildHealthReportMarkdown({
+      generatedAt: '2026-12-20T00:00:00.000Z',
+      checkedUrlCount: 10,
+      checkedSpotCount: 20,
+      brokenUrls: [],
+      closureSignals: [],
+      warningUrls: [],
+      hotpepperEnabled: true,
+      hotpepperCheckedCount: 5,
+      hotpepperFindings: [],
+    });
+    expect(md).toContain('すべての検査項目で異常は検出されませんでした。');
+    expect(md).toContain(
+      'Powered by [ホットペッパーグルメ Webサービス](https://webservice.recruit.co.jp/)',
+    );
   });
 });
