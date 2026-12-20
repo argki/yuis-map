@@ -18,6 +18,7 @@ import {
 } from './features/search/placeSearchProvider.js';
 import { SearchOverlay } from './features/search/SearchOverlay.js';
 import { type SheetMode, SpotBottomSheet } from './features/spot-detail/SpotBottomSheet.js';
+import type { SpotCategory } from './shared/schema/spot-schema.js';
 import type { CompiledSpot, CompiledSpotIndex } from './shared/types/spot-index.js';
 import { buildSpotIndexUrl } from './shared/utils/spot-index-url.js';
 
@@ -76,6 +77,21 @@ export function App() {
 
   const allSpots = spotIndex?.spots ?? [];
   const works = spotIndex?.works ?? [];
+  const categoryCounts = useMemo<Readonly<Record<SpotCategory, number>>>(
+    () =>
+      spotIndex?.categoryCounts ?? {
+        飲食店: 0,
+        '公園・屋外': 0,
+        '駅・交通': 0,
+        商業施設: 0,
+        宿泊施設: 0,
+        '学校・病院': 0,
+        '公共・文化施設': 0,
+        '街並み・道路': 0,
+        その他: 0,
+      },
+    [spotIndex],
+  );
 
   // 複合フィルタ＋距離計算・ランキングをクライアントメモリ上で高速実行する
   const filteredItems = useMemo(() => filterAndRankSpots(allSpots, filter), [allSpots, filter]);
@@ -290,6 +306,7 @@ export function App() {
         filter={filter}
         works={works}
         allSpots={allSpots}
+        categoryCounts={categoryCounts}
         placeSearchProvider={placeSearchProvider}
         isLocating={isLocating}
         onChangeKeyword={(keyword) => setFilter((prev) => ({ ...prev, keyword }))}
@@ -301,6 +318,15 @@ export function App() {
             selectedWorkIds: prev.selectedWorkIds.includes(workId)
               ? prev.selectedWorkIds
               : [...prev.selectedWorkIds, workId],
+          }));
+          setSheetMode('list');
+        }}
+        onToggleCategoryQuick={(category) => {
+          setFilter((prev) => ({
+            ...prev,
+            selectedCategories: prev.selectedCategories.includes(category)
+              ? prev.selectedCategories
+              : [...prev.selectedCategories, category],
           }));
           setSheetMode('list');
         }}
@@ -382,6 +408,7 @@ export function App() {
           minYear={spotIndex.minYear}
           maxYear={spotIndex.maxYear}
           statusCounts={spotIndex.statusCounts}
+          categoryCounts={categoryCounts}
           onChangeMode={(nextMode) => {
             setSheetMode(nextMode);
             if (nextMode === 'closed') {
@@ -393,6 +420,13 @@ export function App() {
             setFilter((prev) => ({
               ...prev,
               selectedWorkIds: [workId],
+            }));
+            setSheetMode('list');
+          }}
+          onSelectCategoryFilter={(category) => {
+            setFilter((prev) => ({
+              ...prev,
+              selectedCategories: [category],
             }));
             setSheetMode('list');
           }}

@@ -1,3 +1,4 @@
+import CategoryIcon from '@mui/icons-material/Category';
 import ClearIcon from '@mui/icons-material/Clear';
 import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
 import FilterListIcon from '@mui/icons-material/FilterList';
@@ -27,9 +28,10 @@ import {
   Typography,
 } from '@mui/material';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { SPOT_CATEGORIES, type SpotCategory } from '../../shared/schema/spot-schema.js';
 import type { CompiledSpot, CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { resolveSpotHoursBadge } from '../../shared/utils/opening-hours.js';
-import { tokenizeSearchQuery } from '../../shared/utils/search-normalize.js';
+import { normalizeForSearch, tokenizeSearchQuery } from '../../shared/utils/search-normalize.js';
 import {
   CAR_ACCESS_PRESETS,
   countActiveFilterGroups,
@@ -46,12 +48,14 @@ interface SearchOverlayProps {
   readonly filter: FilterState;
   readonly works: readonly CompiledWorkFacet[];
   readonly allSpots: readonly CompiledSpot[];
+  readonly categoryCounts: Readonly<Record<SpotCategory, number>>;
   readonly placeSearchProvider: PlaceSearchProvider;
   readonly isLocating: boolean;
   readonly onChangeKeyword: (keyword: string) => void;
   readonly onSelectPlace: (place: PlaceSuggestion) => void;
   readonly onSelectSpotFromSearch: (spot: CompiledSpot) => void;
   readonly onToggleWorkQuick: (workId: string) => void;
+  readonly onToggleCategoryQuick: (category: SpotCategory) => void;
   readonly onRequestCurrentLocation: () => void;
   readonly onClearOrigin: () => void;
   readonly onChangeRadius: (radiusMeters: number | null) => void;
@@ -70,12 +74,14 @@ export function SearchOverlay({
   filter,
   works,
   allSpots,
+  categoryCounts,
   placeSearchProvider,
   isLocating,
   onChangeKeyword,
   onSelectPlace,
   onSelectSpotFromSearch,
   onToggleWorkQuick,
+  onToggleCategoryQuick,
   onRequestCurrentLocation,
   onClearOrigin,
   onChangeRadius,
@@ -173,19 +179,27 @@ export function SearchOverlay({
       });
   };
 
-  // ローカル登録済みの作品候補・スポット候補を複数語 AND 条件で即時抽出する
+  // ローカル登録済みのカテゴリ・作品候補・スポット候補を複数語 AND 条件で即時抽出する
   const localMatches = useMemo(() => {
     const tokens = tokenizeSearchQuery(inputText);
     if (tokens.length === 0) {
-      return { matchedWorks: [] as CompiledWorkFacet[], matchedSpots: [] as CompiledSpot[] };
+      return {
+        matchedCategories: [] as SpotCategory[],
+        matchedWorks: [] as CompiledWorkFacet[],
+        matchedSpots: [] as CompiledSpot[],
+      };
     }
+    const matchedCategories = SPOT_CATEGORIES.filter((category) => {
+      const normalized = normalizeForSearch(category);
+      return tokens.every((token) => normalized.includes(token));
+    }).slice(0, 3);
     const matchedWorks = works
       .filter((w) => tokens.every((token) => w.searchText.includes(token)))
       .slice(0, 3);
     const matchedSpots = allSpots
       .filter((s) => tokens.every((token) => s.searchText.includes(token)))
       .slice(0, 5);
-    return { matchedWorks, matchedSpots };
+    return { matchedCategories, matchedWorks, matchedSpots };
   }, [inputText, works, allSpots]);
 
   const activeFilterCount = countActiveFilterGroups(filter);
@@ -199,7 +213,8 @@ export function SearchOverlay({
   const showDropdown =
     dropdownOpen &&
     trimmedInput.length > 0 &&
-    (localMatches.matchedSpots.length > 0 ||
+    (localMatches.matchedCategories.length > 0 ||
+      localMatches.matchedSpots.length > 0 ||
       localMatches.matchedWorks.length > 0 ||
       canSearchPlaces);
 
@@ -320,6 +335,47 @@ export function SearchOverlay({
                         ]
                           .filter((part): part is string => Boolean(part))
                           .join(' ・ ')}
+                        slotProps={{
+                          primary: { noWrap: true, sx: { fontSize: 14 } },
+                          secondary: { noWrap: true, sx: { fontSize: 12 } },
+                        }}
+                      />
+                    </ListItemButton>
+                  ))}
+                </List>
+                {(localMatches.matchedCategories.length > 0 ||
+                  localMatches.matchedWorks.length > 0 ||
+                  canSearchPlaces) && <Divider />}
+              </>
+            )}
+
+            {/* セクション1.5: カテゴリフィルタ候補 */}
+            {localMatches.matchedCategories.length > 0 && (
+              <>
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  sx={{ px: 2, pt: 1.25, pb: 0.5, display: 'block', fontWeight: 700 }}
+                >
+                  カテゴリで絞り込む
+                </Typography>
+                <List dense disablePadding>
+                  {localMatches.matchedCategories.map((category) => (
+                    <ListItemButton
+                      key={category}
+                      onClick={() => {
+                        setDropdownOpen(false);
+                        setInputText('');
+                        onChangeKeyword('');
+                        onToggleCategoryQuick(category);
+                      }}
+                    >
+                      <ListItemIcon sx={{ minWidth: 36 }}>
+                        <CategoryIcon color="primary" fontSize="small" />
+                      </ListItemIcon>
+                      <ListItemText
+                        primary={category}
+                        secondary={`${categoryCounts[category] ?? 0}件`}
                         slotProps={{
                           primary: { noWrap: true, sx: { fontSize: 14 } },
                           secondary: { noWrap: true, sx: { fontSize: 12 } },
@@ -515,6 +571,26 @@ export function SearchOverlay({
             onClick={onOpenFilterSheet}
             sx={{
               bgcolor: filter.selectedWorkIds.length > 0 ? undefined : 'background.paper',
+              boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
+            }}
+          />
+          <Chip
+            size="small"
+            icon={<CategoryIcon />}
+            label={
+              filter.selectedCategories.length === 1
+                ? (filter.selectedCategories[0] ?? 'カテゴリで絞る')
+                : filter.selectedCategories.length > 1
+                  ? `カテゴリ (${filter.selectedCategories.length})`
+                  : 'カテゴリで絞る'
+            }
+            color={filter.selectedCategories.length > 0 ? 'primary' : 'default'}
+            variant={filter.selectedCategories.length > 0 ? 'filled' : 'outlined'}
+            onClick={onOpenFilterSheet}
+            sx={{
+              bgcolor: filter.selectedCategories.length > 0 ? undefined : 'background.paper',
               boxShadow: 1,
               pointerEvents: 'auto',
               flexShrink: 0,

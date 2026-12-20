@@ -185,6 +185,26 @@ export const SpotSourceSchema = z.object({
 export type SpotSource = z.infer<typeof SpotSourceSchema>;
 
 /**
+ * 飲食店等で新垣結衣さん本人が食べた・注文した・紹介した可能性のあるメニュー情報。
+ */
+export const SpotMenuItemSchema = z.object({
+  メニュー名: z.string().min(1),
+  補足: z.string().min(1).nullable().default(null),
+});
+
+export type SpotMenuItem = z.infer<typeof SpotMenuItemSchema>;
+
+/**
+ * 飲食店・訪問店舗に関するメニューおよび店員談・座席・サイン等のエピソード情報。
+ */
+export const SpotGourmetMemoSchema = z.object({
+  メニュー一覧: z.array(SpotMenuItemSchema).default([]),
+  エピソード一覧: z.array(z.string().min(1)).default([]),
+});
+
+export type SpotGourmetMemo = z.infer<typeof SpotGourmetMemoSchema>;
+
+/**
  * 正規化済みロケ地スポット（data/spots/spots.yml）の1レコードスキーマ。
  */
 export const SpotRecordSchema = z.object({
@@ -213,6 +233,7 @@ export const SpotRecordSchema = z.object({
   本人登場: z.boolean().default(true),
   カテゴリ: SpotCategorySchema,
   説明: z.string().min(1),
+  飲食メモ: SpotGourmetMemoSchema.nullable().default(null),
   登場作品一覧: z.array(SpotAppearanceSchema).min(1),
   検索タグ: z.array(z.string().min(1)).default([]),
   出典一覧: z.array(SpotSourceSchema).min(1),
@@ -257,7 +278,9 @@ export const SpotOverrideEntrySchema = z.object({
   最寄り駅: NearestStationSchema.nullable().optional(),
   カテゴリ: SpotCategorySchema.optional(),
   説明: z.string().min(1).optional(),
+  飲食メモ: SpotGourmetMemoSchema.nullable().optional(),
   検索タグ追加: z.array(z.string().min(1)).optional(),
+  出典追加: z.array(SpotSourceSchema).optional(),
 });
 
 export type SpotOverrideEntry = z.infer<typeof SpotOverrideEntrySchema>;

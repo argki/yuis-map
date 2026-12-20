@@ -5,6 +5,7 @@ import type {
   OverridesDocument,
   SpotAppearance,
   SpotCategory,
+  SpotGourmetMemo,
   SpotRecord,
   SpotSource,
   SpotsDocument,
@@ -439,10 +440,70 @@ export function buildNormalizedDocuments(params: {
     yuiAppeared: boolean;
     category: SpotCategory;
     descriptions: string[];
+    gourmetMemo: SpotGourmetMemo | null;
     appearances: SpotAppearance[];
     searchTags: string[];
     sources: SpotSource[];
   }
+
+  /**
+   * 複数の飲食メモ（メニュー一覧・エピソード一覧）を重複除去しつつ統合する。
+   * メニュー・エピソードが共に空の場合は null を返す。
+   */
+  const mergeGourmetMemos = (
+    current: SpotGourmetMemo | null,
+    incoming: SpotGourmetMemo | null,
+  ): SpotGourmetMemo | null => {
+    const menus: SpotGourmetMemo['メニュー一覧'] = [];
+    const seenMenuNames = new Set<string>();
+    for (const item of [...(current?.メニュー一覧 ?? []), ...(incoming?.メニュー一覧 ?? [])]) {
+      const normalized = item.メニュー名.trim();
+      if (normalized.length === 0 || seenMenuNames.has(normalized)) {
+        continue;
+      }
+      seenMenuNames.add(normalized);
+      menus.push({
+        メニュー名: normalized,
+        補足: item.補足 ? item.補足.trim() : null,
+      });
+    }
+
+    const episodes = uniqueNonEmptyStrings([
+      ...(current?.エピソード一覧 ?? []),
+      ...(incoming?.エピソード一覧 ?? []),
+    ]);
+
+    if (menus.length === 0 && episodes.length === 0) {
+      return null;
+    }
+    return {
+      メニュー一覧: menus,
+      エピソード一覧: episodes,
+    };
+  };
+
+  /**
+   * 出典レコード一覧へ重複を避けつつ追加マージする。
+   * 参照URLがある場合は同一URLの重複を排除し、URL未設定の場合はソースID・元ファイル名・ソース名で判定する。
+   */
+  const appendUniqueSources = (target: SpotSource[], incomingList: readonly SpotSource[]): void => {
+    for (const incoming of incomingList) {
+      const alreadyExists = target.some((item) => {
+        if (incoming.参照URL && item.参照URL) {
+          return item.参照URL === incoming.参照URL;
+        }
+        return (
+          item.ソースID === incoming.ソースID &&
+          item.元ファイル名 === incoming.元ファイル名 &&
+          item.ソース名 === incoming.ソース名 &&
+          item.参照URL === incoming.参照URL
+        );
+      });
+      if (!alreadyExists) {
+        target.push(incoming);
+      }
+    }
+  };
 
   /**
    * 入力順序に依存しない冪等な文字列選択ヘルパー（より情報量の多い非空文字列を優先）。
@@ -529,11 +590,15 @@ export function buildNormalizedDocuments(params: {
       取得日: feature.fetchedDate,
     };
 
+    const featureSources: SpotSource[] = [];
+    appendUniqueSources(featureSources, [source, ...(feature.additionalSources ?? [])]);
+
     const featureYuiAppeared =
       feature.explicitYuiAppeared !== undefined
         ? feature.explicitYuiAppeared
         : isYuiAppearedInScene(appearance);
     const featureOpeningHours = feature.explicitOpeningHours ?? null;
+    const featureGourmetMemo = mergeGourmetMemos(null, feature.explicitGourmetMemo ?? null);
 
     const existing = spotMap.get(spotId);
     if (!existing) {
@@ -553,9 +618,10 @@ export function buildNormalizedDocuments(params: {
         yuiAppeared: featureYuiAppeared,
         category,
         descriptions: [parsedDesc.cleanedText],
+        gourmetMemo: featureGourmetMemo,
         appearances: [appearance],
         searchTags: tags,
-        sources: [source],
+        sources: featureSources,
       });
       continue;
     }
@@ -603,6 +669,7 @@ export function buildNormalizedDocuments(params: {
     }
 
     existing.descriptions.push(parsedDesc.cleanedText);
+    existing.gourmetMemo = mergeGourmetMemos(existing.gourmetMemo, featureGourmetMemo);
     existing.searchTags.push(...tags);
 
     // 同一作品ID＋同一シーン概要の重複追加を避けて登場作品一覧へ追加
@@ -616,16 +683,8 @@ export function buildNormalizedDocuments(params: {
       existing.appearances.push(appearance);
     }
 
-    // 同一ソース＋同一元ファイル名＋同一URLの重複追加を避けて出典一覧へ追加
-    const alreadyHasSource = existing.sources.some(
-      (item) =>
-        item.ソースID === source.ソースID &&
-        item.元ファイル名 === source.元ファイル名 &&
-        item.参照URL === source.参照URL,
-    );
-    if (!alreadyHasSource) {
-      existing.sources.push(source);
-    }
+    // 同一URLまたは同一ソース＋元ファイル名の重複追加を避けて出典一覧へ追加
+    appendUniqueSources(existing.sources, featureSources);
   }
 
   // 3. SpotRecord 化 ＋ 手動オーバーライドの非破壊適用
@@ -653,8 +712,8 @@ export function buildNormalizedDocuments(params: {
         : (uniqueDescriptions[0] ?? '説明なし');
 
     const sortedSources = [...acc.sources].sort((a, b) =>
-      `${a.ソースID}:${a.元ファイル名 ?? ''}:${a.参照URL ?? ''}`.localeCompare(
-        `${b.ソースID}:${b.元ファイル名 ?? ''}:${b.参照URL ?? ''}`,
+      `${a.ソースID}:${a.元ファイル名 ?? ''}:${a.参照URL ?? ''}:${a.ソース名}`.localeCompare(
+        `${b.ソースID}:${b.元ファイル名 ?? ''}:${b.参照URL ?? ''}:${b.ソース名}`,
         'en',
       ),
     );
@@ -691,6 +750,7 @@ export function buildNormalizedDocuments(params: {
       本人登場: acc.yuiAppeared,
       カテゴリ: acc.category,
       説明: mergedDescription,
+      飲食メモ: acc.gourmetMemo,
       登場作品一覧: sortedAppearances,
       検索タグ: sortedSearchTags,
       出典一覧: sortedSources,
@@ -700,6 +760,24 @@ export function buildNormalizedDocuments(params: {
     if (!override) {
       return baseRecord;
     }
+
+    const mergedSources = [...baseRecord.出典一覧];
+    if (override.出典追加 && override.出典追加.length > 0) {
+      appendUniqueSources(mergedSources, override.出典追加);
+      mergedSources.sort((a, b) =>
+        `${a.ソースID}:${a.元ファイル名 ?? ''}:${a.参照URL ?? ''}:${a.ソース名}`.localeCompare(
+          `${b.ソースID}:${b.元ファイル名 ?? ''}:${b.参照URL ?? ''}:${b.ソース名}`,
+          'en',
+        ),
+      );
+    }
+
+    const resolvedGourmetMemo =
+      override.飲食メモ !== undefined
+        ? override.飲食メモ === null
+          ? null
+          : mergeGourmetMemos(baseRecord.飲食メモ, override.飲食メモ)
+        : baseRecord.飲食メモ;
 
     return {
       ...baseRecord,
@@ -732,7 +810,9 @@ export function buildNormalizedDocuments(params: {
       本人登場: override.本人登場 !== undefined ? override.本人登場 : baseRecord.本人登場,
       カテゴリ: override.カテゴリ ?? baseRecord.カテゴリ,
       説明: override.説明 ?? baseRecord.説明,
+      飲食メモ: resolvedGourmetMemo,
       検索タグ: uniqueNonEmptyStrings([...baseRecord.検索タグ, ...(override.検索タグ追加 ?? [])]),
+      出典一覧: mergedSources,
     };
   });
 

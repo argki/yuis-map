@@ -28,6 +28,7 @@ const sampleSpots: readonly CompiledSpot[] = [
     yuiAppeared: true,
     category: '飲食店',
     description: '香坂よしのが友達と話をしていた喫茶店の店内',
+    gourmetMemo: null,
     appearances: [
       {
         workId: 'd200507_dragon',
@@ -65,6 +66,7 @@ const sampleSpots: readonly CompiledSpot[] = [
     yuiAppeared: true,
     category: '商業施設',
     description: '津崎平匡の会社が入るビル',
+    gourmetMemo: null,
     appearances: [
       {
         workId: 'd201610_nigehaji',
@@ -102,6 +104,7 @@ const sampleSpots: readonly CompiledSpot[] = [
     yuiAppeared: true,
     category: '公園・屋外',
     description: '散歩シーンの公園',
+    gourmetMemo: null,
     appearances: [
       {
         workId: 'd201810_kemonare',
@@ -256,5 +259,40 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
     expect(
       filterAndRankSpots(mixedSpots, { ...base, includeNonYuiSpots: true }).map((r) => r.spot.id),
     ).toHaveLength(2);
+  });
+
+  it('施設カテゴリ複数選択（OR 結合）と他条件との AND 結合・フィルタ件数集計が正しく動作する', () => {
+    const base = createInitialFilterState();
+
+    // 単一カテゴリ（飲食店・閉業含む）
+    const onlyRestaurant = filterAndRankSpots(sampleSpots, {
+      ...base,
+      includeClosedSpots: true,
+      selectedCategories: ['飲食店'],
+    });
+    expect(onlyRestaurant.map((r) => r.spot.id)).toEqual(['spot-shibuya-closed']);
+
+    // 複数カテゴリ（商業施設 OR 公園・屋外）
+    const multiCategory = filterAndRankSpots(sampleSpots, {
+      ...base,
+      selectedCategories: ['商業施設', '公園・屋外'],
+    });
+    expect(multiCategory.map((r) => r.spot.id).sort()).toEqual([
+      'spot-shibuya-park',
+      'spot-yokohama-open',
+    ]);
+
+    // カテゴリと作品の AND 結合
+    const andWithWork = filterAndRankSpots(sampleSpots, {
+      ...base,
+      selectedCategories: ['商業施設', '公園・屋外'],
+      selectedWorkIds: ['d201610_nigehaji'],
+    });
+    expect(andWithWork.map((r) => r.spot.id)).toEqual(['spot-yokohama-open']);
+
+    // countActiveFilterGroups にカテゴリ選択が 1 グループとして集計されること
+    expect(countActiveFilterGroups({ ...base, selectedCategories: ['飲食店', '公園・屋外'] })).toBe(
+      1,
+    );
   });
 });

@@ -170,7 +170,7 @@ async function main(): Promise<void> {
         詳細: `初期(本人出演のみ)=${initialCount}件, 全件(本人以外含む)=${allIncludedCount}件, 車向け=${carCount}件`,
       });
 
-      // 2. 詳細フィルタシートの表示確認（作品・時期・営業状態）
+      // 2. 詳細フィルタシートの表示確認（作品・カテゴリ・時期・営業状態）およびカテゴリ絞り込み確認
       await page.getByRole('button', { name: '詳細フィルタを開く' }).click();
       await page.getByText('詳細フィルタ').waitFor({ state: 'visible', timeout: 10_000 });
       await sleep(400);
@@ -179,14 +179,35 @@ async function main(): Promise<void> {
       const hasWorkFilter = await page
         .getByText('出演作品・媒体（ドラマ・映画・TV・雑誌等）')
         .isVisible();
+      const hasCategoryFilter = await page.getByText('カテゴリ（飲食店・公園など）').isVisible();
       const hasPeriodFilter = await page.getByText('時期（放送・公開年）').isVisible();
       const hasStatusFilter = await page
         .getByText('存続・営業状況（営業中・閉業など）')
         .isVisible();
+      // カテゴリ「飲食店」を選択して絞り込まれることを確認し、選択解除して戻す
+      const restaurantChip = page.getByRole('button', { name: /^飲食店 \(\d+\)$/ }).first();
+      await restaurantChip.click();
+      await sleep(250);
+      const filteredSubmitLabel =
+        (await page.getByRole('button', { name: /^\d+件を表示$/ }).textContent())?.trim() ?? '';
+      const restaurantHitMatch = filteredSubmitLabel.match(/(\d+)件/);
+      const restaurantHitCount = restaurantHitMatch?.[1]
+        ? Number.parseInt(restaurantHitMatch[1], 10)
+        : 0;
+      await restaurantChip.click();
+      await sleep(200);
       checks.push({
-        項目: '詳細フィルタUI（作品・時期・営業状態）の表示',
-        結果: hasWorkFilter && hasPeriodFilter && hasStatusFilter ? '合格' : '不合格',
-        詳細: `作品=${hasWorkFilter}, 時期=${hasPeriodFilter}, 営業状態=${hasStatusFilter}`,
+        項目: '詳細フィルタUI（作品・カテゴリ・時期・営業状態）の表示とカテゴリ絞り込み確認',
+        結果:
+          hasWorkFilter &&
+          hasCategoryFilter &&
+          hasPeriodFilter &&
+          hasStatusFilter &&
+          restaurantHitCount > 0 &&
+          restaurantHitCount < initialCount
+            ? '合格'
+            : '不合格',
+        詳細: `作品=${hasWorkFilter}, カテゴリ=${hasCategoryFilter}, 時期=${hasPeriodFilter}, 営業状態=${hasStatusFilter}, 飲食店絞り込み=${restaurantHitCount}件/${initialCount}件`,
         スクリーンショット: path.relative(repoRoot, shot2),
       });
       await page.getByRole('button', { name: '詳細フィルタを閉じる' }).click();
@@ -268,7 +289,33 @@ async function main(): Promise<void> {
         スクリーンショット: path.relative(repoRoot, shot4),
       });
 
-      // 検索語をクリアして全件候補がある状態で「一番近いスポット」遷移を確認
+      // 4b. 飲食店「洋食 ハチロー」でメニュー・お店エピソード・複数出典リンク・最下部「一番近い別のスポット」配置を確認
+      await page.getByRole('button', { name: 'スポット概要を閉じる' }).click();
+      await page.getByRole('button', { name: '検索語をクリア' }).click();
+      await sleep(300);
+
+      await searchInput.click();
+      await searchInput.fill('洋食 ハチロー');
+      await sleep(400);
+      await page.getByText('洋食 ハチロー').first().click();
+      await page
+        .getByText('メニュー・お店エピソード')
+        .waitFor({ state: 'visible', timeout: 10_000 });
+      await sleep(400);
+      const menuSectionVisible = await page.getByText('魚のフライ定食').first().isVisible();
+      const sourceLinksCount = await page.getByRole('link', { name: /参照ページを開く/ }).count();
+      await page.getByText('データ出典', { exact: true }).first().scrollIntoViewIfNeeded();
+      await sleep(250);
+      const shot4g = path.join(outputDir, '04a-gourmet-memo-and-sources.png');
+      await page.screenshot({ path: shot4g });
+      checks.push({
+        項目: '飲食店スポットの「メニュー・お店エピソード」および複数データ出典リンク表示確認',
+        結果: menuSectionVisible && sourceLinksCount >= 2 ? '合格' : '不合格',
+        詳細: `メニュー表示(魚のフライ定食)=${String(menuSectionVisible)}, 参照リンク数=${sourceLinksCount}件`,
+        スクリーンショット: path.relative(repoRoot, shot4g),
+      });
+
+      // 検索語をクリアして全件候補がある状態で最下部の「一番近い別のスポット」配置および遷移を確認
       await page.getByRole('button', { name: 'スポット概要を閉じる' }).click();
       await page.getByRole('button', { name: '検索語をクリア' }).click();
       await sleep(300);
@@ -276,26 +323,29 @@ async function main(): Promise<void> {
       await initialSummaryLocator.click();
       await sleep(300);
       await page.locator('.MuiListItemButton-root').first().click();
-      await page
-        .getByText(/一番近いスポット（/)
-        .first()
-        .waitFor({ state: 'visible', timeout: 10_000 });
+      const nearestHeader = page.getByText(/一番近い別のスポット（/).first();
+      await nearestHeader.scrollIntoViewIfNeeded();
+      await nearestHeader.waitFor({ state: 'visible', timeout: 10_000 });
+      const sourcesBox = await page.getByText('データ出典', { exact: true }).first().boundingBox();
+      const nearestBox = await nearestHeader.boundingBox();
+      const isNearestBelowSources =
+        sourcesBox !== null && nearestBox !== null && sourcesBox.y < nearestBox.y;
       const firstSpotTitle = (await page.locator('h6').first().textContent())?.trim() ?? '';
-      await page
-        .getByText(/一番近いスポット（/)
-        .first()
-        .click();
+      await nearestHeader.locator('..').locator('..').locator('.MuiListItemButton-root').click();
       await sleep(500);
       const nextSpotTitle = (await page.locator('h6').first().textContent())?.trim() ?? '';
       const shot4b = path.join(outputDir, '04b-nearest-spot-transition.png');
       await page.screenshot({ path: shot4b });
       checks.push({
-        項目: 'スポット詳細から「一番近いスポット」への1タップ遷移確認',
+        項目: 'スポット詳細最下部（データ出典の下）への「一番近い別のスポット」配置と1タップ遷移確認',
         結果:
-          firstSpotTitle.length > 0 && nextSpotTitle.length > 0 && firstSpotTitle !== nextSpotTitle
+          isNearestBelowSources &&
+          firstSpotTitle.length > 0 &&
+          nextSpotTitle.length > 0 &&
+          firstSpotTitle !== nextSpotTitle
             ? '合格'
             : '不合格',
-        詳細: `遷移前="${firstSpotTitle}" -> 遷移後="${nextSpotTitle}"`,
+        詳細: `データ出典より下配置=${String(isNearestBelowSources)}, 遷移前="${firstSpotTitle}" -> 遷移後="${nextSpotTitle}"`,
         スクリーンショット: path.relative(repoRoot, shot4b),
       });
       await page.getByRole('button', { name: 'スポット概要を閉じる' }).click();
@@ -355,10 +405,12 @@ async function main(): Promise<void> {
         .getByRole('link', { name: 'ルート案内' })
         .getAttribute('href');
       const iosWebFallbackVisible = await iosPage
-        .getByRole('link', { name: 'アプリ未導入時は Web 版で開く' })
+        .getByRole('link', { name: 'Web版で開く', exact: true })
         .isVisible();
+      const shot6 = path.join(outputDir, '06-ios-spot-detail.png');
+      await iosPage.screenshot({ path: shot6 });
       checks.push({
-        項目: 'iOS端末判定時の Googleマップ直接起動（comgooglemaps://）および Appleマップ併設確認',
+        項目: 'iOS端末判定時の Googleマップ直接起動（comgooglemaps://）・Web版で開く短縮文言・Appleマップ併設確認',
         結果:
           appleHref?.startsWith('https://maps.apple.com/?ll=') &&
           iosGoogleHref?.startsWith('comgooglemaps://?q=') &&
@@ -368,6 +420,7 @@ async function main(): Promise<void> {
             ? '合格'
             : '不合格',
         詳細: `GoogleApp=${iosGoogleHref}, target=${String(iosGoogleTarget)}, Directions=${iosDirectionsHref}, WebFallback=${String(iosWebFallbackVisible)}, AppleMaps=${appleHref}`,
+        スクリーンショット: path.relative(repoRoot, shot6),
       });
       await iosContext.close();
 
@@ -383,6 +436,7 @@ async function main(): Promise<void> {
       const chipLabels = [
         '現在地周辺',
         '作品で絞る',
+        'カテゴリで絞る',
         '時期で絞る',
         '車向け',
         '閉業・解体も含む',
@@ -438,7 +492,7 @@ async function main(): Promise<void> {
           allChipsVisibleInViewport && isExpectedOrder && unknownChipText?.includes('営業状況不明')
             ? '合格'
             : '不合格',
-        詳細: `全6チップ見切れなし=${String(allChipsVisibleInViewport)}, 指定順=${String(isExpectedOrder)}, 不明ラベル="${unknownChipText?.trim() ?? ''}"`,
+        詳細: `全7チップ見切れなし=${String(allChipsVisibleInViewport)}, 指定順=${String(isExpectedOrder)}, 不明ラベル="${unknownChipText?.trim() ?? ''}"`,
         スクリーンショット: path.relative(repoRoot, shot7),
       });
       await pcContext.close();

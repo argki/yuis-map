@@ -17,6 +17,8 @@ import {
   DECADE_BUCKETS,
   type DecadeBucket,
   getBusinessStatusLabel,
+  SPOT_CATEGORIES,
+  type SpotCategory,
 } from '../../shared/schema/spot-schema.js';
 import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { CAR_ACCESS_PRESETS, type FilterState, RADIUS_PRESET_METERS } from './filterSpots.js';
@@ -27,6 +29,7 @@ interface FilterPanelProps {
   readonly minYear: number;
   readonly maxYear: number;
   readonly statusCounts: Readonly<Record<BusinessStatus, number>>;
+  readonly categoryCounts: Readonly<Record<SpotCategory, number>>;
   readonly hitCount: number;
   readonly onUpdateFilter: (updater: (prev: FilterState) => FilterState) => void;
   readonly onResetFilters: () => void;
@@ -44,6 +47,7 @@ export function FilterPanel({
   minYear,
   maxYear,
   statusCounts,
+  categoryCounts,
   hitCount,
   onUpdateFilter,
   onResetFilters,
@@ -53,6 +57,16 @@ export function FilterPanel({
   const currentRange: [number, number] = filter.yearRange
     ? [filter.yearRange[0], filter.yearRange[1]]
     : [minYear, maxYear];
+
+  const toggleCategory = (category: SpotCategory) => {
+    onUpdateFilter((prev) => {
+      const exists = prev.selectedCategories.includes(category);
+      const nextCategories = exists
+        ? prev.selectedCategories.filter((item) => item !== category)
+        : [...prev.selectedCategories, category];
+      return { ...prev, selectedCategories: nextCategories };
+    });
+  };
 
   const toggleDecade = (decade: DecadeBucket) => {
     onUpdateFilter((prev) => {
@@ -108,6 +122,31 @@ export function FilterPanel({
             />
           )}
         />
+      </Box>
+
+      <Divider />
+
+      {/* 1.5. 施設カテゴリフィルタ（飲食店・公園・商業施設など複数選択可能） */}
+      <Box>
+        <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 700 }}>
+          カテゴリ（飲食店・公園など）
+        </Typography>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          {SPOT_CATEGORIES.map((category) => {
+            const active = filter.selectedCategories.includes(category);
+            const count = categoryCounts[category] ?? 0;
+            return (
+              <Chip
+                key={category}
+                size="small"
+                label={`${category} (${count})`}
+                color={active ? 'primary' : 'default'}
+                variant={active ? 'filled' : 'outlined'}
+                onClick={() => toggleCategory(category)}
+              />
+            );
+          })}
+        </Stack>
       </Box>
 
       <Divider />

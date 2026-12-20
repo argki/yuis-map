@@ -2,6 +2,8 @@ import type {
   BusinessStatus,
   OpeningHoursRecord,
   SpotCategory,
+  SpotGourmetMemo,
+  SpotSource,
   WorkCategory,
   WorkMaster,
 } from '../../src/shared/schema/spot-schema.js';
@@ -36,7 +38,9 @@ export interface ImportedRawFeature {
   readonly explicitOpeningHours?: OpeningHoursRecord | null | undefined;
   readonly explicitYuiAppeared?: boolean | undefined;
   readonly explicitCategory?: SpotCategory | undefined;
+  readonly explicitGourmetMemo?: SpotGourmetMemo | null | undefined;
   readonly extraTags?: readonly string[] | undefined;
+  readonly additionalSources?: readonly SpotSource[] | undefined;
 }
 
 export interface ImportAdapterContext {
