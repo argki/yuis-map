@@ -9,6 +9,7 @@ import MovieIcon from '@mui/icons-material/Movie';
 import NearMeIcon from '@mui/icons-material/NearMe';
 import PlaceIcon from '@mui/icons-material/Place';
 import RestaurantIcon from '@mui/icons-material/Restaurant';
+import ShareIcon from '@mui/icons-material/Share';
 import TrainIcon from '@mui/icons-material/Train';
 import {
   Alert,
@@ -24,6 +25,7 @@ import {
   Paper,
   Stack,
   SwipeableDrawer,
+  Tooltip,
   Typography,
 } from '@mui/material';
 import { useState } from 'react';
@@ -32,7 +34,7 @@ import {
   formatNearestStationSummary,
   type SpotCategory,
 } from '../../shared/schema/spot-schema.js';
-import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
+import type { CompiledSpot, CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { resolveSpotHoursBadge } from '../../shared/utils/opening-hours.js';
 import { formatDistanceLabel } from '../../shared/utils/search-normalize.js';
 import { FilterPanel } from '../filter/FilterPanel.js';
@@ -61,6 +63,7 @@ interface SpotBottomSheetProps {
   readonly categoryCounts: Readonly<Record<SpotCategory, number>>;
   readonly onChangeMode: (mode: SheetMode) => void;
   readonly onSelectSpot: (spotId: string) => void;
+  readonly onShareSpot: (spot: CompiledSpot) => void;
   readonly onSelectWorkFilter: (workId: string) => void;
   readonly onSelectCategoryFilter: (category: SpotCategory) => void;
   readonly onUpdateFilter: (updater: (prev: FilterState) => FilterState) => void;
@@ -87,6 +90,7 @@ export function SpotBottomSheet({
   categoryCounts,
   onChangeMode,
   onSelectSpot,
+  onShareSpot,
   onSelectWorkFilter,
   onSelectCategoryFilter,
   onUpdateFilter,
@@ -138,13 +142,24 @@ export function SpotBottomSheet({
             <Typography variant="h6" sx={{ fontWeight: 700, lineHeight: 1.3 }}>
               {spot.name}
             </Typography>
-            <IconButton
-              size="small"
-              aria-label="スポット概要を閉じる"
-              onClick={() => onChangeMode('closed')}
-            >
-              <CloseIcon fontSize="small" />
-            </IconButton>
+            <Stack direction="row" spacing={0.25} sx={{ flexShrink: 0, alignItems: 'center' }}>
+              <Tooltip title="このスポットを共有">
+                <IconButton
+                  size="small"
+                  aria-label="このスポットを共有"
+                  onClick={() => onShareSpot(spot)}
+                >
+                  <ShareIcon fontSize="small" />
+                </IconButton>
+              </Tooltip>
+              <IconButton
+                size="small"
+                aria-label="スポット概要を閉じる"
+                onClick={() => onChangeMode('closed')}
+              >
+                <CloseIcon fontSize="small" />
+              </IconButton>
+            </Stack>
           </Stack>
 
           <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>

@@ -1,7 +1,7 @@
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import { Alert, Box, CircularProgress, Fab, Snackbar, Stack, Tooltip } from '@mui/material';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   countActiveFilterGroups,
   createInitialFilterState,
@@ -19,6 +19,11 @@ import {
 } from './features/search/placeSearchProvider.js';
 import { SearchOverlay } from './features/search/SearchOverlay.js';
 import { type SheetMode, SpotBottomSheet } from './features/spot-detail/SpotBottomSheet.js';
+import {
+  buildUrlWithSpotParam,
+  readSpotIdFromSearch,
+  shareSpot,
+} from './features/spot-detail/spotShare.js';
 import type { SpotCategory } from './shared/schema/spot-schema.js';
 import type { CompiledSpot, CompiledSpotIndex } from './shared/types/spot-index.js';
 import { buildSpotIndexUrl } from './shared/utils/spot-index-url.js';
@@ -41,6 +46,8 @@ export function App() {
   const [usedGeoapify, setUsedGeoapify] = useState(() =>
     Boolean(import.meta.env.VITE_GEOAPIFY_API_KEY?.trim()),
   );
+  // 初回の URL クエリ（?spot=<id>）適用が完了したかを保持し、ロード完了前の誤った URL 消去を防ぐ
+  const hasAppliedInitialUrlSpotRef = useRef(false);
 
   // 場所検索プロバイダ（Geoapify 優先 + 429/未設定時 国土地理院フォールバック）を 1 インスタンス保持する
   const placeSearchProvider = useMemo(
@@ -150,6 +157,100 @@ export function App() {
     },
     [allSpots],
   );
+
+  // 共有 URL（?spot=<id>）経由の初回アクセス時に該当スポットの詳細シートと地図位置を自動表示する
+  useEffect(() => {
+    if (!spotIndex || hasAppliedInitialUrlSpotRef.current) {
+      return;
+    }
+    hasAppliedInitialUrlSpotRef.current = true;
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    const initialSpotId = readSpotIdFromSearch(window.location.search);
+    if (!initialSpotId) {
+      return;
+    }
+
+    const target = spotIndex.spots.find((s) => s.id === initialSpotId);
+    if (!target) {
+      setSnackbarMessage('指定されたスポットが見つかりませんでした。');
+      const cleanedUrl = buildUrlWithSpotParam(window.location.href, null);
+      window.history.replaceState(null, '', cleanedUrl);
+      return;
+    }
+
+    // 初期フィルタで非表示のスポット（閉業・解体済みや本人未出演）が共有された場合は地図上にもピンが出るよう自動調整する
+    const needsClosed = target.status === '閉業' || target.status === '解体・現存せず';
+    const needsNonYui = !target.yuiAppeared;
+    if (needsClosed || needsNonYui) {
+      setFilter((prev) => ({
+        ...prev,
+        includeClosedSpots: prev.includeClosedSpots || needsClosed,
+        includeNonYuiSpots: prev.includeNonYuiSpots || needsNonYui,
+      }));
+    }
+
+    setSelectedSpotId(target.id);
+    setSheetMode('spot');
+    setCameraTarget({
+      lat: target.lat,
+      lng: target.lng,
+      zoom: 15,
+      paddingBottom: 280,
+      timestamp: Date.now(),
+    });
+  }, [spotIndex]);
+
+  // スポット詳細の開閉状態に合わせてブラウザアドレスバーの ?spot=<id> を同期し、ブラウザ標準の共有にも対応させる
+  useEffect(() => {
+    if (!hasAppliedInitialUrlSpotRef.current || typeof window === 'undefined') {
+      return;
+    }
+    const urlSpotId = sheetMode === 'spot' ? selectedSpotId : null;
+    const nextUrl = buildUrlWithSpotParam(window.location.href, urlSpotId);
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [selectedSpotId, sheetMode]);
+
+  // ブラウザの戻る・進むで URL の spot パラメータが変わった場合にも表示状態を追従させる
+  useEffect(() => {
+    if (!spotIndex || typeof window === 'undefined') {
+      return;
+    }
+    const handlePopState = () => {
+      const spotIdFromUrl = readSpotIdFromSearch(window.location.search);
+      if (!spotIdFromUrl) {
+        setSelectedSpotId(null);
+        setSheetMode((prev) => (prev === 'spot' ? 'closed' : prev));
+        return;
+      }
+      const target = spotIndex.spots.find((s) => s.id === spotIdFromUrl);
+      if (target) {
+        handleSelectSpot(target.id);
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+    };
+  }, [spotIndex, handleSelectSpot]);
+
+  const handleShareSpot = useCallback((spot: CompiledSpot) => {
+    if (typeof window === 'undefined') {
+      return;
+    }
+    void shareSpot(spot, window.location.href).then((result) => {
+      if (result === 'copied') {
+        setSnackbarMessage('共有URLをコピーしました。');
+      } else if (result === 'failed') {
+        setSnackbarMessage('共有URLのコピーに失敗しました。');
+      }
+    });
+  }, []);
 
   const handleSelectSpotFromSearch = useCallback(
     (spot: CompiledSpot) => {
@@ -428,6 +529,7 @@ export function App() {
             }
           }}
           onSelectSpot={handleSelectSpot}
+          onShareSpot={handleShareSpot}
           onSelectWorkFilter={(workId) => {
             setFilter((prev) => ({
               ...prev,
