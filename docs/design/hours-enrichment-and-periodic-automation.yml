@@ -1,0 +1,101 @@
+設計領域: 本人登場122件の営業時間反映およびGitHub Actions週次データ自動収集・ヘルスチェック基盤
+作成日: "2026-12-20"
+関連調査資料:
+  - docs/research/hours-enrichment-and-periodic-automation.yml
+  - docs/research/opening-hours-yui-filter-and-nearest-spot.yml
+準拠ルール:
+  - .agents/rules-yml/scripts-and-automation.yml
+  - .agents/rules-yml/coding-and-tech-policy.yml
+
+1_データモデルおよび非破壊マージ設計:
+  反映先: "data/overrides/spot-overrides.yml（再変換 npm run data:import 実行時も非破壊維持）"
+  営業時間反映ルール:
+    - "OSM形式がある場合は evaluateOsmOpeningHours で機械パース合格したもののみ採用し、現在時刻でのリアルタイム色分け判定を有効化する。"
+    - "宿泊施設のチェックイン/アウト、イベント時のみ開館、売切れ次第終了など定型構文に馴染まない施設は OSM形式: null とし、表示テキストへ分かりやすく記載する。"
+    - "閉業・解体・休業中・常設施設へステータス変更されたスポットは不要な営業時間をクリアし、確認日と補足メモを記録する。"
+    - "調査で判明した公式サイトURLは既存出典と重複しない場合のみ 出典追加（ソースID: official-site）として追記し、UIリンク化と将来の JSON-LD / リンク切れ監視対象へ自動編入する。"
+
+2_スクリプト拡張および新規設計:
+  共通モジュール新規作成:
+    - ファイルパス: scripts/lib/jsonld-opening-hours.ts
+      責務: >-
+        HTML から <script type="application/ld+json"> を安全に抽出し、Schema.org の
+        openingHours / openingHoursSpecification を OSM opening_hours 構文へ変換・検証する純粋関数群。
+        SNS・まとめサイト等の非公式ドメイン除外フィルタおよび日本語テキスト整形連携を含む。
+    - ファイルパス: scripts/lib/spot-health-check.ts
+      責務: >-
+        URL死活・閉業兆候判定（HTTP 404/410・接続エラー・タイトル/本文キーワード・403/429警告分離）、
+        ホットペッパーグルメ API 照合結果からの差分/掲載終了候補抽出、
+        および GitHub Issue 向け Markdown レポート生成を担う純粋関数群。
+
+  既存スクリプト拡張:
+    ファイルパス: scripts/enrich-opening-hours.ts
+    npmコマンド: npm run data:enrich-hours
+    追加オプション:
+      - "--provider <all|osm|json-ld>（デフォルト: all。OSM Map API v0.6 と公式サイト JSON-LD 抽出を切替・併用）"
+      - "--merge-json <paths>（Web調査結果 JSON をカンマ区切りで指定し、営業時間・ステータス・カテゴリ・公式URL出典を非破壊マージ）"
+      - "--report <path>（依然として営業時間未登録のスポット一覧 JSON を出力）"
+    冪等性と安全設計:
+      - "既存の手動/確認済み営業時間は --force 未指定時は上書きしない。"
+      - "JSON-LD 抽出は対象URLのホスト単位でレート制限し、タイムアウト・接続失敗時は安全にスキップする。"
+      - "--dry-run 時は一切ファイルを書き換えず検出サマリーのみ表示する。"
+
+  新規再利用可能スクリプト:
+    ファイルパス: scripts/check-spot-health.ts
+    npmコマンド: npm run data:check-health
+    用途: >-
+      スポット出典URLおよび公式URLのリンク切れ・閉業兆候を定期検査し、
+      さらに環境変数 HOTPEPPER_API_KEY が設定されている場合のみホットペッパーグルメAPI（無料）と照合して
+      飲食店の営業時間変更・掲載終了候補をレポート出力する（規約遵守のため YAML へは永続保存しない）。
+    主要引数:
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--only-open（営業中・休業中・常設施設のみ対象。閉業/解体済みの古いURL誤報を防ぐ）"
+      - "--only-yui（本人登場スポットのみ対象）"
+      - "--concurrency <n>（デフォルト: 4、最大 6）"
+      - "--delay-ms <ms>（同一ホスト待機ミリ秒、デフォルト: 500）"
+      - "--limit <n>（URLチェック上限件数、動作確認向け）"
+      - "--skip-hotpepper（ホットペッパーAPI照合を明示スキップ）"
+      - "--hotpepper-limit <n>（ホットペッパーAPI照合の上限件数）"
+      - "--report-json <path>（構造化 JSON レポート出力先）"
+      - "--report-md <path>（GitHub Issue 投稿用 Markdown レポート出力先）"
+      - "--dry-run（外部リクエストを実行せず対象件数と設定のみ表示）"
+      - "--help, -h"
+
+3_GitHub_Actions定期収集ワークフロー設計:
+  ファイルパス: .github/workflows/periodic-data-sync.yml
+  トリガー:
+    schedule:
+      - "cron: '0 19 * * 0'（毎週月曜 04:00 JST）"
+    workflow_dispatch:
+      inputs:
+        run_loca_ash_fetch: "boolean（デフォルト: true / 全国ロケ地ガイド新作・更新取得）"
+        run_enrichment: "boolean（デフォルト: true / 住所・最寄り駅・OSM状態・OSM/JSON-LD営業時間補完）"
+        run_health_check: "boolean（デフォルト: true / URLリンク切れ・閉業兆候・ホットペッパーAPIチェック）"
+        dry_run: "boolean（デフォルト: false / PR・Issueを作成せずログ確認のみ）"
+  concurrency: "group: periodic-data-sync, cancel-in-progress: false"
+  ジョブ1_sync_and_pr:
+    permissions: "contents: write, pull-requests: write"
+    処理パイプライン:
+      1: "actions/checkout@v7 + actions/setup-node@v7 (Node 24) + npm ci"
+      2: "Playwright Chromium 導入 + npm run data:fetch -- --delay-ms 3500（外部サイト一時障害時は継続し警告ログ化）"
+      3: "npm run data:import"
+      4: "npm run data:enrich-locations（未設定のみ）"
+      5: "npm run data:enrich-stations（未設定のみ）"
+      6: "npm run data:enrich-status -- --provider osm-api（営業状況不明のみ）"
+      7: "npm run data:enrich-hours -- --provider all（OSM + 公式サイト JSON-LD、未登録店舗のみ）"
+      8: "npm run data:import（更新済み spot-overrides.yml を spots.yml へ反映）"
+      9: "npm run data:validate && npm run build（整合性とビルド通過を必須ゲート化）"
+      10: "peter-evans/create-pull-request@v8 で automation/periodic-data-sync ブランチから差分PRを自動作成・更新"
+  ジョブ2_health_check_report:
+    permissions: "contents: read, issues: write"
+    処理パイプライン:
+      1: "actions/checkout@v7 + actions/setup-node@v7 (Node 24) + npm ci"
+      2: "HOTPEPPER_API_KEY（secrets.HOTPEPPER_API_KEY、未設定時スキップ）を渡して npm run data:check-health -- --only-open --report-json work/health-report.json --report-md work/health-report.md"
+      3: "actions/github-script@v9 で要確認項目が1件以上ある場合のみ、固定ラベル data-health-check 付きの既存Open Issueを更新（無ければ新規作成）し、重複Issue乱立を防止"
+
+4_環境変数およびテスト・台帳管理設計:
+  環境変数追記: ".env.example に HOTPEPPER_API_KEY=（任意・無料・未設定時スキップ）を追記"
+  台帳更新: "scripts/catalog.yml および package.json へ data:check-health と enrich-opening-hours 拡張オプションを反映"
+  単体テスト追加:
+    - "tests/scripts/jsonld-opening-hours.test.ts（JSON-LD各種パターン変換・OSM構文検証・非公式ドメイン除外）"
+    - "tests/scripts/spot-health-check.test.ts（HTTPステータス/閉業キーワード判定・ホットペッパー照合・Markdownレポート生成）"
