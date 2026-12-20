@@ -42,6 +42,7 @@ import {
   isAppleMobileDevice,
 } from './externalMapLinks.js';
 import { findNearestOtherSpot } from './nearestSpot.js';
+import { getStandaloneSpotDescription } from './spotDescription.js';
 
 export type SheetMode = 'closed' | 'spot' | 'list' | 'cluster' | 'filter';
 
@@ -109,6 +110,7 @@ export function SpotBottomSheet({
     const { spot, distanceMeters } = item;
     const hoursBadge = resolveSpotHoursBadge(spot);
     const nearestOther = findNearestOtherSpot(spot, filteredItems);
+    const standaloneDescription = getStandaloneSpotDescription(spot);
     const googleMapsLink = buildGoogleMapsSpotLink(spot, { isIos: isIosDevice });
     const googleDirectionsUrl = buildGoogleMapsDirectionsUrl(spot.lat, spot.lng, {
       isIos: isIosDevice,
@@ -307,17 +309,20 @@ export function SpotBottomSheet({
           </Paper>
         )}
 
-        <Divider />
-
-        {/* スポット説明文（安全なプレーンテキスト・改行保持） */}
-        <Box>
-          <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 700 }}>
-            スポット概要
-          </Typography>
-          <Typography variant="body2" sx={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}>
-            {spot.description}
-          </Typography>
-        </Box>
+        {/* 登場作品シーンとは独立した施設概要がある場合のみ「スポット概要」を表示し重複を防ぐ */}
+        {standaloneDescription && (
+          <>
+            <Divider />
+            <Box>
+              <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 700 }}>
+                スポット概要
+              </Typography>
+              <Typography variant="body2" sx={{ whiteSpace: 'pre-line', lineHeight: 1.7 }}>
+                {standaloneDescription}
+              </Typography>
+            </Box>
+          </>
+        )}
 
         <Divider />
 
