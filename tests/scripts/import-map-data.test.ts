@@ -45,7 +45,7 @@ describe('原本マップデータ変換パイプライン（GeoJSON / KML / KMZ
       inferBusinessStatus('デザート王国渋谷', '喫茶店の店内 ※2011年3月13日閉店', [
         '2011年3月13日閉店',
       ]),
-    ).toEqual({ status: '閉店', statusMemo: '2011年3月13日閉店' });
+    ).toEqual({ status: '閉業', statusMemo: '2011年3月13日閉店' });
 
     expect(inferBusinessStatus('長崎市公会堂', 'ホール ※2015年3月閉館', ['2015年3月閉館'])).toEqual(
       { status: '閉業', statusMemo: '2015年3月閉館' },
@@ -141,7 +141,7 @@ describe('原本マップデータ変換パイプライン（GeoJSON / KML / KMZ
         {
           スポットID: targetSpotId,
           営業状態: {
-            ステータス: '開店中',
+            ステータス: '営業中',
             最終確認日: '2026-12-20',
           },
           検索タグ追加: ['上野駅'],
@@ -208,12 +208,12 @@ describe('原本マップデータ変換パイプライン（GeoJSON / KML / KMZ
 
     const museum = result1.spotsDoc.スポット一覧.find((s) => s.スポットID === targetSpotId);
     expect(museum?.登場作品一覧).toHaveLength(2);
-    expect(museum?.営業状態.ステータス).toBe('開店中');
+    expect(museum?.営業状態.ステータス).toBe('営業中');
     expect(museum?.営業状態.最終確認日).toBe('2026-12-20');
     expect(museum?.検索タグ).toContain('上野駅');
 
     const cafe = result1.spotsDoc.スポット一覧.find((s) => s.名称 === 'ミュージアムカフェ');
-    expect(cafe?.営業状態.ステータス).toBe('閉店');
+    expect(cafe?.営業状態.ステータス).toBe('閉業');
 
     const nigehaji = result1.worksDoc.作品一覧.find((w) => w.作品ID === 'd201610_nigehaji');
     expect(nigehaji?.役名).toBe('森山みくり');

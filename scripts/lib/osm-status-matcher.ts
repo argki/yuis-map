@@ -266,35 +266,28 @@ export function classifyOsmTagsToStatus(
     return { status: '解体・現存せず', reason: 'OSM解体タグ確認' };
   }
 
-  // 2. 明確な閉店・閉業ライフサイクルプレフィックス
+  // 2. 明確な閉業ライフサイクルプレフィックス
   if (
     keys.some((k) => k.startsWith('disused:') || k.startsWith('was:') || k.startsWith('abandoned:'))
   ) {
-    const isShopLike =
-      'disused:shop' in tags ||
-      'was:shop' in tags ||
-      'abandoned:shop' in tags ||
-      spotCategory === '飲食店' ||
-      COMMERCIAL_AMENITIES.has(tags['disused:amenity'] ?? '') ||
-      COMMERCIAL_AMENITIES.has(tags['was:amenity'] ?? '');
     return {
-      status: isShopLike ? '閉店' : '閉業',
+      status: '閉業',
       reason: 'OSM営業終了タグ確認',
     };
   }
 
   // 3. 商業店舗・飲食・宿泊施設などの現役稼働
   if (tags.shop && tags.shop !== 'vacant' && tags.shop !== 'no') {
-    return { status: '開店中', reason: `OSM掲載(shop=${tags.shop})` };
+    return { status: '営業中', reason: `OSM掲載(shop=${tags.shop})` };
   }
   if (tags.amenity && COMMERCIAL_AMENITIES.has(tags.amenity)) {
-    return { status: '開店中', reason: `OSM掲載(amenity=${tags.amenity})` };
+    return { status: '営業中', reason: `OSM掲載(amenity=${tags.amenity})` };
   }
   if (tags.tourism && COMMERCIAL_TOURISM.has(tags.tourism)) {
-    return { status: '開店中', reason: `OSM掲載(tourism=${tags.tourism})` };
+    return { status: '営業中', reason: `OSM掲載(tourism=${tags.tourism})` };
   }
   if (tags.leisure && COMMERCIAL_LEISURE.has(tags.leisure)) {
-    return { status: '開店中', reason: `OSM掲載(leisure=${tags.leisure})` };
+    return { status: '営業中', reason: `OSM掲載(leisure=${tags.leisure})` };
   }
 
   // 4. 公共・医療・教育・文化・屋外常設施設
@@ -326,7 +319,7 @@ export function classifyOsmTagsToStatus(
     tags.landuse === 'retail'
   ) {
     if (tags.landuse === 'retail' || spotCategory === '商業施設') {
-      return { status: '開店中', reason: 'OSM商業施設掲載' };
+      return { status: '営業中', reason: 'OSM商業施設掲載' };
     }
     return { status: '常設施設・屋外', reason: 'OSM常設地物掲載' };
   }
@@ -341,7 +334,7 @@ export function classifyOsmTagsToStatus(
       spotCategory === '商業施設' ||
       spotCategory === '宿泊施設'
     ) {
-      return { status: '開店中', reason: `OSM建物掲載(building=${tags.building ?? 'office'})` };
+      return { status: '営業中', reason: `OSM建物掲載(building=${tags.building ?? 'office'})` };
     }
     return {
       status: '常設施設・屋外',
@@ -352,7 +345,7 @@ export function classifyOsmTagsToStatus(
   // 6. その他何らかの現役名称付き地物として登録されている場合
   if (tags.name || tags['name:ja']) {
     if (spotCategory === '飲食店' || spotCategory === '商業施設' || spotCategory === '宿泊施設') {
-      return { status: '開店中', reason: 'OSM名称一致確認' };
+      return { status: '営業中', reason: 'OSM名称一致確認' };
     }
     return { status: '常設施設・屋外', reason: 'OSM名称一致確認' };
   }

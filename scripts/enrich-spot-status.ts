@@ -540,8 +540,7 @@ async function main(): Promise<void> {
   const today = formatTodayIsoDate();
 
   const statusBreakdown: Record<BusinessStatus, number> = {
-    開店中: 0,
-    閉店: 0,
+    営業中: 0,
     閉業: 0,
     休業中: 0,
     '解体・現存せず': 0,

@@ -38,14 +38,17 @@
     ファイルパス: scripts/import-map-data.ts
     npmコマンド: npm run data:import
     用途: >-
-      保管済みの原本マップデータ（GeoJSON / KML / KMZ）から検索・フィルタ最適化済みの
-      構造化 YAML（data/spots/spots.yml, data/spots/works.yml）を生成する。
+      保管済みの原本データ（全国ロケ地ガイドの GeoJSON / KML / KMZ および
+      雑誌・テレビ番組・未収録映画・CM/MV 等の curated-media YAML）を統合変換し、
+      検索・フィルタ最適化済みの構造化 YAML（data/spots/spots.yml, data/spots/works.yml）を生成する。
       同一スポットの複数作品統合と手動オーバーライド（data/overrides/spot-overrides.yml）の非破壊マージを行う。
     対応ソース:
+      - all（登録済みかつ存在する全原本ソースを一括統合・デフォルト）
       - loca-ash（GeoJSON / KML / KMZ）
+      - curated-media（data/raw/curated-media/*.yml）
     主要引数:
-      - "--source <id>（デフォルト: loca-ash）"
-      - "--input <path>（デフォルト: data/raw/loca-ash）"
+      - "--source <id>（デフォルト: all / 利用可能: all, loca-ash, curated-media）"
+      - "--input <path>（単一ソース指定時の入力ファイルまたはディレクトリ）"
       - "--index <path>（デフォルト: data/raw/index.yml）"
       - "--output <path>（デフォルト: data/spots/spots.yml）"
       - "--works <path>（デフォルト: data/spots/works.yml）"
@@ -54,6 +57,7 @@
     実行例:
       - "npm run data:import -- --dry-run"
       - "npm run data:import"
+      - "npm run data:import -- --source curated-media --dry-run"
 
   - スクリプト名: enrich-spot-status
     ファイルパス: scripts/enrich-spot-status.ts
@@ -96,6 +100,45 @@
     実行例:
       - "npm run data:enrich-stations -- --limit 20 --dry-run"
       - "npm run data:enrich-stations"
+
+  - スクリプト名: enrich-locations
+    ファイルパス: scripts/enrich-locations.ts
+    npmコマンド: npm run data:enrich-locations
+    用途: >-
+      data/spots/spots.yml 内の都道府県・市区町村が未設定の国内スポットに対し、
+      HeartRails Geo API（無料・APIキー不要）で逆ジオコーディングして都道府県・市区町村を取得し、
+      data/overrides/spot-overrides.yml へ非破壊・冪等に保存する。
+    主要引数:
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--concurrency <n>（デフォルト: 4）"
+      - "--delay-ms <ms>（デフォルト: 120）"
+      - "--limit <n>（対象件数上限）"
+      - "--force（取得済みも再取得する）"
+      - "--dry-run（ファイル更新を行わずサマリーのみ表示）"
+    実行例:
+      - "npm run data:enrich-locations -- --limit 20 --dry-run"
+      - "npm run data:enrich-locations"
+
+  - スクリプト名: enrich-opening-hours
+    ファイルパス: scripts/enrich-opening-hours.ts
+    npmコマンド: npm run data:enrich-hours
+    用途: >-
+      data/spots/spots.yml 内の存続ステータスが「営業中」かつ営業時間未登録のスポットに対し、
+      OpenStreetMap 公式 Map API v0.6 から opening_hours タグを抽出・日本語整形して
+      data/overrides/spot-overrides.yml へ非破壊・冪等に保存する。
+    主要引数:
+      - "--spots <path>（デフォルト: data/spots/spots.yml）"
+      - "--overrides <path>（デフォルト: data/overrides/spot-overrides.yml）"
+      - "--radius <meters>（デフォルト: 120）"
+      - "--concurrency <n>（デフォルト: 3）"
+      - "--delay-ms <ms>（デフォルト: 250）"
+      - "--limit <n>（対象件数上限）"
+      - "--force（取得済みも再取得する）"
+      - "--dry-run（ファイル更新を行わずサマリーのみ表示）"
+    実行例:
+      - "npm run data:enrich-hours -- --limit 20 --dry-run"
+      - "npm run data:enrich-hours"
 
   - スクリプト名: validate-spots
     ファイルパス: scripts/validate-spots.ts

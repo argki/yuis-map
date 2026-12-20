@@ -94,6 +94,7 @@ export function compileSpotIndex(
       spot.営業状態.ステータス,
       getBusinessStatusLabel(spot.営業状態.ステータス),
       spot.営業状態.補足メモ ?? '',
+      spot.営業時間?.表示テキスト ?? '',
       spot.カテゴリ,
       spot.説明,
       ...spot.検索タグ,
@@ -112,7 +113,7 @@ export function compileSpotIndex(
         decadeSet.add(app.年代区分);
       }
 
-      searchTokens.push(app.作品タイトル, app.シーン概要 ?? '', app.時期ラベル ?? '');
+      searchTokens.push(app.作品タイトル, app.作品種別, app.シーン概要 ?? '', app.時期ラベル ?? '');
       // 作品マスタの別名（例: 「逃げ恥」「けもなれ」）もスポット側検索文字列へ焼き込む
       const linkedWork = app.作品ID ? workById.get(app.作品ID) : undefined;
       if (linkedWork) {
@@ -147,6 +148,13 @@ export function compileSpotIndex(
       status: spot.営業状態.ステータス,
       statusMemo: spot.営業状態.補足メモ,
       statusCheckedAt: spot.営業状態.最終確認日,
+      openingHours: spot.営業時間
+        ? {
+            osm: spot.営業時間.OSM形式,
+            displayText: spot.営業時間.表示テキスト,
+          }
+        : null,
+      yuiAppeared: spot.本人登場,
       category: spot.カテゴリ,
       description: spot.説明,
       appearances,

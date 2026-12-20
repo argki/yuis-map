@@ -1,0 +1,64 @@
+設計領域: 車向けアクセスフィルタ・Googleマッププレイス表示改善・全国逆ジオコーディングおよび本人訪問サイン店データ拡充
+作成日: "2026-12-20"
+参照した調査資料:
+  - docs/research/car-filter-gmaps-and-visited-spots.yml
+参照した既存設計:
+  - docs/design/ui-ux-and-search.yml
+  - docs/design/railway-and-nearest-station.yml
+  - docs/design/multi-source-curated-media.yml
+
+1_車でないと行けないスポットフィルタ設計:
+  データモデル活用: >-
+    既存スポットの `nearestStation`（`distanceMeters` / `null`＝最寄り駅5km超または駅なし）をそのまま利用し、
+    クライアント側ゼロオーバーヘッドでフィルタリングする。
+  フィルタ状態拡張（src/features/filter/filterSpots.ts）:
+    追加フィールド: "minStationDistanceMeters: number | null（デフォルト: null）"
+    プリセット定義:
+      - "{ label: '指定なし', value: null }"
+      - "{ label: '徒歩20分超・駅なし (1.5km〜)', value: 1500 }"
+      - "{ label: '車推奨 (2km超・駅なし)', value: 2000 }"
+      - "{ label: '車必須 (3km超・駅なし)', value: 3000 }"
+    判定条件: "`spot.nearestStation === null || spot.nearestStation.distanceMeters >= filter.minStationDistanceMeters`"
+  UI導線（MUI v9標準コンポーネントのみ）:
+    検索バー下クイックチップ（SearchOverlay.tsx）: >-
+      `DirectionsCarIcon` 付きのワンタップチップ「車向け」を追加。
+      未選択時タップで `minStationDistanceMeters: 2000`（車推奨）を有効化し、選択中タップで解除する。
+      詳細フィルタで 1500m / 3000m を選んだ場合もラベル（例: `車必須 (3km超)`）で現在状態を可視化する。
+    詳細フィルタパネル（FilterPanel.tsx）: >-
+      「アクセス（車向けスポット）」セクションを追加し、上記プリセットチップと該当件数を表示する。
+
+2_Googleマップリンク改善設計（営業時間・口コミ表示）:
+  URL生成モジュール刷新（src/features/spot-detail/externalMapLinks.ts）:
+    メインリンク生成関数: "buildGoogleMapsSpotLink(spot: GoogleMapsSpotTarget): { url: string; mode: 'place-search' | 'coordinates'; fallbackUrl: string }"
+    モード判定ルール:
+      座標ピン優先モード:
+        - "営業状態が '閉店' / '閉業' / '解体・現存せず'"
+        - "カテゴリが '街並み・道路'"
+        - "名称が記述的屋外表現（〜の道, 〜への道, 〜北側/南側/東側/西側, 〜交差点, 〜歩道橋, 〜北詰/南詰, 〜付近, 〜川原, 〜河川敷, 〜沿い, 〜周辺 等）に一致"
+        - "所在地ヒント（address / prefecture+city / 3km以内最寄り駅）が全くなく名称も5文字以下の曖昧語"
+      名称検索優先モード: "上記以外のすべての現役スポット（飲食店・商業施設・宿泊施設・観光施設・神社・公園・学校・病院・駅等）"
+    クエリ整形規則:
+      1_名称クレンジング: "末尾の読み仮名・補足括弧（例: `（旧：〜）`, `（ももよはし）`）を整理し検索ノイズを抑える。"
+      2_所在地ヒント付与: "優先順: ① `address`（末尾の「付近」「周辺」を除去） → ② `prefecture` + `city` → ③ 3km以内の `nearestStation` 名＋「駅」。名称に既に含まれる地名は重複付与しない。"
+      3_URL生成: "公式 Universal URL `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` を返す。"
+    フォールバック導線（SpotBottomSheet.tsx）:
+      - "メインボタン「Google マップ」は `mode` に応じた最適 URL を開く。"
+      - "ボタン直下に控えめな補助リンクを表示: 名称検索時は「正確な座標ピンで開く」、座標ピン時は「スポット名でGoogleマップ検索（営業時間・口コミ等）」。"
+      - "「ルート案内」ボタンは撮影地点・跡地へ誤差なく到達させるため現行の座標指定（`dir/?api=1&destination=lat,lng`）を維持する。"
+
+3_全国都道府県・市区町村の事前逆ジオコーディング補完スクリプト設計:
+  スクリプト新設: "scripts/enrich-locations.ts（npm run data:enrich-locations / scripts/catalog.yml 登録）"
+  使用API: "HeartRails Geo API（https://geoapi.heartrails.com/api/json?method=searchByGeoLocation、無料・APIキー不要）"
+  処理内容: >-
+    `data/spots/spots.yml` 内の `所在地.都道府県 === null` の国内座標スポットに対し、
+    並列数・待機間隔・座標キャッシュ付きで逆ジオコーディングを実行し、
+    `都道府県`・`市区町村` を `data/overrides/spot-overrides.yml` へ非破壊・冪等に保存する。
+    これにより Google マップ名称検索の曖昧さ回避精度と都道府県・市区町村フリーワード検索の網羅性を同時に向上させる。
+
+4_本人訪問サイン店および個人ブログ出典の原本データ拡充設計:
+  原本ファイル追加: "data/raw/curated-media/visited-and-autograph-spots.yml"
+  収録方針:
+    - "作品本編ロケ地以外の本人訪問・サイン掲示・おめざ/お土産公表店舗（餃子の㐂むら、福松楼、そば処 入船、そば処 曲家、玉露cafe 喫茶去 京極、千手山公園、釧路漁港、港月堂、オザワ洋菓子店、洋菓子ヴィヨン）を新規収録する。"
+    - "食べログ・公式観光サイト・店舗公式・個人ブログ等の実URLを出典に明記し、ユーザーが信ぴょう性を自分で確認できるようにする。"
+    - "「餃子の㐂むら」のように来店経緯に複数証言があるスポットは、確認できた事実をそのまま説明・補足メモへ公平に併記する。"
+    - "既存の magazines-and-photobooks.yml / tv-and-variety.yml / unlisted-movies-and-dramas.yml にも、個人ブログ等で追加発掘された12スポット（Osteria EST!, 漆山果樹園, 軽井沢千住博美術館, 革の子工房, 紅葉堂本店, 平清, 岩国国際観光ホテル, T4 TOKYO, 旧・梅田ロフト, 吾野原木センター, IKEA渋谷, 緑山スタジオ）および実URL・営業状態修正を反映する。"

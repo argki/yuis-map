@@ -1,6 +1,7 @@
 import type {
   BusinessStatus,
   DecadeBucket,
+  OpeningHoursRecord,
   OverridesDocument,
   SpotAppearance,
   SpotCategory,
@@ -19,6 +20,7 @@ import {
   stripHtmlToPlainText,
   uniqueNonEmptyStrings,
 } from './text-normalize.js';
+import { isYuiAppearedInScene } from './yui-appearance-classifier.js';
 
 /**
  * 作品タイトルに対する検索補助用の既知略称・別名辞書。
@@ -157,11 +159,10 @@ export function parseRawDescription(rawDescription: string): {
  * 解体・閉業・閉店などの確定的な営業終了シグナルを「不明」で上書きしないために用いる。
  */
 const BUSINESS_STATUS_PRIORITY: Readonly<Record<BusinessStatus, number>> = {
-  '解体・現存せず': 6,
-  閉業: 5,
-  閉店: 4,
+  '解体・現存せず': 5,
+  閉業: 4,
   休業中: 3,
-  開店中: 2,
+  営業中: 2,
   '常設施設・屋外': 1,
   不明: 0,
 };
@@ -202,7 +203,7 @@ export function inferBusinessStatus(
     return { status: '閉業', statusMemo };
   }
   if (CLOSED_SHOP_PATTERN.test(combined)) {
-    return { status: '閉店', statusMemo };
+    return { status: '閉業', statusMemo };
   }
   if (SUSPENDED_PATTERN.test(combined)) {
     return { status: '休業中', statusMemo };
@@ -361,7 +362,7 @@ function buildSearchTags(
   notes: readonly string[],
 ): string[] {
   const tags: string[] = [category];
-  if (status === '閉店' || status === '閉業' || status === '解体・現存せず') {
+  if (status === '閉業' || status === '解体・現存せず') {
     tags.push(status);
   }
   const joinedNotes = notes.join(' ');
@@ -433,12 +434,44 @@ export function buildNormalizedDocuments(params: {
     address: string | null;
     status: BusinessStatus;
     statusMemos: string[];
+    statusCheckedAt: string | null;
+    openingHours: OpeningHoursRecord | null;
+    yuiAppeared: boolean;
     category: SpotCategory;
     descriptions: string[];
     appearances: SpotAppearance[];
     searchTags: string[];
     sources: SpotSource[];
   }
+
+  /**
+   * 入力順序に依存しない冪等な文字列選択ヘルパー（より情報量の多い非空文字列を優先）。
+   */
+  const pickRicherString = (current: string | null, incoming: string | null): string | null => {
+    if (!current) {
+      return incoming;
+    }
+    if (!incoming) {
+      return current;
+    }
+    if (incoming.length !== current.length) {
+      return incoming.length > current.length ? incoming : current;
+    }
+    return incoming.localeCompare(current, 'ja') < 0 ? incoming : current;
+  };
+
+  /**
+   * YYYY-MM-DD 形式の確認日からより新しい日付を選択する。
+   */
+  const pickLatestDate = (current: string | null, incoming: string | null): string | null => {
+    if (!current) {
+      return incoming;
+    }
+    if (!incoming) {
+      return current;
+    }
+    return incoming > current ? incoming : current;
+  };
 
   const spotMap = new Map<string, SpotAccumulator>();
   let mergedDuplicateCount = 0;
@@ -451,16 +484,32 @@ export function buildNormalizedDocuments(params: {
       parsedDesc.cleanedText,
       parsedDesc.notes,
     );
-    const category = inferSpotCategory(feature.spotName, parsedDesc.cleanedText);
+    const resolvedStatus: BusinessStatus = feature.explicitStatus ?? inferredStatus.status;
+    const resolvedStatusMemo =
+      feature.explicitStatusMemo !== undefined
+        ? feature.explicitStatusMemo
+        : inferredStatus.statusMemo;
+    const resolvedStatusCheckedAt = feature.explicitStatusCheckedAt ?? null;
+
+    const category =
+      feature.explicitCategory ?? inferSpotCategory(feature.spotName, parsedDesc.cleanedText);
     const locationHint = extractLocationHint(feature.spotName, parsedDesc.cleanedText);
-    const tags = buildSearchTags(category, inferredStatus.status, parsedDesc.notes);
+    const resolvedPrefecture = feature.prefecture ?? locationHint.prefecture;
+    const resolvedCity = feature.city ?? locationHint.city;
+    const resolvedAddress = feature.address ?? locationHint.address;
+
+    const tags = uniqueNonEmptyStrings([
+      ...buildSearchTags(category, resolvedStatus, parsedDesc.notes),
+      ...(feature.extraTags ?? []),
+    ]);
 
     const linkedWork = feature.workId ? workMap.get(feature.workId) : undefined;
-    const appearanceYear = linkedWork?.時期.開始年 ?? feature.workYear;
-    const appearanceLabel = linkedWork?.時期.時期表示ラベル ?? feature.workPeriodLabel;
+    const appearanceYear = feature.workYear ?? linkedWork?.時期.開始年 ?? null;
+    const appearanceLabel = feature.workPeriodLabel ?? linkedWork?.時期.時期表示ラベル ?? null;
     const appearanceDecade =
-      linkedWork?.時期.年代区分 ??
-      (appearanceYear !== null ? resolveDecadeBucket(appearanceYear) : null);
+      appearanceYear !== null
+        ? resolveDecadeBucket(appearanceYear)
+        : (linkedWork?.時期.年代区分 ?? null);
 
     const appearance: SpotAppearance = {
       作品ID: feature.workId,
@@ -480,19 +529,28 @@ export function buildNormalizedDocuments(params: {
       取得日: feature.fetchedDate,
     };
 
+    const featureYuiAppeared =
+      feature.explicitYuiAppeared !== undefined
+        ? feature.explicitYuiAppeared
+        : isYuiAppearedInScene(appearance);
+    const featureOpeningHours = feature.explicitOpeningHours ?? null;
+
     const existing = spotMap.get(spotId);
     if (!existing) {
       spotMap.set(spotId, {
         spotId,
         name: feature.spotName,
-        aliases: [],
+        aliases: [...(feature.aliases ?? [])],
         lat: Number(feature.lat.toFixed(6)),
         lng: Number(feature.lng.toFixed(6)),
-        prefecture: locationHint.prefecture,
-        city: locationHint.city,
-        address: locationHint.address,
-        status: inferredStatus.status,
-        statusMemos: inferredStatus.statusMemo ? [inferredStatus.statusMemo] : [],
+        prefecture: resolvedPrefecture,
+        city: resolvedCity,
+        address: resolvedAddress,
+        status: resolvedStatus,
+        statusMemos: resolvedStatusMemo ? [resolvedStatusMemo] : [],
+        statusCheckedAt: resolvedStatusCheckedAt,
+        openingHours: featureOpeningHours,
+        yuiAppeared: featureYuiAppeared,
         category,
         descriptions: [parsedDesc.cleanedText],
         appearances: [appearance],
@@ -504,24 +562,39 @@ export function buildNormalizedDocuments(params: {
 
     mergedDuplicateCount += 1;
 
-    // 同一スポットの表記揺れ（例: 大文字小文字差や空白差）は別名へ保持
+    // 同一スポットの表記揺れやキュレーション側の別名を別名一覧へ保持
     if (existing.name !== feature.spotName) {
       existing.aliases.push(feature.spotName);
     }
-
-    // 所在地ヒントの補完
-    existing.prefecture = existing.prefecture ?? locationHint.prefecture;
-    existing.city = existing.city ?? locationHint.city;
-    existing.address = existing.address ?? locationHint.address;
-
-    // 営業状態は確度優先順位が高い方（解体・閉業・閉店等）を採用
-    if (
-      BUSINESS_STATUS_PRIORITY[inferredStatus.status] > BUSINESS_STATUS_PRIORITY[existing.status]
-    ) {
-      existing.status = inferredStatus.status;
+    if (feature.aliases && feature.aliases.length > 0) {
+      existing.aliases.push(...feature.aliases);
     }
-    if (inferredStatus.statusMemo) {
-      existing.statusMemos.push(inferredStatus.statusMemo);
+
+    // 所在地情報の補完（入力順に依存せず情報量が多い値を採用）
+    existing.prefecture = pickRicherString(existing.prefecture, resolvedPrefecture);
+    existing.city = pickRicherString(existing.city, resolvedCity);
+    existing.address = pickRicherString(existing.address, resolvedAddress);
+
+    // 営業状態は確度優先順位が高い方（解体・閉業・営業中等）を採用
+    if (BUSINESS_STATUS_PRIORITY[resolvedStatus] > BUSINESS_STATUS_PRIORITY[existing.status]) {
+      existing.status = resolvedStatus;
+    }
+    if (resolvedStatusMemo) {
+      existing.statusMemos.push(resolvedStatusMemo);
+    }
+    existing.statusCheckedAt = pickLatestDate(existing.statusCheckedAt, resolvedStatusCheckedAt);
+
+    // 営業時間情報（OSM形式ありを優先して決定論的に補完）
+    if (
+      featureOpeningHours &&
+      (!existing.openingHours || (!existing.openingHours.OSM形式 && featureOpeningHours.OSM形式))
+    ) {
+      existing.openingHours = featureOpeningHours;
+    }
+
+    // いずれかの登場作品・訪問記録に本人が登場していれば本人登場スポットとする
+    if (featureYuiAppeared) {
+      existing.yuiAppeared = true;
     }
 
     // カテゴリが「その他」だった場合はより具体的な分類へ補完
@@ -543,7 +616,7 @@ export function buildNormalizedDocuments(params: {
       existing.appearances.push(appearance);
     }
 
-    // 同一ソース＋同一元ファイル名の重複追加を避けて出典一覧へ追加
+    // 同一ソース＋同一元ファイル名＋同一URLの重複追加を避けて出典一覧へ追加
     const alreadyHasSource = existing.sources.some(
       (item) =>
         item.ソースID === source.ソースID &&
@@ -580,17 +653,25 @@ export function buildNormalizedDocuments(params: {
         : (uniqueDescriptions[0] ?? '説明なし');
 
     const sortedSources = [...acc.sources].sort((a, b) =>
-      `${a.ソースID}:${a.元ファイル名 ?? ''}`.localeCompare(
-        `${b.ソースID}:${b.元ファイル名 ?? ''}`,
+      `${a.ソースID}:${a.元ファイル名 ?? ''}:${a.参照URL ?? ''}`.localeCompare(
+        `${b.ソースID}:${b.元ファイル名 ?? ''}:${b.参照URL ?? ''}`,
         'en',
       ),
     );
 
-    const uniqueMemos = uniqueNonEmptyStrings(acc.statusMemos);
+    const uniqueMemos = uniqueNonEmptyStrings(acc.statusMemos).sort((a, b) =>
+      a.localeCompare(b, 'ja'),
+    );
+    const sortedAliases = uniqueNonEmptyStrings(acc.aliases).sort((a, b) =>
+      a.localeCompare(b, 'ja'),
+    );
+    const sortedSearchTags = uniqueNonEmptyStrings(acc.searchTags).sort((a, b) =>
+      a.localeCompare(b, 'ja'),
+    );
     const baseRecord: SpotRecord = {
       スポットID: acc.spotId,
       名称: acc.name,
-      別名一覧: uniqueNonEmptyStrings(acc.aliases),
+      別名一覧: sortedAliases,
       所在地: {
         都道府県: acc.prefecture,
         市区町村: acc.city,
@@ -604,12 +685,14 @@ export function buildNormalizedDocuments(params: {
       営業状態: {
         ステータス: acc.status,
         補足メモ: uniqueMemos.length > 0 ? uniqueMemos.join(' / ') : null,
-        最終確認日: null,
+        最終確認日: acc.statusCheckedAt,
       },
+      営業時間: acc.openingHours,
+      本人登場: acc.yuiAppeared,
       カテゴリ: acc.category,
       説明: mergedDescription,
       登場作品一覧: sortedAppearances,
-      検索タグ: uniqueNonEmptyStrings(acc.searchTags),
+      検索タグ: sortedSearchTags,
       出典一覧: sortedSources,
     };
 
@@ -645,6 +728,8 @@ export function buildNormalizedDocuments(params: {
             : baseRecord.営業状態.最終確認日,
       },
       最寄り駅: override.最寄り駅 !== undefined ? override.最寄り駅 : baseRecord.最寄り駅,
+      営業時間: override.営業時間 !== undefined ? override.営業時間 : baseRecord.営業時間,
+      本人登場: override.本人登場 !== undefined ? override.本人登場 : baseRecord.本人登場,
       カテゴリ: override.カテゴリ ?? baseRecord.カテゴリ,
       説明: override.説明 ?? baseRecord.説明,
       検索タグ: uniqueNonEmptyStrings([...baseRecord.検索タグ, ...(override.検索タグ追加 ?? [])]),

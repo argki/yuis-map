@@ -1,3 +1,4 @@
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import CloseIcon from '@mui/icons-material/Close';
 import DirectionsIcon from '@mui/icons-material/Directions';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
@@ -5,6 +6,7 @@ import LaunchIcon from '@mui/icons-material/Launch';
 import ListIcon from '@mui/icons-material/List';
 import MapIcon from '@mui/icons-material/Map';
 import MovieIcon from '@mui/icons-material/Movie';
+import NearMeIcon from '@mui/icons-material/NearMe';
 import PlaceIcon from '@mui/icons-material/Place';
 import TrainIcon from '@mui/icons-material/Train';
 import {
@@ -27,18 +29,19 @@ import { useState } from 'react';
 import {
   type BusinessStatus,
   formatNearestStationSummary,
-  getBusinessStatusLabel,
 } from '../../shared/schema/spot-schema.js';
 import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
+import { resolveSpotHoursBadge } from '../../shared/utils/opening-hours.js';
 import { formatDistanceLabel } from '../../shared/utils/search-normalize.js';
 import { FilterPanel } from '../filter/FilterPanel.js';
 import type { FilteredSpotItem, FilterState } from '../filter/filterSpots.js';
 import {
   buildAppleMapsUrl,
   buildGoogleMapsDirectionsUrl,
-  buildGoogleMapsSearchUrl,
+  buildGoogleMapsSpotLink,
   isAppleMobileDevice,
 } from './externalMapLinks.js';
+import { findNearestOtherSpot } from './nearestSpot.js';
 
 export type SheetMode = 'closed' | 'spot' | 'list' | 'cluster' | 'filter';
 
@@ -60,25 +63,6 @@ interface SpotBottomSheetProps {
 }
 
 const LIST_PAGE_SIZE = 40;
-
-function getStatusChipColor(
-  status: BusinessStatus,
-): 'success' | 'primary' | 'warning' | 'default' | 'error' {
-  switch (status) {
-    case '開店中':
-      return 'success';
-    case '常設施設・屋外':
-      return 'primary';
-    case '休業中':
-      return 'warning';
-    case '閉店':
-    case '閉業':
-    case '解体・現存せず':
-      return 'error';
-    default:
-      return 'default';
-  }
-}
 
 /**
  * スマホ最優先の下部ボトムシート（MUI v9 SwipeableDrawer + 常設ピーキングバー）。
@@ -122,7 +106,9 @@ export function SpotBottomSheet({
 
   const renderSpotDetail = (item: FilteredSpotItem) => {
     const { spot, distanceMeters } = item;
-    const googleSearchUrl = buildGoogleMapsSearchUrl(spot.lat, spot.lng);
+    const hoursBadge = resolveSpotHoursBadge(spot);
+    const nearestOther = findNearestOtherSpot(spot, filteredItems);
+    const googleMapsLink = buildGoogleMapsSpotLink(spot);
     const googleDirectionsUrl = buildGoogleMapsDirectionsUrl(spot.lat, spot.lng);
     const appleMapsUrl = buildAppleMapsUrl(spot.lat, spot.lng, spot.name);
 
@@ -150,11 +136,16 @@ export function SpotBottomSheet({
           <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
             <Chip
               size="small"
-              label={getBusinessStatusLabel(spot.status)}
-              color={getStatusChipColor(spot.status)}
-              variant="filled"
+              label={hoursBadge.label}
+              color={hoursBadge.color}
+              variant={hoursBadge.variant}
+              title={hoursBadge.ariaLabel}
+              aria-label={hoursBadge.ariaLabel}
             />
             <Chip size="small" label={spot.category} variant="outlined" />
+            {!spot.yuiAppeared && (
+              <Chip size="small" label="作品関連（本人未出演）" variant="outlined" />
+            )}
             {distanceMeters !== null && (
               <Chip
                 size="small"
@@ -182,13 +173,11 @@ export function SpotBottomSheet({
           )}
         </Box>
 
-        {/* 閉店・解体・立入注意等の補足メモがある場合は分かりやすく強調 */}
+        {/* 閉業・解体・立入注意等の補足メモがある場合は分かりやすく強調 */}
         {spot.statusMemo && (
           <Alert
             severity={
-              spot.status === '閉店' || spot.status === '閉業' || spot.status === '解体・現存せず'
-                ? 'warning'
-                : 'info'
+              spot.status === '閉業' || spot.status === '解体・現存せず' ? 'warning' : 'info'
             }
             sx={{ py: 0.5 }}
           >
@@ -205,44 +194,100 @@ export function SpotBottomSheet({
         )}
 
         {/* スマホ標準地図アプリ連携ボタン群 */}
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-          <Button
-            component="a"
-            href={googleSearchUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="contained"
-            startIcon={<MapIcon />}
-            sx={{ flex: '1 1 140px', whiteSpace: 'nowrap' }}
-          >
-            Google マップ
-          </Button>
-          <Button
-            component="a"
-            href={googleDirectionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            variant="outlined"
-            startIcon={<DirectionsIcon />}
-            sx={{ flex: '1 1 120px', whiteSpace: 'nowrap' }}
-          >
-            ルート案内
-          </Button>
-          {showAppleMapsButton && (
+        <Box>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
             <Button
               component="a"
-              href={appleMapsUrl}
+              href={googleMapsLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="contained"
+              startIcon={<MapIcon />}
+              sx={{ flex: '1 1 140px', whiteSpace: 'nowrap' }}
+            >
+              Google マップ
+            </Button>
+            <Button
+              component="a"
+              href={googleDirectionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               variant="outlined"
-              color="inherit"
-              startIcon={<LaunchIcon />}
-              sx={{ flex: '1 1 140px', whiteSpace: 'nowrap' }}
+              startIcon={<DirectionsIcon />}
+              sx={{ flex: '1 1 120px', whiteSpace: 'nowrap' }}
             >
-              Apple マップ
+              ルート案内
             </Button>
-          )}
-        </Stack>
+            {showAppleMapsButton && (
+              <Button
+                component="a"
+                href={appleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="outlined"
+                color="inherit"
+                startIcon={<LaunchIcon />}
+                sx={{ flex: '1 1 140px', whiteSpace: 'nowrap' }}
+              >
+                Apple マップ
+              </Button>
+            )}
+          </Stack>
+          <Box sx={{ mt: 0.75 }}>
+            <Link
+              href={googleMapsLink.fallbackUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="caption"
+              color="text.secondary"
+              underline="hover"
+            >
+              {googleMapsLink.mode === 'place-search'
+                ? '場所がずれる場合は正確な座標ピンで開く'
+                : 'スポット名で Google マップ検索（営業時間・口コミ等）'}
+            </Link>
+          </Box>
+        </Box>
+
+        {/* 選択中スポットから一番近い別スポットへの 1 タップ遷移リンク */}
+        {nearestOther && (
+          <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
+            <ListItemButton
+              onClick={() => onSelectSpot(nearestOther.spot.id)}
+              sx={{ py: 1, px: 1.5 }}
+            >
+              <Stack
+                direction="row"
+                spacing={1}
+                sx={{ width: '100%', alignItems: 'center', justifyContent: 'space-between' }}
+              >
+                <Box sx={{ minWidth: 0, flex: 1 }}>
+                  <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+                    <NearMeIcon color="primary" sx={{ fontSize: 14 }} />
+                    <Typography variant="caption" color="primary" sx={{ fontWeight: 700 }}>
+                      一番近いスポット（{formatDistanceLabel(nearestOther.distanceMeters)}）
+                    </Typography>
+                  </Stack>
+                  <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700, mt: 0.25 }}>
+                    {nearestOther.spot.name}
+                  </Typography>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    noWrap
+                    sx={{ display: 'block' }}
+                  >
+                    {resolveSpotHoursBadge(nearestOther.spot).label}
+                    {nearestOther.spot.appearances[0]?.workTitle
+                      ? ` ・ ${nearestOther.spot.appearances[0].workTitle}`
+                      : ''}
+                  </Typography>
+                </Box>
+                <ArrowForwardIcon color="action" fontSize="small" sx={{ flexShrink: 0 }} />
+              </Stack>
+            </ListItemButton>
+          </Paper>
+        )}
 
         <Divider />
 
@@ -507,81 +552,86 @@ export function SpotBottomSheet({
               ) : (
                 <>
                   <List dense disablePadding>
-                    {visibleItems.map((item) => (
-                      <Box key={item.spot.id}>
-                        <ListItemButton
-                          onClick={() => onSelectSpot(item.spot.id)}
-                          sx={{ px: 0.5, py: 1, borderRadius: 2 }}
-                        >
-                          <ListItemText
-                            primary={
-                              <Stack
-                                direction="row"
-                                spacing={1}
-                                sx={{ justifyContent: 'space-between', alignItems: 'center' }}
-                              >
-                                <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>
-                                  {item.spot.name}
-                                </Typography>
-                                {item.distanceMeters !== null && (
-                                  <Typography
-                                    variant="caption"
-                                    color="primary"
-                                    sx={{ fontWeight: 700, flexShrink: 0 }}
-                                  >
-                                    {formatDistanceLabel(item.distanceMeters)}
-                                  </Typography>
-                                )}
-                              </Stack>
-                            }
-                            secondary={
-                              <Stack spacing={0.5} sx={{ mt: 0.25 }}>
+                    {visibleItems.map((item) => {
+                      const itemBadge = resolveSpotHoursBadge(item.spot);
+                      return (
+                        <Box key={item.spot.id}>
+                          <ListItemButton
+                            onClick={() => onSelectSpot(item.spot.id)}
+                            sx={{ px: 0.5, py: 1, borderRadius: 2 }}
+                          >
+                            <ListItemText
+                              primary={
                                 <Stack
                                   direction="row"
-                                  spacing={0.5}
-                                  useFlexGap
-                                  sx={{ flexWrap: 'wrap' }}
+                                  spacing={1}
+                                  sx={{ justifyContent: 'space-between', alignItems: 'center' }}
                                 >
-                                  <Chip
-                                    size="small"
-                                    label={getBusinessStatusLabel(item.spot.status)}
-                                    color={getStatusChipColor(item.spot.status)}
-                                    sx={{ height: 20, fontSize: 11 }}
-                                  />
-                                  <Chip
-                                    size="small"
-                                    label={item.spot.appearances[0]?.workTitle ?? ''}
-                                    variant="outlined"
-                                    sx={{ height: 20, fontSize: 11 }}
-                                  />
-                                  {item.spot.appearances.length > 1 && (
-                                    <Typography variant="caption" color="text.secondary">
-                                      ほか{item.spot.appearances.length - 1}作品
+                                  <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700 }}>
+                                    {item.spot.name}
+                                  </Typography>
+                                  {item.distanceMeters !== null && (
+                                    <Typography
+                                      variant="caption"
+                                      color="primary"
+                                      sx={{ fontWeight: 700, flexShrink: 0 }}
+                                    >
+                                      {formatDistanceLabel(item.distanceMeters)}
                                     </Typography>
                                   )}
                                 </Stack>
-                                {item.spot.nearestStation && (
+                              }
+                              secondary={
+                                <Stack spacing={0.5} sx={{ mt: 0.25 }}>
                                   <Stack
                                     direction="row"
                                     spacing={0.5}
-                                    sx={{ alignItems: 'center' }}
+                                    useFlexGap
+                                    sx={{ flexWrap: 'wrap' }}
                                   >
-                                    <TrainIcon sx={{ fontSize: 14, color: 'text.secondary' }} />
-                                    <Typography variant="caption" color="text.secondary" noWrap>
-                                      {formatNearestStationSummary(item.spot.nearestStation)}
-                                    </Typography>
+                                    <Chip
+                                      size="small"
+                                      label={itemBadge.label}
+                                      color={itemBadge.color}
+                                      variant={itemBadge.variant}
+                                      title={itemBadge.ariaLabel}
+                                      sx={{ height: 20, fontSize: 11 }}
+                                    />
+                                    <Chip
+                                      size="small"
+                                      label={item.spot.appearances[0]?.workTitle ?? ''}
+                                      variant="outlined"
+                                      sx={{ height: 20, fontSize: 11 }}
+                                    />
+                                    {item.spot.appearances.length > 1 && (
+                                      <Typography variant="caption" color="text.secondary">
+                                        ほか{item.spot.appearances.length - 1}作品
+                                      </Typography>
+                                    )}
                                   </Stack>
-                                )}
-                                <Typography variant="caption" color="text.secondary" noWrap>
-                                  {item.spot.description}
-                                </Typography>
-                              </Stack>
-                            }
-                          />
-                        </ListItemButton>
-                        <Divider />
-                      </Box>
-                    ))}
+                                  {item.spot.nearestStation && (
+                                    <Stack
+                                      direction="row"
+                                      spacing={0.5}
+                                      sx={{ alignItems: 'center' }}
+                                    >
+                                      <TrainIcon sx={{ fontSize: 14, color: 'text.secondary' }} />
+                                      <Typography variant="caption" color="text.secondary" noWrap>
+                                        {formatNearestStationSummary(item.spot.nearestStation)}
+                                      </Typography>
+                                    </Stack>
+                                  )}
+                                  <Typography variant="caption" color="text.secondary" noWrap>
+                                    {item.spot.description}
+                                  </Typography>
+                                </Stack>
+                              }
+                            />
+                          </ListItemButton>
+                          <Divider />
+                        </Box>
+                      );
+                    })}
                   </List>
 
                   {/* 大量ヒット時も段階描画で DOM 数を抑えスマホでのスクロールを軽快に保つ */}

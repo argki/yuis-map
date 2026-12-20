@@ -1,0 +1,90 @@
+設計領域: 営業状態スキーマ刷新・リアルタイム営業時間色分け・本人出演フィルタ・最近接スポット遷移設計
+作成日: "2026-12-20"
+参照した調査資料:
+  - docs/research/opening-hours-yui-filter-and-nearest-spot.yml
+参照した既存設計:
+  - docs/design/data-model-yaml.yml
+  - docs/design/ui-status-improvements.yml
+
+1_営業状態スキーマ刷新およびリアルタイム営業時間色分け設計:
+  存続ステータス定義（src/shared/schema/spot-schema.ts）:
+    新ENUM: "['営業中', '閉業', '休業中', '解体・現存せず', '常設施設・屋外', '不明']"
+    移行ルール:
+      - "旧 '開店中' → '営業中'（店舗・施設として存続している状態）"
+      - "旧 '閉店' → '閉業'（永久に営業終了・撤退した状態。「本日の営業時間終了」との混同を完全排除）"
+  営業時間スキーマ追加:
+    SpotRecord追加フィールド:
+      営業時間:
+        型: "{ OSM形式: string | null, 表示テキスト: string } | null（デフォルト: null）"
+        役割: >-
+          `OSM形式` は標準 `opening_hours`（v3.14.0+）で評価する文字列、
+          `表示テキスト` はチップおよび詳細に表示する簡潔な日本語営業時間（例: '11:00〜21:00'）。
+  リアルタイム判定ロジック（src/shared/utils/opening-hours.ts）:
+    ライブラリ: "opening_hours（^3.14.0、TypeScript型定義同梱）"
+    チップ表示仕様（ラベル＋色分けルール）:
+      営業中_営業時間データあり_現在営業中:
+        ラベル: "営業時間テキスト（例: '11:00〜21:00'）"
+        色: "success（緑・filled）"
+        ariaラベル: "現在営業中（<営業時間>）"
+      営業中_営業時間データあり_現在営業時間外:
+        ラベル: "営業時間テキスト（例: '11:00〜21:00'）"
+        色: "default（グレー・filled。永久終了の赤と明確に区別）"
+        ariaラベル: "現在は営業時間外（<営業時間>）"
+      営業中_営業時間未登録:
+        ラベル: "営業中（時間未登録）"
+        色: "success（緑・outlined）"
+      常設施設_屋外:
+        ラベル: "常設施設・屋外"
+        色: "primary（青・filled）"
+      休業中:
+        ラベル: "休業中"
+        色: "warning（オレンジ・filled）"
+      閉業_解体:
+        ラベル: "'閉業' / '解体・現存せず'"
+        色: "error（赤・filled）"
+      不明:
+        ラベル: "営業状況不明"
+        色: "default（outlined）"
+  営業時間データ収集パイプライン:
+    再利用スクリプト: "scripts/enrich-opening-hours.ts（npm run data:enrich-hours / scripts/catalog.yml 登録）"
+    処理内容: >-
+      `営業状態.ステータス === '営業中'` かつ営業時間未登録のスポットに対し、
+      OSM Map API v0.6 の近接照合から `tags.opening_hours` を抽出・日本語整形し、
+      `data/overrides/spot-overrides.yml` へ非破壊・冪等に保存する。
+      併せて調査済みの主要キュレーション店舗の営業時間も原本YAMLへ明示登録する。
+
+2_本人出演シーン判定およびデフォルト非表示フィルタ設計:
+  スキーマ拡張:
+    SpotRecord追加フィールド: "本人登場: boolean（デフォルト: true）"
+    SpotOverrideEntry追加フィールド: "本人登場?: boolean"
+    CompiledSpot追加フィールド: "yuiAppeared: boolean"
+  自動判定ルール（scripts/lib/yui-appearance-classifier.ts）:
+    1_curated_media由来: "原則 true（明示的に他キャラ専用と指定したスポットのみ false）"
+    2_loca_ash役名一致: >-
+      全33作品の新垣結衣さん役名辞書と `シーン概要` を照合。
+      ただし「<役名>について話」「<役名>のことを話」「<役名>の話」など話題のみの登場パターンは除外（false）。
+    3_主要拠点辞書一致: >-
+      主人公が繰り返し登場する主要拠点（翔陽大学附属北部病院・古美門家・鮫島桜川法律事務所・
+      サンドグラス・帝都テレビ・天道道場・中五島中学校・櫻木高等学校・両家顔合わせホテル・金桜園・
+      クローバー産婦人科クリニック・伊勢山皇大神宮 等）は人物名省略でも true と判定。
+    4_上記以外: "他キャラ専用シーン・大河紀行コーナー等として false に分類。"
+  UIフィルタ仕様:
+    FilterState追加フィールド: "includeNonYuiSpots: boolean（デフォルト: false ＝ 本人未出演スポットは初期非表示）"
+    クイックチップ（SearchOverlay.tsx）: >-
+      「本人出演以外も含む」トグルチップ（または詳細フィルタ内スイッチ）を配置し、
+      初期状態では本人出演・訪問スポットのみをスッキリ表示、ワンタップで作品関連全件へ切り替え可能にする。
+    詳細フィルタ（FilterPanel.tsx）: >-
+      「本人出演シーン以外（作品関連のみ）も含める」スイッチを追加し、現在対象件数を確認できるようにする。
+
+3_スポット詳細からの最近接スポット遷移リンク設計:
+  算出ロジック（src/features/spot-detail/nearestSpot.ts）:
+    関数: "findNearestOtherSpot(currentSpot: CompiledSpot, candidates: readonly FilteredSpotItem[]): { spot: CompiledSpot; distanceMeters: number } | null"
+    仕様: >-
+      現在のフィルタ条件に一致している `filteredItems` から `currentSpot.id` 自身を除き、
+      `calculateDistanceMeters` で最短距離の1スポットを返す（フィルタ条件を尊重）。
+  UI配置（SpotBottomSheet.tsx）:
+    位置: "スポット詳細の外部マップ連携ボタン直下（またはスポット概要と登場作品の間の視認しやすい位置）"
+    表示内容: >-
+      「一番近いスポットへ移動」セクションに、最近接スポットの名称・距離（例: 約180m）・
+      営業時間/状態チップ・代表作品名を表示するタップ可能カード（ListItemButton / Paper）を配置し、
+      タップ時に `onSelectSpot(nearest.spot.id)` で即座にカメラ移動＋詳細遷移する。

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   countActiveFilterGroups,
   createInitialFilterState,
+  DEFAULT_CAR_ACCESS_DISTANCE_METERS,
   type FilteredSpotItem,
   type FilterState,
   filterAndRankSpots,
@@ -316,16 +317,28 @@ export function App() {
         onToggleClosedOnly={() =>
           setFilter((prev) => {
             const isActive =
-              prev.selectedStatuses.length === 3 &&
-              prev.selectedStatuses.includes('閉店') &&
+              prev.selectedStatuses.length === 2 &&
               prev.selectedStatuses.includes('閉業') &&
               prev.selectedStatuses.includes('解体・現存せず');
             return {
               ...prev,
               onlyVisitable: false,
-              selectedStatuses: isActive ? [] : ['閉店', '閉業', '解体・現存せず'],
+              selectedStatuses: isActive ? [] : ['閉業', '解体・現存せず'],
             };
           })
+        }
+        onToggleCarOnly={() =>
+          setFilter((prev) => ({
+            ...prev,
+            minStationDistanceMeters:
+              prev.minStationDistanceMeters !== null ? null : DEFAULT_CAR_ACCESS_DISTANCE_METERS,
+          }))
+        }
+        onToggleIncludeNonYui={() =>
+          setFilter((prev) => ({
+            ...prev,
+            includeNonYuiSpots: !prev.includeNonYuiSpots,
+          }))
         }
         onOpenFilterSheet={() => setSheetMode('filter')}
         onPlaceProviderChange={handlePlaceProviderChange}

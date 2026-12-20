@@ -133,10 +133,7 @@ export function SpotMapView({
           name: spot.name,
           status: spot.status,
           category: spot.category,
-          isClosed:
-            spot.status === '閉店' || spot.status === '閉業' || spot.status === '解体・現存せず'
-              ? 1
-              : 0,
+          isClosed: spot.status === '閉業' || spot.status === '解体・現存せず' ? 1 : 0,
           isSelected: spot.id === selectedSpotId ? 1 : 0,
         },
         geometry: {

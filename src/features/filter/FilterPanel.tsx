@@ -19,7 +19,7 @@ import {
   getBusinessStatusLabel,
 } from '../../shared/schema/spot-schema.js';
 import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
-import { type FilterState, RADIUS_PRESET_METERS } from './filterSpots.js';
+import { CAR_ACCESS_PRESETS, type FilterState, RADIUS_PRESET_METERS } from './filterSpots.js';
 
 interface FilterPanelProps {
   readonly filter: FilterState;
@@ -79,7 +79,7 @@ export function FilterPanel({
       {/* 1. 出演作品タイトル複数選択 */}
       <Box>
         <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 700 }}>
-          出演作品（ドラマ・映画・SP等）
+          出演作品・媒体（ドラマ・映画・TV・雑誌等）
         </Typography>
         <Autocomplete
           multiple
@@ -99,7 +99,7 @@ export function FilterPanel({
           renderInput={(params) => (
             <TextField
               {...params}
-              placeholder="作品名や略称（例: 逃げ恥、コード・ブルー）で絞り込み"
+              placeholder="作品名・番組名・雑誌名（例: 逃げ恥、旅色、ぴったんこ）で絞り込み"
             />
           )}
         />
@@ -160,18 +160,18 @@ export function FilterPanel({
 
       <Divider />
 
-      {/* 3. 営業状態フィルタ（開店中・閉店・閉業・解体・常設施設等） */}
+      {/* 3. 存続・営業状況フィルタ（営業中・閉業・解体・常設施設等） */}
       <Box>
         <Stack
           direction="row"
           sx={{ justifyContent: 'space-between', alignItems: 'center', mb: 1 }}
         >
           <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-            営業状態（開店中・閉店・閉業など）
+            存続・営業状況（営業中・閉業など）
           </Typography>
           <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
             <Typography variant="caption" color="text.secondary">
-              閉店・解体を除く
+              閉業・解体を除く
             </Typography>
             <Switch
               size="small"
@@ -198,6 +198,67 @@ export function FilterPanel({
                 color={active ? 'primary' : 'default'}
                 variant={active ? 'filled' : 'outlined'}
                 onClick={() => toggleStatus(status)}
+              />
+            );
+          })}
+        </Stack>
+      </Box>
+
+      <Divider />
+
+      {/* 3.2. 本人出演シーン以外の表示切替（デフォルトは本人登場・訪問スポットのみ表示） */}
+      <Box>
+        <Stack
+          direction="row"
+          sx={{ justifyContent: 'space-between', alignItems: 'center', gap: 1 }}
+        >
+          <Box>
+            <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+              本人出演シーン以外も含める
+            </Typography>
+            <Typography variant="caption" color="text.secondary">
+              初期状態では新垣結衣さん本人の出演・訪問スポットのみ表示します。
+            </Typography>
+          </Box>
+          <Switch
+            size="small"
+            checked={filter.includeNonYuiSpots}
+            onChange={(_event, checked) => {
+              onUpdateFilter((prev) => ({
+                ...prev,
+                includeNonYuiSpots: checked,
+              }));
+            }}
+          />
+        </Stack>
+      </Box>
+
+      <Divider />
+
+      {/* 3.5. 車アクセス向けフィルタ（最寄り駅から遠い・駅なしスポットの絞り込み） */}
+      <Box>
+        <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 700 }}>
+          アクセス（車向け・駅から遠いスポット）
+        </Typography>
+        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
+          ドライブ時に「車だからこそ行ける場所」を探しやすく絞り込みます。
+        </Typography>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+          {CAR_ACCESS_PRESETS.map((preset) => {
+            const active = filter.minStationDistanceMeters === preset.value;
+            return (
+              <Chip
+                key={preset.label}
+                size="small"
+                label={preset.label}
+                color={active ? 'primary' : 'default'}
+                variant={active ? 'filled' : 'outlined'}
+                onClick={() => {
+                  onUpdateFilter((prev) => ({
+                    ...prev,
+                    minStationDistanceMeters: preset.value,
+                  }));
+                }}
               />
             );
           })}
