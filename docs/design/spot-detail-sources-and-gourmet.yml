@@ -15,7 +15,7 @@
   飲食・訪問メモ専用セクションの新設:
     表示位置: 「登場作品」セクションと「データ出典」セクションの間（`spot.gourmetMemo` が存在しメニューまたはエピソードが1件以上ある場合のみ表示）
     セクション構成:
-      見出し: "メニュー・お店エピソード"（RestaurantIcon 付き subtitle2）
+      見出し: "メニュー・お店エピソード（RestaurantIcon 付き subtitle2）"
       メニュー一覧表示:
         - サブ見出し「食べた可能性のあるメニュー」
         - 各メニューを視認しやすいブロック（メニュー名太字＋補足キャプション：番組実食・劇中登場・おめざ紹介・口コミ等の確度・文脈を明示）で一覧表示する。
@@ -75,13 +75,14 @@
       data/overrides/spot-overrides.yml に 飲食メモ および 出典追加（検証済み HTTP 200 URL）を記載し、
       data:import 再実行時にも非破壊で維持されるようにする。
   カテゴリ誤分類17件および営業状態最新化:
-    - 非飲食店17件のカテゴリを「商業施設」または「その他」へ spot-overrides.yml で修正する。
-    - 酔の助神保町本店（解体・現存せず）、Kahemi Cafe（閉業）、LA・PLACE（休業中・建替中）、
+    - "非飲食店17件のカテゴリを「商業施設」または「その他」へ spot-overrides.yml で修正する。"
+    - >-
+      酔の助神保町本店（解体・現存せず）、Kahemi Cafe（閉業）、LA・PLACE（休業中・建替中）、
       珈琲大使館虎の門店（移転メモ）、第八蛸華丸原宿表参道店（現・笑たこメモ）、
       中国飯店市ヶ谷店・保田食堂 萬壽山（営業中へ適正化）、居酒屋にいがた（本人登場: false）を更新する。
   再構築・検証フロー:
-    - npm run data:import -> npm run data:enrich-stations -> npm run data:validate -> npm run data:build
-    - 既存・新規単体テスト（Vitest）・型チェック（tsc）・Biomeフォーマット/リントを実行し全件パスを確認する。
+    - "npm run data:import -> npm run data:enrich-stations -> npm run data:validate -> npm run data:build"
+    - "既存・新規単体テスト（Vitest）・型チェック（tsc）・Biomeフォーマット/リントを実行し全件パスを確認する。"
 
 4_カテゴリフィルタ設計（検索・詳細フィルタ・スポット詳細連携）:
   フィルタ状態拡張（src/features/filter/filterSpots.ts）:
