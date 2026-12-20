@@ -1,13 +1,14 @@
 import type { Feature, FeatureCollection, Point, Polygon } from 'geojson';
 import { type GeoJSONSource, setWorkerUrl } from 'maplibre-gl';
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import MapView, {
   AttributionControl,
   Layer,
   type MapLayerMouseEvent,
   type MapRef,
   Source,
+  type ViewStateChangeEvent,
 } from 'react-map-gl/maplibre';
 import type { CompiledSpot } from '../../shared/types/spot-index.js';
 import type { SpatialOrigin } from '../filter/filterSpots.js';
@@ -25,6 +26,15 @@ export interface MapCameraTarget {
   readonly timestamp: number;
 }
 
+/**
+ * 親コンポーネントから地図の方位（bearing）を再レンダリングなしで制御するためのハンドル。
+ */
+export interface SpotMapControl {
+  readonly resetNorth: (durationMs?: number) => void;
+  readonly setHeadingBearing: (bearing: number) => void;
+  readonly getBearing: () => number;
+}
+
 interface SpotMapViewProps {
   readonly spots: readonly CompiledSpot[];
   readonly selectedSpotId: string | null;
@@ -32,6 +42,9 @@ interface SpotMapViewProps {
   readonly radiusMeters: number | null;
   readonly cameraTarget: MapCameraTarget | null;
   readonly showGeoapifyAttribution: boolean;
+  readonly controlRef?: RefObject<SpotMapControl | null>;
+  readonly onBearingChange?: (bearing: number) => void;
+  readonly onUserRotateStart?: () => void;
   readonly onSelectSpot: (spotId: string) => void;
   readonly onSelectClusterLeaves: (spotIds: readonly string[]) => void;
   readonly onClearSelection: () => void;
@@ -81,6 +94,9 @@ export function SpotMapView({
   radiusMeters,
   cameraTarget,
   showGeoapifyAttribution,
+  controlRef,
+  onBearingChange,
+  onUserRotateStart,
   onSelectSpot,
   onSelectClusterLeaves,
   onClearSelection,
@@ -89,6 +105,25 @@ export function SpotMapView({
   const [loadedStyle, setLoadedStyle] = useState<LoadedMapStyle | null>(null);
   // URL 直リンク等で地図初期化前に cameraTarget がセットされた場合でも、ロード完了直後に確実へ追従するためのフラグ
   const [isMapLoaded, setIsMapLoaded] = useState(false);
+
+  // 親コンポーネントへ北上リセット・コンパス方位適用メソッドを公開する（毎フレームの React 再描画を回避）
+  useEffect(() => {
+    if (!controlRef) {
+      return;
+    }
+    controlRef.current = {
+      resetNorth: (durationMs = 400) => {
+        mapRef.current?.getMap().resetNorth({ duration: durationMs });
+      },
+      setHeadingBearing: (bearing: number) => {
+        mapRef.current?.getMap().setBearing(bearing);
+      },
+      getBearing: () => mapRef.current?.getMap().getBearing() ?? 0,
+    };
+    return () => {
+      controlRef.current = null;
+    };
+  }, [controlRef]);
 
   // 初回マウント時に OpenFreeMap スタイルを非同期取得し日本語ラベル優先化を適用する（確定後に1回だけ Map を初期化）
   useEffect(() => {
@@ -258,6 +293,23 @@ export function SpotMapView({
     [onClearSelection, onSelectClusterLeaves, onSelectSpot],
   );
 
+  const handleRotateStart = useCallback(
+    (event: ViewStateChangeEvent) => {
+      // originalEvent が存在する場合のみユーザーの手動2本指回転とみなしてコンパス追従を解除する
+      if (event.originalEvent) {
+        onUserRotateStart?.();
+      }
+    },
+    [onUserRotateStart],
+  );
+
+  const handleRotate = useCallback(
+    (event: ViewStateChangeEvent) => {
+      onBearingChange?.(event.viewState.bearing);
+    },
+    [onBearingChange],
+  );
+
   const customAttribution = showGeoapifyAttribution
     ? 'Powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a> | 駅データ: <a href="https://express.heartrails.com/" target="_blank" rel="noopener noreferrer">HeartRails Express</a> | データ出典: <a href="https://loca.ash.jp/" target="_blank" rel="noopener noreferrer">全国ロケ地ガイド</a>'
     : '駅データ: <a href="https://express.heartrails.com/" target="_blank" rel="noopener noreferrer">HeartRails Express</a> | データ出典: <a href="https://loca.ash.jp/" target="_blank" rel="noopener noreferrer">全国ロケ地ガイド</a>';
@@ -283,6 +335,9 @@ export function SpotMapView({
       attributionControl={false}
       interactiveLayerIds={[CLUSTER_CIRCLE_LAYER_ID, UNCLUSTERED_POINT_LAYER_ID]}
       onLoad={() => setIsMapLoaded(true)}
+      onRotateStart={handleRotateStart}
+      onRotate={handleRotate}
+      onRotateEnd={handleRotate}
       onClick={handleMapClick}
     >
       {/* 地図の必須帰属表記（OSM / OpenFreeMap / Geoapify / 全国ロケ地ガイド） */}

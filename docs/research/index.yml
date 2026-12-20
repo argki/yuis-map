@@ -78,3 +78,8 @@
     概要: 星野源さん（ラジオ・番組・差し入れ）および交友関係・共演者（比嘉愛未さん等）発信源のスポット追加調査・URL実在検証・座標確認結果
     参照するタイミング:
       - 星野源さんや共演者・交友関係発信のゆかりスポット原本を追加・保守するとき
+
+  - ファイルパス: docs/research/compass-and-heading-control.yml
+    概要: iOS Safari の DeviceOrientationEvent.requestPermission / webkitCompassHeading、Android 方位換算、および MapLibre GL JS の bearing 回転制御・平滑化仕様の技術調査結果
+    参照するタイミング:
+      - 地図のコンパスボタン・北上リセット・スマホ方向基準（ヘディングアップ）追従を設計・実装・保守するとき

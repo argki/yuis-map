@@ -1,4 +1,5 @@
 import MyLocationIcon from '@mui/icons-material/MyLocation';
+import NavigationIcon from '@mui/icons-material/Navigation';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import { Alert, Box, CircularProgress, Fab, Snackbar, Stack, Tooltip } from '@mui/material';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -11,7 +12,22 @@ import {
   type FilterState,
   filterAndRankSpots,
 } from './features/filter/filterSpots.js';
-import { type MapCameraTarget, SpotMapView } from './features/map/SpotMapView.js';
+import {
+  type CompassMode,
+  type DeviceOrientationLike,
+  extractCompassHeading,
+  getCompassButtonLabel,
+  getCurrentScreenOrientationAngle,
+  getNextCompassAction,
+  isRotatedFromNorth,
+  requestDeviceOrientationPermission,
+  smoothHeadingDegrees,
+} from './features/map/compassHeading.js';
+import {
+  type MapCameraTarget,
+  type SpotMapControl,
+  SpotMapView,
+} from './features/map/SpotMapView.js';
 import {
   createPlaceSearchProvider,
   type PlaceProviderKind,
@@ -42,12 +58,19 @@ export function App() {
   const [sheetMode, setSheetMode] = useState<SheetMode>('closed');
   const [cameraTarget, setCameraTarget] = useState<MapCameraTarget | null>(null);
   const [isLocating, setIsLocating] = useState(false);
+  const [compassMode, setCompassMode] = useState<CompassMode>('north-up');
+  const [isMapRotated, setIsMapRotated] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState<string | null>(null);
   const [usedGeoapify, setUsedGeoapify] = useState(() =>
     Boolean(import.meta.env.VITE_GEOAPIFY_API_KEY?.trim()),
   );
   // 初回の URL クエリ（?spot=<id>）適用が完了したかを保持し、ロード完了前の誤った URL 消去を防ぐ
   const hasAppliedInitialUrlSpotRef = useRef(false);
+  const mapControlRef = useRef<SpotMapControl | null>(null);
+  // コンパス針の回転角は毎フレーム変わるため React state ではなく DOM style へ直接反映する
+  const compassNeedleRef = useRef<HTMLSpanElement | null>(null);
+  const currentBearingRef = useRef(0);
+  const smoothedHeadingRef = useRef<number | null>(null);
 
   // 場所検索プロバイダ（Geoapify 優先 + 429/未設定時 国土地理院フォールバック）を 1 インスタンス保持する
   const placeSearchProvider = useMemo(
@@ -344,6 +367,116 @@ export function App() {
     setSnackbarMessage('フィルタ条件をリセットしました。');
   }, []);
 
+  // 地図の回転イベントを受け取り、コンパス針を滑らかに同期する（しきい値跨ぎ時のみ state 更新）
+  const handleMapBearingChange = useCallback((bearing: number) => {
+    currentBearingRef.current = bearing;
+    if (compassNeedleRef.current) {
+      compassNeedleRef.current.style.transform = `rotate(${-bearing}deg)`;
+    }
+    const rotated = isRotatedFromNorth(bearing);
+    setIsMapRotated((prev) => (prev === rotated ? prev : rotated));
+  }, []);
+
+  // ユーザーが2本指で手動回転を始めたらスマホ方向追従を自動解除する
+  const handleUserRotateStart = useCallback(() => {
+    setCompassMode((prev) => {
+      if (prev === 'heading-up') {
+        smoothedHeadingRef.current = null;
+        return 'north-up';
+      }
+      return prev;
+    });
+  }, []);
+
+  // スマホ方向基準（heading-up）有効中は端末の方位センサーを購読して地図 bearing を追従させる
+  useEffect(() => {
+    if (compassMode !== 'heading-up' || typeof window === 'undefined') {
+      return;
+    }
+
+    let hasReceivedHeading = false;
+    let prefersAbsoluteEvent = false;
+
+    const applyOrientation = (event: DeviceOrientationEvent, fromAbsoluteEvent: boolean) => {
+      if (fromAbsoluteEvent) {
+        prefersAbsoluteEvent = true;
+      } else if (prefersAbsoluteEvent) {
+        return;
+      }
+
+      const orientationLike: DeviceOrientationLike = {
+        webkitCompassHeading: (event as DeviceOrientationEvent & { webkitCompassHeading?: number })
+          .webkitCompassHeading,
+        alpha: event.alpha,
+        absolute: fromAbsoluteEvent ? true : event.absolute,
+      };
+      const rawHeading = extractCompassHeading(orientationLike, getCurrentScreenOrientationAngle());
+      if (rawHeading === null) {
+        return;
+      }
+
+      hasReceivedHeading = true;
+      const smoothed = smoothHeadingDegrees(smoothedHeadingRef.current, rawHeading);
+      smoothedHeadingRef.current = smoothed;
+      mapControlRef.current?.setHeadingBearing(smoothed);
+    };
+
+    const handleAbsoluteOrientation = (event: Event) => {
+      applyOrientation(event as DeviceOrientationEvent, true);
+    };
+    const handleStandardOrientation = (event: DeviceOrientationEvent) => {
+      applyOrientation(event, false);
+    };
+
+    window.addEventListener('deviceorientationabsolute', handleAbsoluteOrientation);
+    window.addEventListener('deviceorientation', handleStandardOrientation);
+
+    // PC 等でイベントが発火しない／有効値が得られない場合は 2.5 秒で自動解除して案内する
+    const fallbackTimer = window.setTimeout(() => {
+      if (!hasReceivedHeading) {
+        smoothedHeadingRef.current = null;
+        setCompassMode('north-up');
+        setSnackbarMessage('お使いの端末・ブラウザではコンパス方位を取得できませんでした。');
+      }
+    }, 2500);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener('deviceorientationabsolute', handleAbsoluteOrientation);
+      window.removeEventListener('deviceorientation', handleStandardOrientation);
+    };
+  }, [compassMode]);
+
+  // コンパスボタン押下: 回転中または追従中は北上リセット、北上固定中はスマホ方向基準へ切替
+  const handleCompassButtonClick = useCallback(() => {
+    const action = getNextCompassAction(compassMode, currentBearingRef.current);
+    if (action === 'reset-north') {
+      smoothedHeadingRef.current = null;
+      setCompassMode('north-up');
+      mapControlRef.current?.resetNorth(400);
+      return;
+    }
+
+    // iOS 13+ Safari の制約に従い、ボタンクリックハンドラから直接権限を要求する
+    void requestDeviceOrientationPermission().then((permission) => {
+      if (permission === 'unsupported') {
+        setSnackbarMessage('お使いの端末・ブラウザではコンパス方位の取得に対応していません。');
+        return;
+      }
+      if (permission === 'denied') {
+        setSnackbarMessage(
+          '方位センサーの利用が許可されませんでした。ブラウザの設定をご確認ください。',
+        );
+        return;
+      }
+      smoothedHeadingRef.current = null;
+      setCompassMode('heading-up');
+      setSnackbarMessage('スマホの方向基準に切り替えました。');
+    });
+  }, [compassMode]);
+
+  const compassButtonLabel = getCompassButtonLabel(compassMode, isMapRotated);
+
   const handlePlaceProviderChange = useCallback(
     (provider: PlaceProviderKind, notice: string | null) => {
       if (provider === 'geoapify') {
@@ -366,6 +499,9 @@ export function App() {
         radiusMeters={filter.radiusMeters}
         cameraTarget={cameraTarget}
         showGeoapifyAttribution={usedGeoapify}
+        controlRef={mapControlRef}
+        onBearingChange={handleMapBearingChange}
+        onUserRotateStart={handleUserRotateStart}
         onSelectSpot={handleSelectSpot}
         onSelectClusterLeaves={handleSelectClusterLeaves}
         onClearSelection={() => {
@@ -475,13 +611,14 @@ export function App() {
         onPlaceProviderChange={handlePlaceProviderChange}
       />
 
-      {/* 右下フローティング操作ボタン群（現在地・条件リセット） */}
+      {/* 右下フローティング操作ボタン群（条件リセット・コンパス方位切替・現在地） */}
       <Stack
         spacing={1.25}
         sx={{
           position: 'fixed',
           right: 16,
           bottom: 'calc(env(safe-area-inset-bottom, 0px) + 84px)',
+          alignItems: 'center',
           zIndex: 1040,
         }}
       >
@@ -497,6 +634,38 @@ export function App() {
             </Fab>
           </Tooltip>
         )}
+        <Tooltip title={compassButtonLabel} placement="left">
+          <Fab
+            size="small"
+            color={compassMode === 'heading-up' ? 'primary' : 'default'}
+            aria-label={compassButtonLabel}
+            aria-pressed={compassMode === 'heading-up'}
+            onClick={handleCompassButtonClick}
+          >
+            <Box
+              component="span"
+              ref={compassNeedleRef}
+              sx={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                willChange: 'transform',
+              }}
+            >
+              <NavigationIcon
+                fontSize="small"
+                sx={{
+                  color:
+                    compassMode === 'heading-up'
+                      ? 'inherit'
+                      : isMapRotated
+                        ? 'error.main'
+                        : 'text.secondary',
+                }}
+              />
+            </Box>
+          </Fab>
+        </Tooltip>
         <Tooltip title="現在地周辺のスポットを表示" placement="left">
           <Fab
             size="medium"

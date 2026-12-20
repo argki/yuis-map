@@ -1,0 +1,45 @@
+調査テーマ: 地図の方位リセット（北上戻し）およびスマホ方向基準（ヘディングアップ）切替の技術調査
+調査日: "2026-12-20"
+課題と要件:
+  現状課題: >-
+    MapLibre GL JS はデフォルトで `touchZoomRotate` が有効なため、iPhone 等のタッチ端末で
+    2本指ピンチズーム操作を行った際に地図の方角（bearing）が回転することがある。
+    現在 UI 上に北を上（bearing=0）へ戻す手段がなく、スマホの向きに合わせた表示切替も未実装。
+  ユーザー要望: >-
+    方角が変わった際にワンタップで北を上へ戻せるボタンを追加し、
+    さらに北上固定状態からタップすることで現在のスマホの方向基準（ヘディングアップ）へ切り替えられる
+    Google マップに近い使い勝手を実現する。
+
+技術調査結果:
+  MapLibre_GL_JS_v6の回転制御API:
+    bearing仕様: "北を 0° とし時計回り（東=90°, 南=180°, 西=270°）でカメラの向きを表す。"
+    北リセット: "`map.resetNorth({ duration: 400 })` または `map.easeTo({ bearing: 0, duration: 400 })` で滑らかに北上へ戻せる。"
+    回転検知イベント:
+      - "`rotatestart`: 回転開始時に発火。`event.originalEvent` の有無でユーザー手動回転とプログラム回転を判別可能。"
+      - "`rotate`: 回転中に連続発火。`map.getBearing()` を取得できる。"
+      - "`rotateend`: 回転完了時に発火。"
+    コンパス針の回転角: >-
+      地図の `bearing` が +90°（東が上）のとき、北は画面左（-90°）にあるため、
+      真上を北とするアイコンには `rotate(${-bearing}deg)` を適用する。
+
+  iOS_Safariおよび各ブラウザの方位センサーAPI:
+    iOS_13以降Safariの権限要求:
+      API: "`DeviceOrientationEvent.requestPermission()`"
+      制約: >-
+        必ずユーザー操作（ボタンの click / tap イベントハンドラ）内から直接呼び出す必要がある。
+        HTTPS（または localhost）のセキュアコンテキスト必須（GitHub Pages は HTTPS 対応済み）。
+    iOS方位プロパティ:
+      API: "`event.webkitCompassHeading`"
+      仕様: "磁北を 0° とした時計回り 0〜360° の方位角を返す。標準 `event.alpha` は iOS では相対角のため使用しない。"
+    Android_Chrome等の方位プロパティ:
+      API: "`deviceorientationabsolute` イベント（または `event.absolute === true` の `deviceorientation`）の `event.alpha`"
+      換算式: "`(360 - event.alpha) % 360` で北基準の時計回り方位角へ変換する。"
+    画面回転角の補正:
+      API: "`screen.orientation?.angle ?? 0`"
+      補正: "横画面等でも画面上部が端末の向く方向と一致するよう `screenAngle` を加算し `[0, 360)` へ正規化する。"
+    非対応端末およびセンサー未発火時の配慮: >-
+      PC ブラウザや一部端末では `DeviceOrientationEvent` が存在してもイベントが発火しない、または `alpha: null` のみ返す場合がある。
+      一定時間（2.5秒程度）有効な方位値を受信できない場合は自動解除し、Snackbar で非対応の旨を案内する。
+    ジッター対策: >-
+      電子コンパスは毎フレーム微振動するため、`359° ↔ 0°` 境界をまたぐ最短角差分計算と
+      指数移動平均（ローパスフィルタ）による平滑化、微小変化のデッドバンド処理が必要。

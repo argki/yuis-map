@@ -1,0 +1,62 @@
+設計領域: 地図コンパスボタン（北上リセットおよびスマホ方向基準ヘディングアップ切替）設計
+作成日: "2026-12-20"
+参照した調査資料:
+  - docs/research/compass-and-heading-control.yml
+参照した既存設計:
+  - docs/design/map-and-performance.yml
+  - docs/design/ui-ux-and-search.yml
+
+状態遷移とインタラクション設計:
+  モード定義（CompassMode）:
+    - "north-up: 北を上固定（初期状態・bearing = 0）"
+    - "heading-up: スマホの方向基準（端末コンパスに合わせて地図 bearing をリアルタイム追従）"
+  単一ボタンのタップ動作（Googleマップ風の直感操作）:
+    1_地図が回転しているとき（|bearing| >= 1.5°、手動回転中）: >-
+      タップすると `map.resetNorth({ duration: 400 })` で滑らかに北を上（0°）へ戻し `north-up` にする。
+    2_北を上固定のとき（mode === 'north-up' かつ |bearing| < 1.5°）: >-
+      タップすると `heading-up`（スマホの方向基準）へ切り替える。
+      iOS Safari ではタップハンドラ内から直接 `DeviceOrientationEvent.requestPermission()` を要求する。
+    3_スマホ方向基準のとき（mode === 'heading-up'）: >-
+      タップすると追従を終了し、北を上（0°）へ滑らかに戻して `north-up` へ切り替える。
+  手動2本指回転時の自動解除: >-
+    `heading-up` 中にユーザーが2本指で地図を回転開始した場合（`rotatestart` に `originalEvent` が存在）、
+    ユーザーの意図を優先して自動的に `heading-up` を解除し手動回転状態へ移行する。
+
+UI・視覚表現設計（MUI標準パーツ活用・カスタムCSS不使用）:
+  配置: >-
+    `App.tsx` 右下のフローティング操作ボタン群（`Stack` 内・現在地ボタンの直上）へ MUI `Fab`（size="small"）を配置する。
+    親指1本で片手操作しやすく、上部検索オーバーレイやボトムシートとも干渉しない。
+  アイコンおよび色表現:
+    使用アイコン: "MUI `@mui/icons-material/Navigation`（0°で真上＝北を指す矢印アイコン）"
+    北方向の同期回転: "アイコン要素へ `transform: rotate(${-bearing}deg)` を適用し、常に地図上の北方向を示す。"
+    状態別スタイル:
+      - "北上固定（bearing ≈ 0）: color='default'（落ち着いたグレー系）"
+      - "手動回転中（|bearing| >= 1.5°）: color='default'・アイコン色を error.main（赤）にして傾きを強調"
+      - "スマホ方向基準（heading-up）: color='primary'（青アクティブ）"
+  アクセシビリティ・ツールチップ:
+    - 手動回転中: 「北を上に向ける」
+    - 北上固定中: 「スマホの方向基準に切り替え」
+    - スマホ方向基準中: 「北を上固定に戻す（スマホ方向追従中）」
+
+パフォーマンス最適化設計:
+  React再レンダリング回避: >-
+    MapLibre の `rotate` イベントは回転中毎フレーム発火するため、コンパス針要素の `ref` へ直接
+    `style.transform` を書き込むことで React state 更新を発生させない。
+    React state として保持するのは `compassMode`（'north-up' | 'heading-up'）と
+    `isRotatedFromNorth`（boolean、しきい値 1.5° 跨ぎ時のみ更新）の2値に限定する。
+  方位センサー平滑化: >-
+    `src/features/map/compassHeading.ts` に純粋関数（角度正規化・最短角差分・指数移動平均・
+    イベントからの磁北抽出・次アクション判定）を分離し、0.5° 未満の微振動を抑制しながら
+    `map.jumpTo({ bearing })` / `map.setBearing()` で追従させる。
+  センサー非対応・権限拒否フォールバック: >-
+    権限拒否時は Snackbar で設定確認を案内する。
+    `heading-up` 開始後 2.5 秒以内に有効な方位値が得られない場合は自動で `north-up` へ戻し、
+    Snackbar で「お使いの端末・ブラウザではコンパス方位を取得できませんでした。」と案内する。
+
+ファイル構成とテスト設計:
+  新規ファイル:
+    - "src/features/map/compassHeading.ts（方位角計算・イベント抽出・平滑化・状態遷移の純粋関数群）"
+    - "tests/features/compass-heading.test.ts（iOS/Android 方位抽出、0°/360° 境界平滑化、次アクション判定の単体テスト）"
+  既存更新ファイル:
+    - "src/features/map/SpotMapView.tsx（回転イベント購読、北リセット・コンパス bearing 適用、`SpotMapHandle` / prop 連携）"
+    - "src/App.tsx（コンパス状態管理、DeviceOrientation 権限要求・リスナー制御、右下コンパス FAB 配置）"
