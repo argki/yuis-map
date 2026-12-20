@@ -95,7 +95,8 @@ export function SpotBottomSheet({
   const visibleListCount =
     paginationState.scopeKey === listScopeKey ? paginationState.count : LIST_PAGE_SIZE;
 
-  const showAppleMapsButton = isAppleMobileDevice();
+  const isIosDevice = isAppleMobileDevice();
+  const showAppleMapsButton = isIosDevice;
   const isOpen = mode !== 'closed';
   const activeListItems = mode === 'cluster' ? clusterItems : filteredItems;
   const visibleItems = activeListItems.slice(0, visibleListCount);
@@ -108,9 +109,14 @@ export function SpotBottomSheet({
     const { spot, distanceMeters } = item;
     const hoursBadge = resolveSpotHoursBadge(spot);
     const nearestOther = findNearestOtherSpot(spot, filteredItems);
-    const googleMapsLink = buildGoogleMapsSpotLink(spot);
-    const googleDirectionsUrl = buildGoogleMapsDirectionsUrl(spot.lat, spot.lng);
+    const googleMapsLink = buildGoogleMapsSpotLink(spot, { isIos: isIosDevice });
+    const googleDirectionsUrl = buildGoogleMapsDirectionsUrl(spot.lat, spot.lng, {
+      isIos: isIosDevice,
+    });
     const appleMapsUrl = buildAppleMapsUrl(spot.lat, spot.lng, spot.name);
+    const googleLinkProps = googleMapsLink.opensDirectlyInApp
+      ? {}
+      : { target: '_blank' as const, rel: 'noopener noreferrer' };
 
     return (
       <Stack spacing={2} sx={{ pb: 2 }}>
@@ -199,8 +205,7 @@ export function SpotBottomSheet({
             <Button
               component="a"
               href={googleMapsLink.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...googleLinkProps}
               variant="contained"
               startIcon={<MapIcon />}
               sx={{ flex: '1 1 140px', whiteSpace: 'nowrap' }}
@@ -210,8 +215,7 @@ export function SpotBottomSheet({
             <Button
               component="a"
               href={googleDirectionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...googleLinkProps}
               variant="outlined"
               startIcon={<DirectionsIcon />}
               sx={{ flex: '1 1 120px', whiteSpace: 'nowrap' }}
@@ -222,8 +226,6 @@ export function SpotBottomSheet({
               <Button
                 component="a"
                 href={appleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
                 variant="outlined"
                 color="inherit"
                 startIcon={<LaunchIcon />}
@@ -233,11 +235,15 @@ export function SpotBottomSheet({
               </Button>
             )}
           </Stack>
-          <Box sx={{ mt: 0.75 }}>
+          <Stack
+            direction="row"
+            spacing={1.5}
+            useFlexGap
+            sx={{ mt: 0.75, flexWrap: 'wrap', alignItems: 'center' }}
+          >
             <Link
               href={googleMapsLink.fallbackUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...googleLinkProps}
               variant="caption"
               color="text.secondary"
               underline="hover"
@@ -246,7 +252,19 @@ export function SpotBottomSheet({
                 ? '場所がずれる場合は正確な座標ピンで開く'
                 : 'スポット名で Google マップ検索（営業時間・口コミ等）'}
             </Link>
-          </Box>
+            {googleMapsLink.opensDirectlyInApp && (
+              <Link
+                href={googleMapsLink.webUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="caption"
+                color="text.secondary"
+                underline="hover"
+              >
+                アプリ未導入時は Web 版で開く
+              </Link>
+            )}
+          </Stack>
         </Box>
 
         {/* 選択中スポットから一番近い別スポットへの 1 タップ遷移リンク */}

@@ -1,0 +1,61 @@
+調査領域: 港月堂の位置ズレ・出典URL誤り全件監査およびiPhone Googleマップ直接起動調査
+作成日: "2026-12-20"
+調査背景: >-
+  ユーザーより「港月堂の位置がGoogleマップ遷移先と大きくズレている」「出典の食べログリンクが別店舗になっている」
+  「iPhoneでGoogleマップを開く際にワンクッションWeb版を挟むのを解消したい」との報告を受けたため、
+  curated-media全165スポットの座標精度・全参照URL正当性・iOS Safariのディープリンク挙動を一括調査した。
+
+1_座標ズレ全件監査結果（curated-media 165スポット）:
+  検証手法: >-
+    全165スポットに対し、(1) 国土地理院住所ジオコーダによる番地丸め検出、
+    (2) OpenStreetMap Nominatim（施設名＋市区町村）との距離差算出（閾値150m以上）、
+    (3) 複数公開地図・観光データベース（NAVITIME・MapFan・Wikipedia等）のクロスチェックを実施。
+  根本原因: >-
+    地方の住居表示未実施エリア（地番表記）や広域大字において、国土地理院ジオコーダが
+    番地代表点や大字中央点（実位置から500m〜2.6km離れた地点）を返すケースがあり、
+    そのまま原本YAMLへ登録されていたことが港月堂ほか十数件の位置ズレ原因だった。
+    また「流山市立南流山中学校」は2024年4月に1.9km先へ移転しており、名称検索が新校舎へ飛ぶ状態だった。
+  修正対象スポット一覧:
+    - 港月堂（visited-and-autograph-spots.yml）: "34.759102,138.979431 -> 34.756256,138.983590（494mズレ修正・OSM/NAVITIME一致）"
+    - そば処 曲家（visited-and-autograph-spots.yml）: "37.098362,139.520737 -> 37.103610,139.521723（590mズレ修正・前沢曲家集落入口）"
+    - さんご畑（magazines-and-photobooks.yml）: "26.409609,127.726654 -> 26.408732,127.716425（1,020mズレ修正・海沿いGala青い海隣）"
+    - 漆山果樹園（magazines-and-photobooks.yml）: "38.043167,140.199036 -> 38.042110,140.205574（580mズレ修正・NAVITIME一致）"
+    - 大聖院（宮島）（magazines-and-photobooks.yml）: "34.288040,132.315170 -> 34.291729,132.318578（516mズレ修正・OSM本堂エリア）"
+    - ムーゼの森（magazines-and-photobooks.yml）: "36.325348,138.593307 -> 36.326525,138.596846（343mズレ修正・OSM一致）"
+    - 有馬温泉街（magazines-and-photobooks.yml）: "34.789696,135.255295 -> 34.799347,135.246067（1,364mズレ修正・OSM有馬温泉中心）"
+    - 伊予市双海町（ふたみシーサイド公園・港周辺）（tv-and-variety.yml）: "33.670082,132.630463 -> 33.685200,132.634200（1,720mズレ修正・Wikipedia一致）"
+    - パイプライン十里木スタジオ（cm-mv-and-events.yml）: "35.278183,138.782913 -> 35.264842,138.806204（2,600mズレ修正・十里木高原別荘地中心）"
+    - 日本武道館（cm-mv-and-events.yml）: "35.691772,139.753021 -> 35.693355,139.749870（335mズレ修正・OSM建物中央）"
+    - お台場海浜公園（cm-mv-and-events.yml）: "35.626984,139.770584 -> 35.631084,139.777354（763mズレ修正・OSM公園中心）"
+    - 山下公園（cm-mv-and-events.yml）: "35.444874,139.653641 -> 35.445710,139.649949（347mズレ修正・OSM公園中心）"
+    - GARB Tokyo（cm-mv-and-events.yml）: "35.680233,139.762222 -> 35.681250,139.763549（165mズレ修正・OSM店舗位置）"
+    - 野比海岸（北下浦海岸通り）（unlisted-movies-and-dramas.yml・2件）: "35.217117,139.685425 -> 35.208066,139.686362（1,010mズレ修正・OSM海岸線）"
+    - 明王台展望台（unlisted-movies-and-dramas.yml）: "34.476791,133.340027 -> 34.474509,133.345195（537mズレ修正・OSM展望台）"
+    - 愛宕神社（本庄市）（unlisted-movies-and-dramas.yml）: "36.240623,139.193405 -> 36.241230,139.187221（559mズレ修正・本庄市中央1-5-2）"
+    - 旧・流山市立南流山中学校（unlisted-movies-and-dramas.yml）: "35.832844,139.900848 -> 35.834349,139.900832（2024年4月移転に伴う1.9kmズレ防止のため旧校舎・現南流山第二小学校として明記）"
+
+2_出典URL全件監査結果（HTTPステータスおよびHTMLタイトル実確認）:
+  誤リンク・404・接続不可の検出一覧と差し替え正規URL（全件HTTP 200・タイトル一致確認済み）:
+    - 港月堂: "tabelog 22033501（別店） -> https://tabelog.com/shizuoka/A2205/A220503/22020135/"
+    - オザワ洋菓子店: "tabelog 13011409（別店） -> https://tabelog.com/tokyo/A1310/A131004/13055194/"
+    - 洋菓子ヴィヨン（VILLON）桜新町本店: "tabelog 13003186（別店） -> https://villon1965.jp/"
+    - そば処 曲家: "minamiaizu.town/spot/1722/（404） -> https://tateiwa-nousan.jp/"
+    - さんご畑および作品cm_kose_sekkisei: "kose.co.jp/sekkisei/save_the_blue/（404） -> https://sekkisei.jp/site/p/savetheblue.aspx"
+    - ピザハウス るーぱん 蕨西口店: "tabelog 13049103（別店） -> https://www.ru-pan.com/"
+    - チキンジョージ（CHICKEN GEORGE）: "tabelog 13042301（別店） -> https://www.activitv.com/entry/kankan_200925_gakki/"
+    - おそうじ本舗 東京総合研修センター: "tabelog 13049103（別店） -> https://www.tbs.co.jp/kankan/"
+    - 洋食 ハチロー: "tabelog 13049103（別店） -> https://www.tbs.co.jp/kankan/"
+    - 丸二青果 中目黒店: "toranomon.fa-chicken.com（接続不可・別店） -> https://www.tbs.co.jp/kankan/"
+    - Farmer's Chicken 虎ノ門店: "toranomon.fa-chicken.com（接続不可） -> https://www.tbs.co.jp/kankan/"
+
+3_iPhone Googleマップ直接起動の技術調査:
+  ワンクッションWeb版を挟む原因: >-
+    https://www.google.com/maps/search/?api=1&query=... を target="_blank" 付きで開くと、
+    iOS Safari では新規タブで一度Web版Googleマップを読み込んでしまい、Universal Linksが
+    即座に発火しない（または過去の「Safariで開く」記憶・PWA/アプリ内ブラウザ環境でWeb版に留まる）。
+  解決策（Google Maps iOS URL Scheme）: >-
+    iOS/iPadOS端末では公式カスタムURLスキーム comgooglemaps:// を使用し、target="_blank" を外すことで
+    Web版を一切挟まずにネイティブGoogleマップアプリを直接起動できる。
+    検索は comgooglemaps://?q=<query>&center=<lat>,<lng>&zoom=16、
+    ルート案内は comgooglemaps://?daddr=<lat>,<lng> を使用する。
+    アプリ未導入端末向けに、従来のHTTPS Web版URLへのサブリンクも小さく併記する。

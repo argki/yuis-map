@@ -94,6 +94,37 @@ describe('スマホ標準地図アプリ遷移 URL 生成（externalMapLinks）'
     expect(decodeURIComponent(closedShop.fallbackUrl)).toContain('デザート王国渋谷 東京都渋谷区');
   });
 
+  it('iOS / iPadOS では Web 版を挟まず comgooglemaps:// で直接アプリ起動し Web 版フォールバック URL も保持する', () => {
+    const iosPlace = buildGoogleMapsSpotLink(
+      {
+        name: '港月堂',
+        lat: 34.756256,
+        lng: 138.98359,
+        status: '営業中',
+        category: '飲食店',
+        prefecture: '静岡県',
+        city: '賀茂郡河津町',
+        address: '静岡県賀茂郡河津町峰495',
+        nearestStation: null,
+      },
+      { isIos: true },
+    );
+    expect(iosPlace.mode).toBe('place-search');
+    expect(iosPlace.opensDirectlyInApp).toBe(true);
+    expect(decodeURIComponent(iosPlace.url)).toBe(
+      'comgooglemaps://?q=港月堂 静岡県賀茂郡河津町峰495&center=34.756256,138.98359&zoom=16',
+    );
+    expect(decodeURIComponent(iosPlace.webUrl)).toBe(
+      'https://www.google.com/maps/search/?api=1&query=港月堂 静岡県賀茂郡河津町峰495',
+    );
+    expect(decodeURIComponent(iosPlace.fallbackUrl)).toBe(
+      'comgooglemaps://?q=34.756256,138.98359&center=34.756256,138.98359&zoom=16',
+    );
+    expect(buildGoogleMapsDirectionsUrl(34.756256, 138.98359, { isIos: true })).toBe(
+      'comgooglemaps://?daddr=34.756256,138.98359',
+    );
+  });
+
   it('Apple マップ URL（スポット名を安全に URL エンコード）を生成する', () => {
     const url = buildAppleMapsUrl(35.458694, 139.629294, 'みなとみらい ビル');
     expect(url).toBe(
