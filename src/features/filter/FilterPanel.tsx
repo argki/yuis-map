@@ -21,7 +21,12 @@ import {
   type SpotCategory,
 } from '../../shared/schema/spot-schema.js';
 import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
-import { CAR_ACCESS_PRESETS, type FilterState, RADIUS_PRESET_METERS } from './filterSpots.js';
+import {
+  CAR_ACCESS_PRESETS,
+  type FilterState,
+  RADIUS_PRESET_METERS,
+  TRANSIT_ACCESS_PRESETS,
+} from './filterSpots.js';
 
 interface FilterPanelProps {
   readonly filter: FilterState;
@@ -281,33 +286,78 @@ export function FilterPanel({
 
       <Divider />
 
-      {/* 3.5. 車アクセス向けフィルタ（最寄り駅から遠い・駅なしスポットの絞り込み） */}
+      {/* 3.5. アクセスフィルタ（交通機関・車向け） */}
       <Box>
         <Typography variant="subtitle2" gutterBottom sx={{ fontWeight: 700 }}>
-          アクセス（車向け・駅から遠いスポット）
+          アクセス（交通機関・車向け）
         </Typography>
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1 }}>
-          ドライブ時に「車だからこそ行ける場所」を探しやすく絞り込みます。
+          最寄り鉄道駅からの距離で絞り込みます（交通機関向けは駅徒歩圏のみを対象とし、本数の少ないバス依存スポットを除外します）。
         </Typography>
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-          {CAR_ACCESS_PRESETS.map((preset) => {
-            const active = filter.minStationDistanceMeters === preset.value;
-            return (
-              <Chip
-                key={preset.label}
-                size="small"
-                label={preset.label}
-                color={active ? 'primary' : 'default'}
-                variant={active ? 'filled' : 'outlined'}
-                onClick={() => {
-                  onUpdateFilter((prev) => ({
-                    ...prev,
-                    minStationDistanceMeters: preset.value,
-                  }));
-                }}
-              />
-            );
-          })}
+        <Stack spacing={1}>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            <Chip
+              size="small"
+              label="指定なし"
+              color={
+                filter.minStationDistanceMeters === null && filter.maxStationDistanceMeters === null
+                  ? 'primary'
+                  : 'default'
+              }
+              variant={
+                filter.minStationDistanceMeters === null && filter.maxStationDistanceMeters === null
+                  ? 'filled'
+                  : 'outlined'
+              }
+              onClick={() => {
+                onUpdateFilter((prev) => ({
+                  ...prev,
+                  minStationDistanceMeters: null,
+                  maxStationDistanceMeters: null,
+                }));
+              }}
+            />
+            {TRANSIT_ACCESS_PRESETS.map((preset) => {
+              const active = filter.maxStationDistanceMeters === preset.value;
+              return (
+                <Chip
+                  key={preset.label}
+                  size="small"
+                  label={preset.label}
+                  color={active ? 'primary' : 'default'}
+                  variant={active ? 'filled' : 'outlined'}
+                  onClick={() => {
+                    onUpdateFilter((prev) => ({
+                      ...prev,
+                      maxStationDistanceMeters: preset.value,
+                      minStationDistanceMeters: null,
+                    }));
+                  }}
+                />
+              );
+            })}
+          </Stack>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
+            {CAR_ACCESS_PRESETS.filter((preset) => preset.value !== null).map((preset) => {
+              const active = filter.minStationDistanceMeters === preset.value;
+              return (
+                <Chip
+                  key={preset.label}
+                  size="small"
+                  label={preset.label}
+                  color={active ? 'primary' : 'default'}
+                  variant={active ? 'filled' : 'outlined'}
+                  onClick={() => {
+                    onUpdateFilter((prev) => ({
+                      ...prev,
+                      minStationDistanceMeters: preset.value,
+                      maxStationDistanceMeters: null,
+                    }));
+                  }}
+                />
+              );
+            })}
+          </Stack>
         </Stack>
       </Box>
 

@@ -1,6 +1,7 @@
 import CategoryIcon from '@mui/icons-material/Category';
 import ClearIcon from '@mui/icons-material/Clear';
 import DirectionsCarIcon from '@mui/icons-material/DirectionsCar';
+import DirectionsTransitIcon from '@mui/icons-material/DirectionsTransit';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import GroupsIcon from '@mui/icons-material/Groups';
 import HistoryIcon from '@mui/icons-material/History';
@@ -37,6 +38,7 @@ import {
   countActiveFilterGroups,
   type FilterState,
   RADIUS_PRESET_METERS,
+  TRANSIT_ACCESS_PRESETS,
 } from '../filter/filterSpots.js';
 import type {
   PlaceProviderKind,
@@ -59,6 +61,7 @@ interface SearchOverlayProps {
   readonly onRequestCurrentLocation: () => void;
   readonly onClearOrigin: () => void;
   readonly onChangeRadius: (radiusMeters: number | null) => void;
+  readonly onToggleTransitOnly: () => void;
   readonly onToggleCarOnly: () => void;
   readonly onToggleIncludeClosed: () => void;
   readonly onToggleIncludeNonYui: () => void;
@@ -85,6 +88,7 @@ export function SearchOverlay({
   onRequestCurrentLocation,
   onClearOrigin,
   onChangeRadius,
+  onToggleTransitOnly,
   onToggleCarOnly,
   onToggleIncludeClosed,
   onToggleIncludeNonYui,
@@ -203,6 +207,10 @@ export function SearchOverlay({
   }, [inputText, works, allSpots]);
 
   const activeFilterCount = countActiveFilterGroups(filter);
+  const isTransitOnlyActive = filter.maxStationDistanceMeters !== null;
+  const activeTransitPreset = TRANSIT_ACCESS_PRESETS.find(
+    (preset) => preset.value === filter.maxStationDistanceMeters,
+  );
   const isCarOnlyActive = filter.minStationDistanceMeters !== null;
   const activeCarPreset = CAR_ACCESS_PRESETS.find(
     (preset) => preset.value === filter.minStationDistanceMeters,
@@ -614,6 +622,22 @@ export function SearchOverlay({
                 filter.yearRange || filter.selectedDecades.length > 0
                   ? undefined
                   : 'background.paper',
+              boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
+            }}
+          />
+          <Chip
+            size="small"
+            icon={<DirectionsTransitIcon />}
+            label={
+              isTransitOnlyActive ? (activeTransitPreset?.shortLabel ?? '交通機関') : '交通機関'
+            }
+            color={isTransitOnlyActive ? 'primary' : 'default'}
+            variant={isTransitOnlyActive ? 'filled' : 'outlined'}
+            onClick={onToggleTransitOnly}
+            sx={{
+              bgcolor: isTransitOnlyActive ? undefined : 'background.paper',
               boxShadow: 1,
               pointerEvents: 'auto',
               flexShrink: 0,

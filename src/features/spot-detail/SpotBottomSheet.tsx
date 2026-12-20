@@ -148,6 +148,7 @@ export function SpotBottomSheet({
           </Stack>
 
           <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap', mt: 1 }}>
+            {/* 長い営業時間表記（曜日別・中休みあり等）が1行省略で見切れないよう複数行折り返しを許可する */}
             <Chip
               size="small"
               label={hoursBadge.label}
@@ -155,6 +156,18 @@ export function SpotBottomSheet({
               variant={hoursBadge.variant}
               title={hoursBadge.ariaLabel}
               aria-label={hoursBadge.ariaLabel}
+              sx={{
+                height: 'auto',
+                minHeight: 24,
+                maxWidth: '100%',
+                '& .MuiChip-label': {
+                  display: 'block',
+                  whiteSpace: 'normal',
+                  overflowWrap: 'anywhere',
+                  py: 0.375,
+                  lineHeight: 1.35,
+                },
+              }}
             />
             <Chip
               size="small"
@@ -713,7 +726,19 @@ export function SpotBottomSheet({
                                       color={itemBadge.color}
                                       variant={itemBadge.variant}
                                       title={itemBadge.ariaLabel}
-                                      sx={{ height: 20, fontSize: 11 }}
+                                      sx={{
+                                        height: 'auto',
+                                        minHeight: 20,
+                                        maxWidth: '100%',
+                                        fontSize: 11,
+                                        '& .MuiChip-label': {
+                                          display: 'block',
+                                          whiteSpace: 'normal',
+                                          overflowWrap: 'anywhere',
+                                          py: 0.25,
+                                          lineHeight: 1.3,
+                                        },
+                                      }}
                                     />
                                     <Chip
                                       size="small"
