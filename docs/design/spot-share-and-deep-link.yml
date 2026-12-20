@@ -15,7 +15,7 @@
       - "共有用URL生成（buildSpotShareUrl(spotId, currentHref)）: 不要なハッシュを除き、既存パスを維持しつつ ?spot=<spotId> を付与"
       - "URL からのスポットID読み取り（readSpotIdFromSearch(search)）: 空文字・空白を除外して取得"
       - "URL 同期用パス生成（buildUrlWithSpotParam(currentHref, spotId)）: spotId が null の場合は spot パラメータのみ除去し他のクエリは保持"
-      - "共有ペイロード生成（buildSpotSharePayload(spot, shareUrl)）: title（\"<スポット名> | Yui's Map\"）、text（スポット名＋代表作品名）、url を生成"
+      - "共有ペイロード生成（buildSpotSharePayload(spot, shareUrl)）: title（\"<スポット名> | Yui's Map\"）、text（説明文＋改行＋URL）を生成。iOS Safari で text と url を別々に渡してコピーすると url が欠落するため、url プロパティは分けず text に含める"
       - "共有実行（shareSpot(spot, currentHref, deps?)）:"
       - "  1. navigator.share が利用可能な場合は Web Share API を実行（AbortError は 'cancelled'、成功は 'shared'）"
       - "  2. 非対応または非 AbortError 時は navigator.clipboard.writeText へフォールバック（成功は 'copied'）"

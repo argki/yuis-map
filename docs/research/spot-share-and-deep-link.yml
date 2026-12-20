@@ -38,6 +38,7 @@ Web Share API とクリップボードコピーの互換性調査:
     注意点:
       - HTTPS または localhost（Secure Context）かつユーザー操作（クリック・タップ）内での呼び出しが必要
       - ユーザーが共有シートをキャンセルした場合は DOMException（name === 'AbortError'）が送出されるためエラー扱いしないこと
+      - iOS Safari では text と url を同時に渡して共有シートから「コピー」を選ぶと url が欠落し text のみ保存される既知の挙動があるため、text に改行付きで URL を含め url プロパティは渡さない
       - デスクトップブラウザ（PC Chrome / Firefox 等）では未対応または挙動が異なるため、非対応時はクリップボードコピーへフォールバックする
   Clipboard_API:
     API: navigator.clipboard.writeText(url)

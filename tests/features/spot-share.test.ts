@@ -76,7 +76,7 @@ describe('spotShare ユーティリティ', () => {
     );
   });
 
-  it('buildSpotSharePayload はスポット名と代表作品名を含む共有テキストを生成する', () => {
+  it('buildSpotSharePayload は iOS 共有シートのコピーで URL が欠落しないよう text 内に URL を含める', () => {
     const spot = createSampleSpot();
     const payload = buildSpotSharePayload(
       spot,
@@ -84,8 +84,7 @@ describe('spotShare ユーティリティ', () => {
     );
     expect(payload).toEqual({
       title: "アゼチ岬 | Yui's Map",
-      text: "アゼチ岬（ハナミズキ）- Yui's Map 聖地巡礼マップ",
-      url: 'https://example.github.io/yuis-map/?spot=spot-00191298fbf3',
+      text: "アゼチ岬（ハナミズキ）- Yui's Map 聖地巡礼マップ\nhttps://example.github.io/yuis-map/?spot=spot-00191298fbf3",
     });
   });
 
@@ -99,8 +98,7 @@ describe('spotShare ユーティリティ', () => {
     expect(result).toBe('shared');
     expect(share).toHaveBeenCalledWith({
       title: "アゼチ岬 | Yui's Map",
-      text: "アゼチ岬（ハナミズキ）- Yui's Map 聖地巡礼マップ",
-      url: 'https://example.github.io/yuis-map/?spot=spot-00191298fbf3',
+      text: "アゼチ岬（ハナミズキ）- Yui's Map 聖地巡礼マップ\nhttps://example.github.io/yuis-map/?spot=spot-00191298fbf3",
     });
     expect(writeClipboard).not.toHaveBeenCalled();
   });
