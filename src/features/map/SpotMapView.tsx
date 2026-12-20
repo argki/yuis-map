@@ -152,7 +152,7 @@ export function SpotMapView({
   const handleMapLoad = useCallback(() => {
     const map = mapRef.current?.getMap();
     if (map && !map.hasImage(ORIGIN_HEADING_CONE_IMAGE_ID)) {
-      const coneImage = createHeadingConeImage(96);
+      const coneImage = createHeadingConeImage(128);
       map.addImage(ORIGIN_HEADING_CONE_IMAGE_ID, coneImage, { pixelRatio: 2 });
     }
     setIsMapLoaded(true);
@@ -528,7 +528,7 @@ export function SpotMapView({
           layout={{
             visibility: 'none',
             'icon-image': ORIGIN_HEADING_CONE_IMAGE_ID,
-            'icon-size': 1.25,
+            'icon-size': 1.65,
             'icon-anchor': 'center',
             'icon-rotation-alignment': 'map',
             'icon-pitch-alignment': 'map',

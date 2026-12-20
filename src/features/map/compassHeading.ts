@@ -183,19 +183,20 @@ export interface HeadingConeImage {
  * - 画像中心が現在地ドットの中心と一致し、真上（-Y 方向）を 0°（北）として描画する
  * - MapLibre 側で icon-rotation-alignment: 'map' と icon-rotate: heading を指定して回転させる
  */
-export function createHeadingConeImage(size = 96): HeadingConeImage {
+export function createHeadingConeImage(size = 128): HeadingConeImage {
   const data = new Uint8ClampedArray(size * size * 4);
   const center = (size - 1) / 2;
-  const maxRadius = size * 0.48;
-  const innerRadius = size * 0.06;
-  const halfAngleRad = (34 * Math.PI) / 180;
-  const edgeSoftnessRad = (6 * Math.PI) / 180;
+  const maxRadius = size * 0.49;
+  const innerRadius = size * 0.05;
+  // Google マップ同様にくっきり方角が分かるよう、ややシャープな 60° 幅（片側 30°）にする
+  const halfAngleRad = (30 * Math.PI) / 180;
+  const edgeSoftnessRad = (3.5 * Math.PI) / 180;
 
-  // Google マップ現在地ドットと同系色（#1a73e8）
-  const rColor = 26;
-  const gColor = 115;
-  const bColor = 232;
-  const maxOpacity = 0.52;
+  // 明るい地図タイル上でも埋もれないよう、濃いめのブルー（#1565c0）＋高めの不透明度で描画する
+  const rColor = 21;
+  const gColor = 101;
+  const bColor = 192;
+  const maxOpacity = 0.85;
 
   for (let y = 0; y < size; y += 1) {
     for (let x = 0; x < size; x += 1) {
@@ -212,11 +213,11 @@ export function createHeadingConeImage(size = 96): HeadingConeImage {
         continue;
       }
 
-      // 中心から外側へ滑らかに薄くなる放射減衰
+      // 先端まで視認性を保ちつつ自然に薄くなる放射減衰
       const radialProgress = (dist - innerRadius) / (maxRadius - innerRadius);
-      const radialFade = (1 - radialProgress) ** 1.65;
+      const radialFade = (1 - radialProgress) ** 1.05;
 
-      // 扇形の左右端をアンチエイリアス風にぼかす
+      // 扇形の左右端をわずかにぼかして輪郭を滑らかかつ明瞭に保つ
       const edgeFade =
         absAngle > halfAngleRad - edgeSoftnessRad
           ? Math.max(0, (halfAngleRad - absAngle) / edgeSoftnessRad)
