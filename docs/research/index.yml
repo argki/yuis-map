@@ -83,3 +83,8 @@
     概要: iOS Safari の DeviceOrientationEvent.requestPermission / webkitCompassHeading、Android 方位換算、および MapLibre GL JS の bearing 回転制御・平滑化仕様の技術調査結果
     参照するタイミング:
       - 地図のコンパスボタン・北上リセット・スマホ方向基準（ヘディングアップ）追従を設計・実装・保守するとき
+
+  - ファイルパス: docs/research/current-location-pin-and-yui-classifier.yml
+    概要: 現在地周辺フィルタ解除時の現在地アイコン消失原因の調査および本人出演シーン判定の誤除外分析・除外限定方針の調査結果
+    参照するタイミング:
+      - 現在地アイコンの独立表示や本人出演シーン分類ロジックを設計・実装・保守するとき

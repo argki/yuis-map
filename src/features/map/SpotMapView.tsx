@@ -28,6 +28,16 @@ export interface MapCameraTarget {
 }
 
 /**
+ * 地図上に表示するユーザーの現在地座標。
+ * 現在地周辺フィルタ（filter.origin）とは独立して保持し、フィルタ解除後もアイコンを残す。
+ */
+export interface CurrentLocation {
+  readonly lat: number;
+  readonly lng: number;
+  readonly accuracyMeters?: number | undefined;
+}
+
+/**
  * 親コンポーネントから地図の方位（bearing）を再レンダリングなしで制御するためのハンドル。
  */
 export interface SpotMapControl {
@@ -41,6 +51,7 @@ interface SpotMapViewProps {
   readonly spots: readonly CompiledSpot[];
   readonly selectedSpotId: string | null;
   readonly origin: SpatialOrigin | null;
+  readonly currentLocation: CurrentLocation | null;
   readonly radiusMeters: number | null;
   readonly cameraTarget: MapCameraTarget | null;
   readonly showGeoapifyAttribution: boolean;
@@ -95,6 +106,7 @@ export function SpotMapView({
   spots,
   selectedSpotId,
   origin,
+  currentLocation,
   radiusMeters,
   cameraTarget,
   showGeoapifyAttribution,
@@ -215,9 +227,9 @@ export function SpotMapView({
     };
   }, [spots, selectedSpotId]);
 
-  // 現在地またはキーワード検索中心点の GeoJSON
-  const originPointGeoJson = useMemo<FeatureCollection<Point>>(() => {
-    if (!origin) {
+  // キーワード・駅名検索の中心点 GeoJSON（現在地アイコンとは独立して描画する）
+  const placeOriginGeoJson = useMemo<FeatureCollection<Point>>(() => {
+    if (origin?.type !== 'place') {
       return { type: 'FeatureCollection', features: [] };
     }
     return {
@@ -226,7 +238,6 @@ export function SpotMapView({
         {
           type: 'Feature',
           properties: {
-            originType: origin.type,
             label: origin.label,
           },
           geometry: {
@@ -237,6 +248,28 @@ export function SpotMapView({
       ],
     };
   }, [origin]);
+
+  // 現在地アイコン用の GeoJSON（現在地周辺フィルタを解除しても取得済みなら残す）
+  const currentLocationGeoJson = useMemo<FeatureCollection<Point>>(() => {
+    if (!currentLocation) {
+      return { type: 'FeatureCollection', features: [] };
+    }
+    return {
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          properties: {
+            label: '現在地',
+          },
+          geometry: {
+            type: 'Point',
+            coordinates: [currentLocation.lng, currentLocation.lat],
+          },
+        },
+      ],
+    };
+  }, [currentLocation]);
 
   // 検索半径サークル（または現在地精度円）のポリゴン GeoJSON
   const radiusPolygonGeoJson = useMemo<FeatureCollection<Polygon>>(() => {
@@ -504,19 +537,37 @@ export function SpotMapView({
         />
       </Source>
 
-      {/* 現在地または指定キーワード検索中心点マーカー */}
-      <Source id="origin-point-source" type="geojson" data={originPointGeoJson}>
+      {/* 指定キーワード・駅名検索の中心点マーカー（緑色） */}
+      <Source id="place-origin-source" type="geojson" data={placeOriginGeoJson}>
         <Layer
-          id="origin-point-halo"
+          id="place-origin-halo"
           type="circle"
           paint={{
             'circle-radius': 15,
-            'circle-color': [
-              'case',
-              ['==', ['get', 'originType'], 'current'],
-              '#1a73e8',
-              '#188038',
-            ],
+            'circle-color': '#188038',
+            'circle-opacity': 0.22,
+          }}
+        />
+        <Layer
+          id="place-origin-dot"
+          type="circle"
+          paint={{
+            'circle-radius': 7,
+            'circle-color': '#188038',
+            'circle-stroke-width': 2.5,
+            'circle-stroke-color': '#ffffff',
+          }}
+        />
+      </Source>
+
+      {/* 現在地マーカー（現在地周辺フィルタ解除後や別場所検索中も取得済みなら維持する） */}
+      <Source id="current-location-source" type="geojson" data={currentLocationGeoJson}>
+        <Layer
+          id="current-location-halo"
+          type="circle"
+          paint={{
+            'circle-radius': 15,
+            'circle-color': '#1a73e8',
             'circle-opacity': 0.22,
           }}
         />
@@ -524,7 +575,6 @@ export function SpotMapView({
         <Layer
           id={ORIGIN_HEADING_CONE_LAYER_ID}
           type="symbol"
-          filter={['==', ['get', 'originType'], 'current']}
           layout={{
             visibility: 'none',
             'icon-image': ORIGIN_HEADING_CONE_IMAGE_ID,
@@ -537,16 +587,11 @@ export function SpotMapView({
           }}
         />
         <Layer
-          id="origin-point-dot"
+          id="current-location-dot"
           type="circle"
           paint={{
             'circle-radius': 7,
-            'circle-color': [
-              'case',
-              ['==', ['get', 'originType'], 'current'],
-              '#1a73e8',
-              '#188038',
-            ],
+            'circle-color': '#1a73e8',
             'circle-stroke-width': 2.5,
             'circle-stroke-color': '#ffffff',
           }}
