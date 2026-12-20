@@ -60,6 +60,7 @@ export function App() {
   const [isLocating, setIsLocating] = useState(false);
   const [compassMode, setCompassMode] = useState<CompassMode>('north-up');
   const [isMapRotated, setIsMapRotated] = useState(false);
+  const [isOrientationAuthorized, setIsOrientationAuthorized] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState<string | null>(null);
   const [usedGeoapify, setUsedGeoapify] = useState(() =>
     Boolean(import.meta.env.VITE_GEOAPIFY_API_KEY?.trim()),
@@ -71,6 +72,9 @@ export function App() {
   const compassNeedleRef = useRef<HTMLSpanElement | null>(null);
   const currentBearingRef = useRef(0);
   const smoothedHeadingRef = useRef<number | null>(null);
+  const orientationPermissionRef = useRef<'unknown' | 'granted' | 'denied' | 'unsupported'>(
+    'unknown',
+  );
 
   // 場所検索プロバイダ（Geoapify 優先 + 429/未設定時 国土地理院フォールバック）を 1 インスタンス保持する
   const placeSearchProvider = useMemo(
@@ -315,6 +319,17 @@ export function App() {
       setSnackbarMessage('お使いのブラウザでは現在地取得に対応していません。');
       return;
     }
+
+    // iOS Safari の制約を満たすため、現在地ボタンのタップ操作内で位置情報と並行して方位センサー許可も取得する
+    if (orientationPermissionRef.current === 'unknown') {
+      void requestDeviceOrientationPermission().then((permission) => {
+        orientationPermissionRef.current = permission;
+        if (permission === 'granted') {
+          setIsOrientationAuthorized(true);
+        }
+      });
+    }
+
     setIsLocating(true);
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -388,13 +403,22 @@ export function App() {
     });
   }, []);
 
-  // スマホ方向基準（heading-up）有効中は端末の方位センサーを購読して地図 bearing を追従させる
+  const hasCurrentLocationOrigin = filter.origin?.type === 'current';
+  const compassModeRef = useRef<CompassMode>(compassMode);
+  compassModeRef.current = compassMode;
+
+  // 方位センサー許可済みかつ（現在地表示中またはスマホ方向基準有効中）に方位を購読し、
+  // 現在地の方向ビームおよび（heading-up時のみ）地図の回転をリアルタイム追従させる
+  const shouldListenOrientation =
+    isOrientationAuthorized && (compassMode === 'heading-up' || hasCurrentLocationOrigin);
+
   useEffect(() => {
-    if (compassMode !== 'heading-up' || typeof window === 'undefined') {
+    if (!shouldListenOrientation || typeof window === 'undefined') {
+      smoothedHeadingRef.current = null;
+      mapControlRef.current?.setUserHeading(null);
       return;
     }
 
-    let hasReceivedHeading = false;
     let prefersAbsoluteEvent = false;
 
     const applyOrientation = (event: DeviceOrientationEvent, fromAbsoluteEvent: boolean) => {
@@ -415,10 +439,14 @@ export function App() {
         return;
       }
 
-      hasReceivedHeading = true;
       const smoothed = smoothHeadingDegrees(smoothedHeadingRef.current, rawHeading);
       smoothedHeadingRef.current = smoothed;
-      mapControlRef.current?.setHeadingBearing(smoothed);
+
+      // 北上固定中でも現在地の向きを示す青い扇形ビームを常に更新する
+      mapControlRef.current?.setUserHeading(smoothed);
+      if (compassModeRef.current === 'heading-up') {
+        mapControlRef.current?.setHeadingBearing(smoothed);
+      }
     };
 
     const handleAbsoluteOrientation = (event: Event) => {
@@ -431,19 +459,25 @@ export function App() {
     window.addEventListener('deviceorientationabsolute', handleAbsoluteOrientation);
     window.addEventListener('deviceorientation', handleStandardOrientation);
 
-    // PC 等でイベントが発火しない／有効値が得られない場合は 2.5 秒で自動解除して案内する
+    return () => {
+      window.removeEventListener('deviceorientationabsolute', handleAbsoluteOrientation);
+      window.removeEventListener('deviceorientation', handleStandardOrientation);
+    };
+  }, [shouldListenOrientation]);
+
+  // スマホ方向基準（heading-up）に切り替えたのに 2.5 秒間方位が届かない（PC等）場合は自動解除して案内する
+  useEffect(() => {
+    if (compassMode !== 'heading-up' || typeof window === 'undefined') {
+      return;
+    }
     const fallbackTimer = window.setTimeout(() => {
-      if (!hasReceivedHeading) {
-        smoothedHeadingRef.current = null;
+      if (smoothedHeadingRef.current === null) {
         setCompassMode('north-up');
         setSnackbarMessage('お使いの端末・ブラウザではコンパス方位を取得できませんでした。');
       }
     }, 2500);
-
     return () => {
       window.clearTimeout(fallbackTimer);
-      window.removeEventListener('deviceorientationabsolute', handleAbsoluteOrientation);
-      window.removeEventListener('deviceorientation', handleStandardOrientation);
     };
   }, [compassMode]);
 
@@ -451,14 +485,23 @@ export function App() {
   const handleCompassButtonClick = useCallback(() => {
     const action = getNextCompassAction(compassMode, currentBearingRef.current);
     if (action === 'reset-north') {
-      smoothedHeadingRef.current = null;
       setCompassMode('north-up');
       mapControlRef.current?.resetNorth(400);
       return;
     }
 
+    if (isOrientationAuthorized) {
+      setCompassMode('heading-up');
+      if (smoothedHeadingRef.current !== null) {
+        mapControlRef.current?.setHeadingBearing(smoothedHeadingRef.current);
+      }
+      setSnackbarMessage('スマホの方向基準に切り替えました。');
+      return;
+    }
+
     // iOS 13+ Safari の制約に従い、ボタンクリックハンドラから直接権限を要求する
     void requestDeviceOrientationPermission().then((permission) => {
+      orientationPermissionRef.current = permission;
       if (permission === 'unsupported') {
         setSnackbarMessage('お使いの端末・ブラウザではコンパス方位の取得に対応していません。');
         return;
@@ -469,11 +512,11 @@ export function App() {
         );
         return;
       }
-      smoothedHeadingRef.current = null;
+      setIsOrientationAuthorized(true);
       setCompassMode('heading-up');
       setSnackbarMessage('スマホの方向基準に切り替えました。');
     });
-  }, [compassMode]);
+  }, [compassMode, isOrientationAuthorized]);
 
   const compassButtonLabel = getCompassButtonLabel(compassMode, isMapRotated);
 

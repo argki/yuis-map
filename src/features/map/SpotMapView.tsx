@@ -12,6 +12,7 @@ import MapView, {
 } from 'react-map-gl/maplibre';
 import type { CompiledSpot } from '../../shared/types/spot-index.js';
 import type { SpatialOrigin } from '../filter/filterSpots.js';
+import { createHeadingConeImage } from './compassHeading.js';
 import { type LoadedMapStyle, loadJapaneseMapStyle } from './mapStyle.js';
 
 // MapLibre GL JS v6 は別ファイルの ES Module Worker を動的ロードするため、
@@ -32,6 +33,7 @@ export interface MapCameraTarget {
 export interface SpotMapControl {
   readonly resetNorth: (durationMs?: number) => void;
   readonly setHeadingBearing: (bearing: number) => void;
+  readonly setUserHeading: (heading: number | null) => void;
   readonly getBearing: () => number;
 }
 
@@ -56,6 +58,8 @@ const CLUSTER_COUNT_LAYER_ID = 'clusters-count';
 const UNCLUSTERED_POINT_LAYER_ID = 'unclustered-spot-point';
 const SELECTED_SPOT_HALO_LAYER_ID = 'selected-spot-halo';
 const SPOT_LABEL_LAYER_ID = 'unclustered-spot-label';
+const ORIGIN_HEADING_CONE_IMAGE_ID = 'origin-heading-cone-img';
+const ORIGIN_HEADING_CONE_LAYER_ID = 'origin-heading-cone';
 
 /**
  * 中心座標と半径（メートル）から地図表示用の概算円ポリゴン GeoJSON を生成する。
@@ -105,8 +109,24 @@ export function SpotMapView({
   const [loadedStyle, setLoadedStyle] = useState<LoadedMapStyle | null>(null);
   // URL 直リンク等で地図初期化前に cameraTarget がセットされた場合でも、ロード完了直後に確実へ追従するためのフラグ
   const [isMapLoaded, setIsMapLoaded] = useState(false);
+  // マップロード前に届いた方位値も保持し、ロード直後に方向ビームへ即座に反映できるようにする
+  const latestUserHeadingRef = useRef<number | null>(null);
 
-  // 親コンポーネントへ北上リセット・コンパス方位適用メソッドを公開する（毎フレームの React 再描画を回避）
+  // 現在地の方向ビームレイヤーへ方位角（または非表示）を React 再描画なしで直接適用する
+  const applyHeadingConeToMap = useCallback((heading: number | null) => {
+    const map = mapRef.current?.getMap();
+    if (!map?.getLayer(ORIGIN_HEADING_CONE_LAYER_ID)) {
+      return;
+    }
+    if (heading === null) {
+      map.setLayoutProperty(ORIGIN_HEADING_CONE_LAYER_ID, 'visibility', 'none');
+      return;
+    }
+    map.setLayoutProperty(ORIGIN_HEADING_CONE_LAYER_ID, 'visibility', 'visible');
+    map.setLayoutProperty(ORIGIN_HEADING_CONE_LAYER_ID, 'icon-rotate', heading);
+  }, []);
+
+  // 親コンポーネントへ北上リセット・コンパス方位適用・現在地方向ビーム更新メソッドを公開する（毎フレームの React 再描画を回避）
   useEffect(() => {
     if (!controlRef) {
       return;
@@ -118,12 +138,26 @@ export function SpotMapView({
       setHeadingBearing: (bearing: number) => {
         mapRef.current?.getMap().setBearing(bearing);
       },
+      setUserHeading: (heading: number | null) => {
+        latestUserHeadingRef.current = heading;
+        applyHeadingConeToMap(heading);
+      },
       getBearing: () => mapRef.current?.getMap().getBearing() ?? 0,
     };
     return () => {
       controlRef.current = null;
     };
-  }, [controlRef]);
+  }, [controlRef, applyHeadingConeToMap]);
+
+  const handleMapLoad = useCallback(() => {
+    const map = mapRef.current?.getMap();
+    if (map && !map.hasImage(ORIGIN_HEADING_CONE_IMAGE_ID)) {
+      const coneImage = createHeadingConeImage(96);
+      map.addImage(ORIGIN_HEADING_CONE_IMAGE_ID, coneImage, { pixelRatio: 2 });
+    }
+    setIsMapLoaded(true);
+    applyHeadingConeToMap(latestUserHeadingRef.current);
+  }, [applyHeadingConeToMap]);
 
   // 初回マウント時に OpenFreeMap スタイルを非同期取得し日本語ラベル優先化を適用する（確定後に1回だけ Map を初期化）
   useEffect(() => {
@@ -334,7 +368,7 @@ export function SpotMapView({
       maxPitch={0}
       attributionControl={false}
       interactiveLayerIds={[CLUSTER_CIRCLE_LAYER_ID, UNCLUSTERED_POINT_LAYER_ID]}
-      onLoad={() => setIsMapLoaded(true)}
+      onLoad={handleMapLoad}
       onRotateStart={handleRotateStart}
       onRotate={handleRotate}
       onRotateEnd={handleRotate}
@@ -484,6 +518,22 @@ export function SpotMapView({
               '#188038',
             ],
             'circle-opacity': 0.22,
+          }}
+        />
+        {/* 現在地から端末の向いている方向へ広がる扇形ビーム（北上固定・ヘディングアップ両対応） */}
+        <Layer
+          id={ORIGIN_HEADING_CONE_LAYER_ID}
+          type="symbol"
+          filter={['==', ['get', 'originType'], 'current']}
+          layout={{
+            visibility: 'none',
+            'icon-image': ORIGIN_HEADING_CONE_IMAGE_ID,
+            'icon-size': 1.25,
+            'icon-anchor': 'center',
+            'icon-rotation-alignment': 'map',
+            'icon-pitch-alignment': 'map',
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
           }}
         />
         <Layer

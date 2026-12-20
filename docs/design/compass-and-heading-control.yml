@@ -55,8 +55,21 @@ UI・視覚表現設計（MUI標準パーツ活用・カスタムCSS不使用）
 
 ファイル構成とテスト設計:
   新規ファイル:
-    - "src/features/map/compassHeading.ts（方位角計算・イベント抽出・平滑化・状態遷移の純粋関数群）"
-    - "tests/features/compass-heading.test.ts（iOS/Android 方位抽出、0°/360° 境界平滑化、次アクション判定の単体テスト）"
+    - "src/features/map/compassHeading.ts（方位角計算・イベント抽出・平滑化・状態遷移・方向ビーム画像生成の純粋関数群）"
+    - "tests/features/compass-heading.test.ts（iOS/Android 方位抽出、0°/360° 境界平滑化、次アクション判定、方向ビーム画像生成の単体テスト）"
   既存更新ファイル:
-    - "src/features/map/SpotMapView.tsx（回転イベント購読、北リセット・コンパス bearing 適用、`SpotMapHandle` / prop 連携）"
-    - "src/App.tsx（コンパス状態管理、DeviceOrientation 権限要求・リスナー制御、右下コンパス FAB 配置）"
+    - "src/features/map/SpotMapView.tsx（回転イベント購読、北リセット・コンパス bearing 適用、現在地方向ビーム WebGL レイヤー描画と setUserHeading 制御）"
+    - "src/App.tsx（コンパス状態管理、現在地ボタン押下時の並行権限要求、北上固定中でも現在地表示時は方向ビームを追従するセンサー購読制御、右下コンパス FAB 配置）"
+
+現在地方向ビーム設計（Googleマップ風視野コーン）:
+  描画レイヤー:
+    レイヤーID: "origin-heading-cone"
+    配置順: "`origin-point-halo` と `origin-point-dot` の間（青いドットの下から扇形が広がる表現）"
+    フィルタ: "`['==', ['get', 'originType'], 'current']`（現在地表示中のみ描画し、場所検索ピンには出さない）"
+    画像仕様: "96x96px（pixelRatio: 2 で 48x48pt 表示）、中心から上方向（0°）へ約66°の半透明ブルー放射グラデーション扇形"
+    更新方式: >-
+      React state を毎フレーム更新せず、`SpotMapControl.setUserHeading(heading | null)` 経由で
+      MapLibre の `setLayoutProperty('origin-heading-cone', 'icon-rotate', heading)` および `visibility` を直接更新する。
+  センサー購読ライフサイクル:
+    購読条件: "`isOrientationAuthorized === true` かつ（`compassMode === 'heading-up'` または `filter.origin?.type === 'current'`）"
+    省電力停止: "現在地が解除され、かつ北上固定に戻った時点でイベントリスナーを自動解除してバッテリー消費を抑える。"

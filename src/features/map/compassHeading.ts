@@ -167,3 +167,73 @@ export async function requestDeviceOrientationPermission(): Promise<
 
   return 'granted';
 }
+
+/**
+ * MapLibre GL JS の map.addImage() へ直接登録できる RGBA 画像データ形式。
+ */
+export interface HeadingConeImage {
+  readonly width: number;
+  readonly height: number;
+  readonly data: Uint8ClampedArray;
+}
+
+/**
+ * Google マップ風の「現在地から向いている方向へ広がる青い扇形ビーム」の RGBA 画像を生成する。
+ * Canvas 2D に依存せず純粋計算で生成するため、Retina 端末でもエッジが滑らかで単体テストも容易。
+ * - 画像中心が現在地ドットの中心と一致し、真上（-Y 方向）を 0°（北）として描画する
+ * - MapLibre 側で icon-rotation-alignment: 'map' と icon-rotate: heading を指定して回転させる
+ */
+export function createHeadingConeImage(size = 96): HeadingConeImage {
+  const data = new Uint8ClampedArray(size * size * 4);
+  const center = (size - 1) / 2;
+  const maxRadius = size * 0.48;
+  const innerRadius = size * 0.06;
+  const halfAngleRad = (34 * Math.PI) / 180;
+  const edgeSoftnessRad = (6 * Math.PI) / 180;
+
+  // Google マップ現在地ドットと同系色（#1a73e8）
+  const rColor = 26;
+  const gColor = 115;
+  const bColor = 232;
+  const maxOpacity = 0.52;
+
+  for (let y = 0; y < size; y += 1) {
+    for (let x = 0; x < size; x += 1) {
+      const dx = x - center;
+      const dy = y - center;
+      const dist = Math.hypot(dx, dy);
+      if (dist < innerRadius || dist > maxRadius) {
+        continue;
+      }
+
+      // 真上（-Y）を 0 rad とした角度差を算出する
+      const absAngle = Math.abs(Math.atan2(dx, -dy));
+      if (absAngle > halfAngleRad) {
+        continue;
+      }
+
+      // 中心から外側へ滑らかに薄くなる放射減衰
+      const radialProgress = (dist - innerRadius) / (maxRadius - innerRadius);
+      const radialFade = (1 - radialProgress) ** 1.65;
+
+      // 扇形の左右端をアンチエイリアス風にぼかす
+      const edgeFade =
+        absAngle > halfAngleRad - edgeSoftnessRad
+          ? Math.max(0, (halfAngleRad - absAngle) / edgeSoftnessRad)
+          : 1;
+
+      const alpha = Math.round(255 * maxOpacity * radialFade * edgeFade);
+      if (alpha <= 0) {
+        continue;
+      }
+
+      const offset = (y * size + x) * 4;
+      data[offset] = rColor;
+      data[offset + 1] = gColor;
+      data[offset + 2] = bColor;
+      data[offset + 3] = alpha;
+    }
+  }
+
+  return { width: size, height: size, data };
+}
