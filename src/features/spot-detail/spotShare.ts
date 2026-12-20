@@ -6,7 +6,6 @@ export const SPOT_QUERY_PARAM = 'spot';
 export interface SpotSharePayload {
   readonly title: string;
   readonly text: string;
-  readonly url: string;
 }
 
 export type ShareSpotResult = 'shared' | 'copied' | 'cancelled' | 'failed';
@@ -55,15 +54,18 @@ export function buildUrlWithSpotParam(currentHref: string, spotId: string | null
 }
 
 /**
- * OS 共有シート（Web Share API）へ渡すタイトル・説明文・URL を組み立てる。
+ * OS 共有シート（Web Share API）へ渡すタイトルと本文を組み立てる。
+ * iOS Safari では text と url を同時に渡して「コピー」を選ぶと url が欠落し
+ * text のみ保存される既知の挙動があるため、url プロパティは分けず text に改行付きで含める。
+ * これにより、コピー時も LINE / メッセージ等の共有先でも説明文と URL の両方が確実に渡る。
  */
 export function buildSpotSharePayload(spot: CompiledSpot, shareUrl: string): SpotSharePayload {
   const firstWorkTitle = spot.appearances[0]?.workTitle;
   const title = `${spot.name} | Yui's Map`;
-  const text = firstWorkTitle
+  const description = firstWorkTitle
     ? `${spot.name}（${firstWorkTitle}）- Yui's Map 聖地巡礼マップ`
     : `${spot.name} - Yui's Map 聖地巡礼マップ`;
-  return { title, text, url: shareUrl };
+  return { title, text: `${description}\n${shareUrl}` };
 }
 
 /**
