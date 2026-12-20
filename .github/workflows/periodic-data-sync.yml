@@ -1,0 +1,287 @@
+# 定期データ収集・鮮度維持ワークフロー
+# 毎週月曜 04:00 JST（日曜 19:00 UTC）および手動実行（workflow_dispatch）で以下を自動実行する。
+#   1. 全国ロケ地ガイドの新作・新規ロケ地チェック＋住所/最寄り駅/OSM営業状態/OSM・公式JSON-LD営業時間の補完 → 差分PR自動作成
+#   2. 出典・公式URLのリンク切れ/閉業兆候＋任意ホットペッパーAPI差分チェック → GitHub Issue自動レポート更新
+name: Periodic Data Sync & Health Check
+
+on:
+  schedule:
+    # 毎週月曜 04:00 JST（UTC 日曜 19:00）
+    - cron: '0 19 * * 0'
+  workflow_dispatch:
+    inputs:
+      run_loca_ash_fetch:
+        description: 全国ロケ地ガイド（loca-ash）の新作・更新チェックを実行する
+        type: boolean
+        default: true
+      run_enrichment:
+        description: 住所・最寄り駅・OSM営業状態・OSM/公式JSON-LD営業時間の自動補完を実行する
+        type: boolean
+        default: true
+      run_health_check:
+        description: URLリンク切れ・閉業兆候・ホットペッパーAPI差分チェックを実行する
+        type: boolean
+        default: true
+      dry_run:
+        description: PRおよびIssueを作成せず動作確認のみ行う
+        type: boolean
+        default: false
+
+concurrency:
+  group: periodic-data-sync
+  cancel-in-progress: false
+
+jobs:
+  # ジョブ1: 外部データ収集・自動補完 → 検証・ビルド通過時のみ差分PRを作成
+  sync-and-pr:
+    name: sync-and-pr
+    if: >-
+      github.event_name == 'schedule' ||
+      inputs.run_loca_ash_fetch == true ||
+      inputs.run_enrichment == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v7
+
+      - name: Node.js のセットアップ
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: 依存パッケージのインストール
+        run: npm ci
+
+      - name: Playwright Chromium のセットアップ（全国ロケ地ガイド取得時）
+        if: github.event_name == 'schedule' || inputs.run_loca_ash_fetch == true
+        run: npx playwright install --with-deps chromium
+
+      - name: 全国ロケ地ガイドの新規・更新データ取得
+        id: fetch_loca_ash
+        if: github.event_name == 'schedule' || inputs.run_loca_ash_fetch == true
+        # 外部サイトの一時的なメンテナンス・障害で後続のOSM/JSON-LD更新を止めないよう継続可能にする
+        continue-on-error: true
+        run: npm run data:fetch -- --delay-ms 3500
+
+      - name: 原本データの初回統合インポート
+        run: npm run data:import
+
+      - name: 都道府県・市区町村の未設定補完
+        if: github.event_name == 'schedule' || inputs.run_enrichment == true
+        continue-on-error: true
+        run: npm run data:enrich-locations
+
+      - name: 最寄り駅の未設定補完
+        if: github.event_name == 'schedule' || inputs.run_enrichment == true
+        continue-on-error: true
+        run: npm run data:enrich-stations
+
+      - name: 営業状況不明スポットの OSM 自動照合
+        if: github.event_name == 'schedule' || inputs.run_enrichment == true
+        continue-on-error: true
+        run: npm run data:enrich-status -- --provider osm-api
+
+      - name: 営業時間未登録店舗の自動補完（公式 JSON-LD + OSM）
+        if: github.event_name == 'schedule' || inputs.run_enrichment == true
+        continue-on-error: true
+        run: npm run data:enrich-hours -- --provider all
+
+      - name: オーバーライド更新分の再統合インポート
+        run: npm run data:import
+
+      - name: Biome による Lint およびフォーマット検証
+        run: npm run lint
+
+      - name: TypeScript 型チェック
+        run: npm run typecheck
+
+      - name: Vitest 単体テストの実行
+        run: npm test
+
+      - name: スポットおよび作品 YAML の厳格整合性検証
+        run: npm run data:validate
+
+      - name: ビルド用インデックス生成および本番ビルド検証
+        run: npm run build
+
+      - name: 自動更新サマリーおよび自動マージ安全ガード判定
+        id: diff_check
+        env:
+          HAS_DATA_SYNC_TOKEN: ${{ secrets.DATA_SYNC_TOKEN != '' }}
+        run: |
+          git status --short
+          if git diff --quiet data/; then
+            echo "has_diff=false" >> "$GITHUB_OUTPUT"
+            echo "can_auto_merge=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "has_diff=true" >> "$GITHUB_OUTPUT"
+
+          # 1. data/ 以外のファイル変更が混入していないか確認する
+          NON_DATA_DIFF=$(git status --porcelain | awk '{print $2}' | grep -v '^data/' || true)
+          # 2. 閉業・解体への大量変更（10件以上）は誤照合防止のため手動レビューに回す
+          CLOSED_ADDED=$(git diff -U0 data/spots/spots.yml | grep -Ec '^\+\s+ステータス:\s*(閉業|解体・現存せず)\s*$' || true)
+          echo "closed_added=${CLOSED_ADDED}" >> "$GITHUB_OUTPUT"
+
+          if [ "$HAS_DATA_SYNC_TOKEN" != "true" ]; then
+            echo "can_auto_merge=false" >> "$GITHUB_OUTPUT"
+            echo "auto_merge_reason=DATA_SYNC_TOKEN が未設定のため手動レビューPRのみ作成" >> "$GITHUB_OUTPUT"
+          elif [ -n "$NON_DATA_DIFF" ]; then
+            echo "can_auto_merge=false" >> "$GITHUB_OUTPUT"
+            echo "auto_merge_reason=data/ 以外の変更を検出したため手動レビュー必須" >> "$GITHUB_OUTPUT"
+          elif [ "$CLOSED_ADDED" -ge 10 ]; then
+            echo "can_auto_merge=false" >> "$GITHUB_OUTPUT"
+            echo "auto_merge_reason=閉業・解体への変更が${CLOSED_ADDED}件（上限10件）に達したため手動レビュー必須" >> "$GITHUB_OUTPUT"
+          else
+            echo "can_auto_merge=true" >> "$GITHUB_OUTPUT"
+            echo "auto_merge_reason=全安全ガード通過（CI合格後に自動マージ）" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: データ定期更新 Pull Request の自動作成・更新
+        id: create_pr
+        if: steps.diff_check.outputs.has_diff == 'true' && inputs.dry_run != true
+        uses: peter-evans/create-pull-request@v8
+        with:
+          # DATA_SYNC_TOKEN（Fine-grained PAT / GitHub App）設定時は PR に対して ci-check が自動起動し Auto-merge 可能になる
+          token: ${{ secrets.DATA_SYNC_TOKEN || github.token }}
+          branch: automation/periodic-data-sync
+          delete-branch: true
+          commit-message: 'chore(data): 定期自動収集によるスポット・営業時間データ更新'
+          title: 'chore(data): 週次自動収集によるスポット・営業時間データ更新'
+          body: |
+            ## 概要
+            定期自動収集ワークフロー（`.github/workflows/periodic-data-sync.yml`）により検出された最新データ差分です。
+
+            ### 実行パイプライン
+            - 全国ロケ地ガイド（`loca-ash`）新規・更新取得: `${{ steps.fetch_loca_ash.outcome }}`
+            - 所在地・最寄り駅・OSM営業状態・OSM/公式JSON-LD営業時間の未設定補完
+            - `lint` / `typecheck` / `test` / `data:validate` / `build` すべて合格済み
+
+            ### 自動マージ判定
+            - 自動マージ可否: `${{ steps.diff_check.outputs.can_auto_merge }}`（${{ steps.diff_check.outputs.auto_merge_reason }}）
+            - 閉業・解体への新規変更件数: `${{ steps.diff_check.outputs.closed_added }}` 件
+          labels: |
+            automated-data-sync
+
+      - name: 安全ガード通過 PR の自動マージ（Auto-merge）を有効化
+        if: >-
+          steps.create_pr.outputs.pull-request-url != '' &&
+          steps.diff_check.outputs.can_auto_merge == 'true' &&
+          inputs.dry_run != true
+        env:
+          PR_URL: ${{ steps.create_pr.outputs.pull-request-url }}
+          GH_TOKEN: ${{ secrets.DATA_SYNC_TOKEN }}
+        run: gh pr merge --auto --squash "$PR_URL"
+
+  # ジョブ2: URLリンク切れ・閉業兆候・ホットペッパーAPI差分チェック → GitHub Issue レポート更新
+  health-check-report:
+    name: health-check-report
+    if: github.event_name == 'schedule' || inputs.run_health_check == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v7
+
+      - name: Node.js のセットアップ
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: 依存パッケージのインストール
+        run: npm ci
+
+      - name: URL死活・閉業兆候および任意ホットペッパーAPI照合の実行
+        env:
+          # 未設定時はホットペッパー照合のみ自動スキップされる（リクルート規約遵守のためYAML保存は行わない）
+          HOTPEPPER_API_KEY: ${{ secrets.HOTPEPPER_API_KEY }}
+        run: >-
+          npm run data:check-health -- --only-open
+          --report-json work/health-report.json
+          --report-md work/health-report.md
+
+      - name: 要確認レポートの GitHub Issue 作成または更新
+        if: inputs.dry_run != true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = await import('node:fs/promises');
+            const reportJson = JSON.parse(await fs.readFile('work/health-report.json', 'utf-8'));
+            const reportMd = await fs.readFile('work/health-report.md', 'utf-8');
+            const actionableCount =
+              reportJson.brokenUrls.length +
+              reportJson.closureSignals.length +
+              reportJson.hotpepperFindings.length;
+
+            const labelName = 'data-health-check';
+            const issueTitle = '[自動レポート] スポットURLリンク切れ・閉業兆候・営業時間差分チェック';
+
+            // ラベルが存在しない場合は自動作成する
+            try {
+              await github.rest.issues.getLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: labelName,
+              });
+            } catch {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: labelName,
+                color: 'd93f0b',
+                description: '定期ヘルスチェックで検出された要確認スポットレポート',
+              });
+            }
+
+            const existingIssues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: labelName,
+              per_page: 5,
+            });
+            const targetIssue = existingIssues.data[0];
+
+            if (actionableCount === 0) {
+              core.info('要確認項目は 0 件でした。');
+              if (targetIssue) {
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: targetIssue.number,
+                  body: reportMd,
+                  state: 'closed',
+                });
+                core.info(`既存レポート Issue #${targetIssue.number} をクローズしました。`);
+              }
+              return;
+            }
+
+            if (targetIssue) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: targetIssue.number,
+                title: issueTitle,
+                body: reportMd,
+              });
+              core.info(`既存レポート Issue #${targetIssue.number} を最新結果で更新しました。`);
+            } else {
+              const created = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: issueTitle,
+                body: reportMd,
+                labels: [labelName],
+              });
+              core.info(`新規レポート Issue #${created.data.number} を作成しました。`);
+            }

@@ -78,6 +78,11 @@
     参照するタイミング:
       - スポット詳細の飲食メモセクション・最寄りスポット配置、カテゴリフィルタ、複数出典マージ、飲食店メニュー/エピソードデータを実装・保守するとき
 
+  - ファイルパス: docs/design/hours-enrichment-and-periodic-automation.yml
+    概要: 本人登場122件の営業時間・ステータス・公式URL非破壊反映、JSON-LD営業時間抽出、URL死活・閉業兆候・ホットペッパーAPI差分チェック、および週次GitHub Actions自動PR/Issueワークフローの設計
+    参照するタイミング:
+      - enrich-opening-hours 拡張、check-spot-health 実装、および .github/workflows/periodic-data-sync.yml の構築・運用を行うとき
+
   - ファイルパス: docs/design/spot-share-and-deep-link.yml
     概要: スポット詳細ヘッダの共有ボタン（Web Share API / Clipboard API）、?spot=<id> によるURLディープリンクとアドレスバー同期、初期アクセス時のフィルタ自動調整および地図カメラ反映保証の設計
     参照するタイミング:

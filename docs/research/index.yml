@@ -64,6 +64,11 @@
     参照するタイミング:
       - スポット詳細シートの飲食メモ・最寄りスポット配置改修、出典URLメンテナンス、飲食店メニュー・エピソードデータを更新するとき
 
+  - ファイルパス: docs/research/hours-enrichment-and-periodic-automation.yml
+    概要: 本人登場あり時間未登録122件の営業時間・存続状態・公式URL追加調査結果と、JSON-LD・ホットペッパーグルメAPI（24時間キャッシュ規約含む）・URLヘルスチェック・GitHub Actions最新安定版（v7/v8/v9）の技術調査結果
+    参照するタイミング:
+      - 営業時間データの追加調査・マージや、GitHub Actions による週次データ自動収集・ヘルスチェック基盤を設計・保守するとき
+
   - ファイルパス: docs/research/spot-share-and-deep-link.yml
     概要: スポット詳細の共有ボタン（Web Share API / Clipboard API）およびクエリパラメータ（?spot=<id>）によるURLディープリンク・エッジケースの技術調査結果
     参照するタイミング:
