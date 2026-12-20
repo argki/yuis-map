@@ -20,6 +20,7 @@ function createSpot(id: string, name: string, lat: number, lng: number): Compile
     yuiAppeared: true,
     category: '飲食店',
     description: 'テスト',
+    gourmetMemo: null,
     appearances: [],
     workIds: [],
     years: [2020],

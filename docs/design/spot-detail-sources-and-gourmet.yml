@@ -1,0 +1,98 @@
+設計領域: スポット詳細UI改善・未リンク出典URL全件リンク化・飲食店メニュー及びエピソード専用セクション設計
+作成日: "2026-12-20"
+参照調査資料: docs/research/spot-detail-sources-and-gourmet.yml
+
+1_スポット詳細UI設計（src/features/spot-detail/SpotBottomSheet.tsx）:
+  Web版リンク文言の簡略化:
+    対象箇所: iOS / iPadOS 端末で Google マップ直接起動ボタン下に表示するサブリンク
+    変更内容: "「アプリ未導入時は Web 版で開く」 -> 「Web版で開く」"
+  一番近いスポット導線の最下部移設:
+    移設先: ボトムシート最下部（データ出典セクションの下、Divider の後）
+    誤認防止デザイン:
+      - セクション見出しを控えめな caption で「近くの別スポット（距離）」と明示し、現在表示中スポットの作品情報と混同させない。
+      - 目立ちすぎる青字ヘッダ付き大型カードを避け、コンパクトなリンク調の Paper（または控えめな ListItemButton）として配置する。
+      - 作品名は括弧付きサブ情報として補足し、タップで別スポットへ遷移する導線であることを矢印アイコンで明示する。
+  飲食・訪問メモ専用セクションの新設:
+    表示位置: 「登場作品」セクションと「データ出典」セクションの間（`spot.gourmetMemo` が存在しメニューまたはエピソードが1件以上ある場合のみ表示）
+    セクション構成:
+      見出し: "メニュー・お店エピソード"（RestaurantIcon 付き subtitle2）
+      メニュー一覧表示:
+        - サブ見出し「食べた可能性のあるメニュー」
+        - 各メニューを視認しやすいブロック（メニュー名太字＋補足キャプション：番組実食・劇中登場・おめざ紹介・口コミ等の確度・文脈を明示）で一覧表示する。
+      エピソード一覧表示:
+        - サブ見出し「店員さん談・訪問エピソード」
+        - 店員さんから聞いた話、座った席、サイン掲示の有無、撮影時裏話などを箇条書きで簡潔に表示する。
+      注意事項の明示:
+        - 劇中メニューや口コミ・個人ブログ由来の情報が含まれるため、出典は直下の「データ出典」リンクから確認できる導線とする。
+
+2_データスキーマおよびコンパイルインデックス拡張設計:
+  新規スキーマ型（src/shared/schema/spot-schema.ts）:
+    SpotMenuItemSchema:
+      メニュー名: "string（min 1）"
+      補足: "string（min 1） | null（default null）"
+    SpotGourmetMemoSchema:
+      メニュー一覧: "SpotMenuItemSchema[]（default []）"
+      エピソード一覧: "string[]（default []）"
+    SpotRecordSchema への追加:
+      飲食メモ: "SpotGourmetMemoSchema.nullable().default(null)"
+    SpotOverrideEntrySchema への追加:
+      飲食メモ: "SpotGourmetMemoSchema.nullable().optional()"
+      出典追加: "z.array(SpotSourceSchema).optional()"
+  キュレーション原本スキーマ拡張（scripts/adapters/curated-media/schema.ts）:
+    CuratedSpotEntrySchema への追加:
+      飲食メモ: "SpotGourmetMemoSchema.nullable().optional()"
+      追加出典一覧: >-
+        z.array(z.object({ ソース名, 参照URL, 取得日 })).default([])
+        （メイン出典に加えて、口コミ・個人ブログ・報道・店舗公式等の複数出典を原本側で保持可能にする）
+  正規化・マージ処理拡張（scripts/lib/spot-transform.ts）:
+    飲食メモマージ規則:
+      - 原本フィーチャ側の飲食メモと複数レコード統合時のメニュー・エピソードを重複除去しつつ統合する。
+      - spot-overrides.yml に飲食メモが指定されている場合は優先適用する。
+    出典追加マージ規則:
+      - curated-media の追加出典一覧および spot-overrides.yml の出典追加をスポットの出典一覧へ非破壊マージする。
+      - 同一（参照URL または ソースID＋ソース名）の重複追加を防止し、決定論的ソートで安定出力する。
+  フロントエンド配信型拡張（src/shared/types/spot-index.ts / scripts/build-spot-index.ts）:
+    CompiledSpotGourmetMemo:
+      menus: "readonly { readonly name: string; readonly note: string | null }[]"
+      episodes: "readonly string[]"
+    CompiledSpot への追加:
+      gourmetMemo: "CompiledSpotGourmetMemo | null"
+    全文検索インデックス拡充:
+      - searchTokens に飲食メモのメニュー名・補足・エピソード一覧を追加し、「チーズどら焼」「魚のフライ」「生親子丼」「爆弾ハンバーグ」等のメニュー名でも即検索可能にする。
+
+3_データ更新・品質改善方針:
+  未リンク出典88件の全件URL補完:
+    対象ファイル: "data/raw/curated-media/*.yml（全5ファイル）"
+    ルール: >-
+      HTTP 200（または確認済み有効ページ）かつ HTML タイトル一致を実検証した実URLのみを記述する。
+      Google grounding リダイレクト URL は一切残さない。
+      URLに合わせてソース名も実際のリンク先媒体名へ整合させる。
+  飲食店60件の飲食メモおよび出典リンク追加:
+    curated-media 由来スポット（29件）: >-
+      data/raw/curated-media/*.yml の各スポットに 飲食メモ（メニュー一覧・エピソード一覧）および
+      追加出典一覧（検証済み HTTP 200 URL）を直接記載する。
+    loca-ash 由来スポット（31件）: >-
+      data/overrides/spot-overrides.yml に 飲食メモ および 出典追加（検証済み HTTP 200 URL）を記載し、
+      data:import 再実行時にも非破壊で維持されるようにする。
+  カテゴリ誤分類17件および営業状態最新化:
+    - 非飲食店17件のカテゴリを「商業施設」または「その他」へ spot-overrides.yml で修正する。
+    - 酔の助神保町本店（解体・現存せず）、Kahemi Cafe（閉業）、LA・PLACE（休業中・建替中）、
+      珈琲大使館虎の門店（移転メモ）、第八蛸華丸原宿表参道店（現・笑たこメモ）、
+      中国飯店市ヶ谷店・保田食堂 萬壽山（営業中へ適正化）、居酒屋にいがた（本人登場: false）を更新する。
+  再構築・検証フロー:
+    - npm run data:import -> npm run data:enrich-stations -> npm run data:validate -> npm run data:build
+    - 既存・新規単体テスト（Vitest）・型チェック（tsc）・Biomeフォーマット/リントを実行し全件パスを確認する。
+
+4_カテゴリフィルタ設計（検索・詳細フィルタ・スポット詳細連携）:
+  フィルタ状態拡張（src/features/filter/filterSpots.ts）:
+    新規フィールド: "selectedCategories: readonly SpotCategory[]（初期値 []）"
+    結合規則: "カテゴリ内は複数選択 OR 結合、他条件（作品・時期・営業状態・距離等）とは AND 結合"
+    バッジ集計: "countActiveFilterGroups に selectedCategories.length > 0 を 1 グループとして加算"
+  詳細フィルタパネル（src/features/filter/FilterPanel.tsx）:
+    配置: "「出演作品・媒体」と「時期」の間に「カテゴリ（飲食店・公園など）」セクションを配置"
+    UI: "SPOT_CATEGORIES 全9種をスポット件数付き Chip（categoryCounts 利用）で複数選択トグル可能にする"
+  上部検索バー・クイックチップ（src/features/search/SearchOverlay.tsx）:
+    クイックチップ: "「作品で絞る」の隣に「カテゴリで絞る」チップを配置（1件選択時はカテゴリ名、複数時は「カテゴリ (N)」を表示し、タップで詳細フィルタを開く）"
+    検索サジェスト: "入力語がカテゴリ名（正規化一致）にマッチした場合、「カテゴリで絞り込む」候補として即時提示しワンタップ適用可能にする"
+  スポット詳細連携（src/features/spot-detail/SpotBottomSheet.tsx）:
+    カテゴリチップ連携: "スポット詳細ヘッダのカテゴリ Chip をタップした際、該当カテゴリで絞り込み一覧表示する（登場作品チップと統一操作）"

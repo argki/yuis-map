@@ -48,6 +48,22 @@ export interface CompiledOpeningHours {
 }
 
 /**
+ * フロントエンド配信用の飲食店メニュー情報。
+ */
+export interface CompiledSpotMenuItem {
+  readonly name: string;
+  readonly note: string | null;
+}
+
+/**
+ * フロントエンド配信用の飲食店メニュー・店員談・訪問エピソード情報。
+ */
+export interface CompiledSpotGourmetMemo {
+  readonly menus: readonly CompiledSpotMenuItem[];
+  readonly episodes: readonly string[];
+}
+
+/**
  * ブラウザでのパース負荷とメモリ消費を最小化するため、
  * YAML からビルド時に変換・正規化済み検索テキストを付与したスポットレコード。
  */
@@ -69,6 +85,7 @@ export interface CompiledSpot {
   readonly yuiAppeared: boolean;
   readonly category: SpotCategory;
   readonly description: string;
+  readonly gourmetMemo: CompiledSpotGourmetMemo | null;
   readonly appearances: readonly CompiledSpotAppearance[];
   readonly workIds: readonly string[];
   readonly years: readonly number[];

@@ -1,4 +1,8 @@
-import type { BusinessStatus, DecadeBucket } from '../../shared/schema/spot-schema.js';
+import type {
+  BusinessStatus,
+  DecadeBucket,
+  SpotCategory,
+} from '../../shared/schema/spot-schema.js';
 import type { CompiledSpot } from '../../shared/types/spot-index.js';
 import {
   calculateDistanceMeters,
@@ -24,6 +28,7 @@ export interface SpatialOrigin {
 export interface FilterState {
   readonly keyword: string;
   readonly selectedWorkIds: readonly string[];
+  readonly selectedCategories: readonly SpotCategory[];
   readonly selectedDecades: readonly DecadeBucket[];
   readonly yearRange: readonly [number, number] | null;
   readonly selectedStatuses: readonly BusinessStatus[];
@@ -81,6 +86,7 @@ export function createInitialFilterState(): FilterState {
   return {
     keyword: '',
     selectedWorkIds: [],
+    selectedCategories: [],
     selectedDecades: [],
     yearRange: null,
     selectedStatuses: [],
@@ -102,6 +108,7 @@ export function filterAndRankSpots(
 ): FilteredSpotItem[] {
   const tokens = tokenizeSearchQuery(filter.keyword);
   const workIdSet = new Set(filter.selectedWorkIds);
+  const categorySet = new Set(filter.selectedCategories);
   const decadeSet = new Set(filter.selectedDecades);
   const statusSet = new Set(filter.selectedStatuses);
   const hasExplicitClosedStatus = filter.selectedStatuses.some((status) =>
@@ -131,6 +138,11 @@ export function filterAndRankSpots(
 
     // 2. 作品タイトル複数選択（OR 結合）
     if (workIdSet.size > 0 && !spot.workIds.some((id) => workIdSet.has(id))) {
+      continue;
+    }
+
+    // 2.5. 施設カテゴリ複数選択（OR 結合）
+    if (categorySet.size > 0 && !categorySet.has(spot.category)) {
       continue;
     }
 
@@ -214,6 +226,9 @@ export function countActiveFilterGroups(filter: FilterState): number {
     count += 1;
   }
   if (filter.selectedWorkIds.length > 0) {
+    count += 1;
+  }
+  if (filter.selectedCategories.length > 0) {
     count += 1;
   }
   if (filter.selectedDecades.length > 0 || filter.yearRange !== null) {

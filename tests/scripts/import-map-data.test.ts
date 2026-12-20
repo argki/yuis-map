@@ -3,6 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { strToU8, zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
+import type { ImportedRawFeature } from '../../scripts/adapters/import-types.js';
 import { locaAshImportAdapter } from '../../scripts/adapters/loca-ash/importer.js';
 import {
   buildNormalizedDocuments,
@@ -224,6 +225,111 @@ describe('原本マップデータ変換パイプライン（GeoJSON / KML / KMZ
     const nigehaji = result1.worksDoc.作品一覧.find((w) => w.作品ID === 'd201610_nigehaji');
     expect(nigehaji?.役名).toBe('森山みくり');
     expect(nigehaji?.別名一覧).toContain('逃げ恥');
+  });
+
+  it('飲食メモおよび複数出典（追加出典・オーバーライド出典追加）を重複除去しつつマージする', () => {
+    const spotId = buildDeterministicSpotId('テスト飲食店', 35.65, 139.7);
+    const feature: ImportedRawFeature = {
+      sourceId: 'curated-media',
+      sourceName: '番組公式記録',
+      sourceFileRelativePath: 'data/raw/curated-media/tv-and-variety.yml',
+      referenceUrl: 'https://example.com/official',
+      fetchedDate: '2026-12-20',
+      spotName: 'テスト飲食店',
+      rawDescription: '番組ロケで訪問',
+      lat: 35.65,
+      lng: 139.7,
+      workId: 'tv_test',
+      workTitle: 'テスト番組',
+      workCategory: 'バラエティ',
+      workYear: 2020,
+      workPeriodLabel: '2020年',
+      explicitCategory: '飲食店',
+      explicitGourmetMemo: {
+        メニュー一覧: [{ メニュー名: '特製定食', 補足: '番組実食' }],
+        エピソード一覧: ['店員さんが撮影時の様子を紹介'],
+      },
+      additionalSources: [
+        {
+          ソースID: 'curated-media',
+          ソース名: '番組公式記録（重複URL）',
+          参照URL: 'https://example.com/official',
+          元ファイル名: 'data/raw/curated-media/tv-and-variety.yml',
+          取得日: '2026-12-20',
+        },
+        {
+          ソースID: 'curated-media',
+          ソース名: '個人ブログ訪問記',
+          参照URL: 'https://example.com/blog',
+          元ファイル名: 'data/raw/curated-media/tv-and-variety.yml',
+          取得日: '2026-12-20',
+        },
+      ],
+    };
+
+    const overrides = OverridesDocumentSchema.parse({
+      スポット上書き一覧: [
+        {
+          スポットID: spotId,
+          飲食メモ: {
+            メニュー一覧: [
+              { メニュー名: '特製定食', 補足: '重複メニュー名' },
+              { メニュー名: '名物プリン', 補足: '口コミ情報' },
+            ],
+            エピソード一覧: ['2階窓際席で撮影'],
+          },
+          出典追加: [
+            {
+              ソースID: 'gourmet-research',
+              ソース名: '食べログ口コミ',
+              参照URL: 'https://example.com/tabelog',
+              元ファイル名: null,
+              取得日: '2026-12-20',
+            },
+          ],
+        },
+      ],
+      作品上書き一覧: [],
+    });
+
+    const result = buildNormalizedDocuments({
+      rawWorks: [
+        {
+          作品ID: 'tv_test',
+          タイトル: 'テスト番組',
+          別名一覧: [],
+          作品種別: 'バラエティ',
+          時期: {
+            開始年: 2020,
+            開始月: 1,
+            終了年: null,
+            時期表示ラベル: '2020年1月',
+            年代区分: '2020年代',
+          },
+          役名: null,
+          参照URL: 'https://example.com/official',
+        },
+      ],
+      rawFeatures: [feature],
+      overrides,
+    });
+
+    const spot = result.spotsDoc.スポット一覧[0];
+    expect(spot?.飲食メモ?.メニュー一覧).toHaveLength(2);
+    expect(spot?.飲食メモ?.メニュー一覧.map((m) => m.メニュー名)).toEqual([
+      '特製定食',
+      '名物プリン',
+    ]);
+    expect(spot?.飲食メモ?.エピソード一覧).toEqual([
+      '店員さんが撮影時の様子を紹介',
+      '2階窓際席で撮影',
+    ]);
+    // 同一URL（https://example.com/official）は重複排除され、3件になること
+    expect(spot?.出典一覧.map((s) => s.参照URL)).toEqual([
+      'https://example.com/blog',
+      'https://example.com/official',
+      'https://example.com/tabelog',
+    ]);
   });
 
   it('GeoJSON / KML / KMZ の各形式を locaAshImportAdapter で読み込める', async () => {

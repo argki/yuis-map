@@ -4,8 +4,18 @@ import {
   OpeningHoursSchema,
   SafeHttpUrlSchema,
   SpotCategorySchema,
+  SpotGourmetMemoSchema,
   WorkMasterSchema,
 } from '../../../src/shared/schema/spot-schema.js';
+
+/**
+ * キュレーション原本 YAML の出典エントリスキーマ。
+ */
+export const CuratedSourceEntrySchema = z.object({
+  ソース名: z.string().min(1),
+  参照URL: SafeHttpUrlSchema.nullable().default(null),
+  取得日: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+});
 
 /**
  * 雑誌・テレビ番組・未収録映画・CM/MV・公式イベント等のキュレーション原本 YAML の
@@ -38,15 +48,13 @@ export const CuratedSpotEntrySchema = z.object({
   本人登場: z.boolean().default(true),
   カテゴリ: SpotCategorySchema,
   説明: z.string().min(1),
+  飲食メモ: SpotGourmetMemoSchema.nullable().optional(),
   作品ID: z.string().min(1),
   時期年: z.number().int().min(1980).max(2100).nullable().optional(),
   時期ラベル: z.string().min(1).nullable().optional(),
   検索タグ: z.array(z.string().min(1)).default([]),
-  出典: z.object({
-    ソース名: z.string().min(1),
-    参照URL: SafeHttpUrlSchema.nullable().default(null),
-    取得日: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  }),
+  出典: CuratedSourceEntrySchema,
+  追加出典一覧: z.array(CuratedSourceEntrySchema).default([]),
 });
 
 export type CuratedSpotEntry = z.infer<typeof CuratedSpotEntrySchema>;

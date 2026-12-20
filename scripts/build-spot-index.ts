@@ -97,6 +97,8 @@ export function compileSpotIndex(
       spot.営業時間?.表示テキスト ?? '',
       spot.カテゴリ,
       spot.説明,
+      ...(spot.飲食メモ?.メニュー一覧.flatMap((menu) => [menu.メニュー名, menu.補足 ?? '']) ?? []),
+      ...(spot.飲食メモ?.エピソード一覧 ?? []),
       ...spot.検索タグ,
     ];
 
@@ -157,6 +159,17 @@ export function compileSpotIndex(
       yuiAppeared: spot.本人登場,
       category: spot.カテゴリ,
       description: spot.説明,
+      gourmetMemo:
+        spot.飲食メモ &&
+        (spot.飲食メモ.メニュー一覧.length > 0 || spot.飲食メモ.エピソード一覧.length > 0)
+          ? {
+              menus: spot.飲食メモ.メニュー一覧.map((menu) => ({
+                name: menu.メニュー名,
+                note: menu.補足,
+              })),
+              episodes: [...spot.飲食メモ.エピソード一覧],
+            }
+          : null,
       appearances,
       workIds: Array.from(workIdSet),
       years: Array.from(yearSet).sort((a, b) => b - a),

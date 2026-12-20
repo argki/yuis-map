@@ -110,7 +110,15 @@ export const curatedMediaImportAdapter: MapImportAdapter = {
           explicitOpeningHours: spot.営業時間 ?? null,
           explicitYuiAppeared: spot.本人登場,
           explicitCategory: spot.カテゴリ,
+          explicitGourmetMemo: spot.飲食メモ ?? null,
           extraTags: spot.検索タグ,
+          additionalSources: spot.追加出典一覧.map((extra) => ({
+            ソースID: doc.ソースID,
+            ソース名: extra.ソース名,
+            参照URL: extra.参照URL,
+            元ファイル名: relativePath,
+            取得日: extra.取得日,
+          })),
         });
       }
     }

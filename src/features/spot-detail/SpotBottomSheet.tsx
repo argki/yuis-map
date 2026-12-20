@@ -8,6 +8,7 @@ import MapIcon from '@mui/icons-material/Map';
 import MovieIcon from '@mui/icons-material/Movie';
 import NearMeIcon from '@mui/icons-material/NearMe';
 import PlaceIcon from '@mui/icons-material/Place';
+import RestaurantIcon from '@mui/icons-material/Restaurant';
 import TrainIcon from '@mui/icons-material/Train';
 import {
   Alert,
@@ -29,6 +30,7 @@ import { useState } from 'react';
 import {
   type BusinessStatus,
   formatNearestStationSummary,
+  type SpotCategory,
 } from '../../shared/schema/spot-schema.js';
 import type { CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { resolveSpotHoursBadge } from '../../shared/utils/opening-hours.js';
@@ -56,9 +58,11 @@ interface SpotBottomSheetProps {
   readonly minYear: number;
   readonly maxYear: number;
   readonly statusCounts: Readonly<Record<BusinessStatus, number>>;
+  readonly categoryCounts: Readonly<Record<SpotCategory, number>>;
   readonly onChangeMode: (mode: SheetMode) => void;
   readonly onSelectSpot: (spotId: string) => void;
   readonly onSelectWorkFilter: (workId: string) => void;
+  readonly onSelectCategoryFilter: (category: SpotCategory) => void;
   readonly onUpdateFilter: (updater: (prev: FilterState) => FilterState) => void;
   readonly onResetFilters: () => void;
 }
@@ -80,9 +84,11 @@ export function SpotBottomSheet({
   minYear,
   maxYear,
   statusCounts,
+  categoryCounts,
   onChangeMode,
   onSelectSpot,
   onSelectWorkFilter,
+  onSelectCategoryFilter,
   onUpdateFilter,
   onResetFilters,
 }: SpotBottomSheetProps) {
@@ -150,7 +156,12 @@ export function SpotBottomSheet({
               title={hoursBadge.ariaLabel}
               aria-label={hoursBadge.ariaLabel}
             />
-            <Chip size="small" label={spot.category} variant="outlined" />
+            <Chip
+              size="small"
+              label={spot.category}
+              variant="outlined"
+              onClick={() => onSelectCategoryFilter(spot.category)}
+            />
             {!spot.yuiAppeared && (
               <Chip size="small" label="作品関連（本人未出演）" variant="outlined" />
             )}
@@ -263,51 +274,11 @@ export function SpotBottomSheet({
                 color="text.secondary"
                 underline="hover"
               >
-                アプリ未導入時は Web 版で開く
+                Web版で開く
               </Link>
             )}
           </Stack>
         </Box>
-
-        {/* 選択中スポットから一番近い別スポットへの 1 タップ遷移リンク */}
-        {nearestOther && (
-          <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
-            <ListItemButton
-              onClick={() => onSelectSpot(nearestOther.spot.id)}
-              sx={{ py: 1, px: 1.5 }}
-            >
-              <Stack
-                direction="row"
-                spacing={1}
-                sx={{ width: '100%', alignItems: 'center', justifyContent: 'space-between' }}
-              >
-                <Box sx={{ minWidth: 0, flex: 1 }}>
-                  <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
-                    <NearMeIcon color="primary" sx={{ fontSize: 14 }} />
-                    <Typography variant="caption" color="primary" sx={{ fontWeight: 700 }}>
-                      一番近いスポット（{formatDistanceLabel(nearestOther.distanceMeters)}）
-                    </Typography>
-                  </Stack>
-                  <Typography variant="subtitle2" noWrap sx={{ fontWeight: 700, mt: 0.25 }}>
-                    {nearestOther.spot.name}
-                  </Typography>
-                  <Typography
-                    variant="caption"
-                    color="text.secondary"
-                    noWrap
-                    sx={{ display: 'block' }}
-                  >
-                    {resolveSpotHoursBadge(nearestOther.spot).label}
-                    {nearestOther.spot.appearances[0]?.workTitle
-                      ? ` ・ ${nearestOther.spot.appearances[0].workTitle}`
-                      : ''}
-                  </Typography>
-                </Box>
-                <ArrowForwardIcon color="action" fontSize="small" sx={{ flexShrink: 0 }} />
-              </Stack>
-            </ListItemButton>
-          </Paper>
-        )}
 
         {/* 登場作品シーンとは独立した施設概要がある場合のみ「スポット概要」を表示し重複を防ぐ */}
         {standaloneDescription && (
@@ -377,6 +348,82 @@ export function SpotBottomSheet({
           </Stack>
         </Box>
 
+        {/* 飲食・訪問メモ（食べた可能性のあるメニュー・店員談・座席やサイン等のエピソード） */}
+        {spot.gourmetMemo &&
+          (spot.gourmetMemo.menus.length > 0 || spot.gourmetMemo.episodes.length > 0) && (
+            <>
+              <Divider />
+              <Box>
+                <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', mb: 1 }}>
+                  <RestaurantIcon fontSize="small" color="primary" />
+                  <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
+                    メニュー・お店エピソード
+                  </Typography>
+                </Stack>
+                <Stack spacing={1.25}>
+                  {spot.gourmetMemo.menus.length > 0 && (
+                    <Box>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ fontWeight: 700, display: 'block', mb: 0.5 }}
+                      >
+                        食べた可能性のあるメニュー
+                      </Typography>
+                      <Stack spacing={0.75}>
+                        {spot.gourmetMemo.menus.map((menu) => (
+                          <Paper
+                            key={menu.name}
+                            variant="outlined"
+                            sx={{ px: 1.25, py: 0.75, borderRadius: 1.5 }}
+                          >
+                            <Typography variant="body2" sx={{ fontWeight: 700 }}>
+                              {menu.name}
+                            </Typography>
+                            {menu.note && (
+                              <Typography
+                                variant="caption"
+                                color="text.secondary"
+                                sx={{ display: 'block', mt: 0.25, lineHeight: 1.5 }}
+                              >
+                                {menu.note}
+                              </Typography>
+                            )}
+                          </Paper>
+                        ))}
+                      </Stack>
+                    </Box>
+                  )}
+
+                  {spot.gourmetMemo.episodes.length > 0 && (
+                    <Box>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        sx={{ fontWeight: 700, display: 'block', mb: 0.5 }}
+                      >
+                        店員さん談・訪問エピソード
+                      </Typography>
+                      <Stack component="ul" spacing={0.5} sx={{ m: 0, pl: 2.25 }}>
+                        {spot.gourmetMemo.episodes.map((episode) => (
+                          <Typography
+                            key={episode}
+                            component="li"
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{ lineHeight: 1.6 }}
+                          >
+                            {episode}
+                          </Typography>
+                        ))}
+                      </Stack>
+                    </Box>
+                  )}
+                </Stack>
+              </Box>
+            </>
+          )}
+
         {/* 出典情報 */}
         {spot.sources.length > 0 && (
           <>
@@ -391,7 +438,9 @@ export function SpotBottomSheet({
               </Typography>
               <Stack spacing={0.5} sx={{ mt: 0.5 }}>
                 {spot.sources.map((source) => (
-                  <Box key={`${source.sourceId}:${source.referenceUrl ?? source.fetchedDate}`}>
+                  <Box
+                    key={`${source.sourceId}:${source.sourceName}:${source.referenceUrl ?? source.fetchedDate}`}
+                  >
                     {source.referenceUrl ? (
                       <Link
                         href={source.referenceUrl}
@@ -410,6 +459,51 @@ export function SpotBottomSheet({
                   </Box>
                 ))}
               </Stack>
+            </Box>
+          </>
+        )}
+
+        {/* 選択中スポットとの誤認を防ぐため、一番近い別スポットへのリンクは最下部へ控えめに配置する */}
+        {nearestOther && (
+          <>
+            <Divider />
+            <Box>
+              <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center', mb: 0.5 }}>
+                <NearMeIcon sx={{ fontSize: 14, color: 'text.secondary' }} />
+                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
+                  一番近い別のスポット（{formatDistanceLabel(nearestOther.distanceMeters)}）
+                </Typography>
+              </Stack>
+              <Paper variant="outlined" sx={{ borderRadius: 1.5, overflow: 'hidden' }}>
+                <ListItemButton
+                  onClick={() => onSelectSpot(nearestOther.spot.id)}
+                  sx={{ py: 0.75, px: 1.25 }}
+                >
+                  <Stack
+                    direction="row"
+                    spacing={1}
+                    sx={{ width: '100%', alignItems: 'center', justifyContent: 'space-between' }}
+                  >
+                    <Box sx={{ minWidth: 0, flex: 1 }}>
+                      <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
+                        {nearestOther.spot.name}
+                      </Typography>
+                      <Typography
+                        variant="caption"
+                        color="text.secondary"
+                        noWrap
+                        sx={{ display: 'block' }}
+                      >
+                        {resolveSpotHoursBadge(nearestOther.spot).label}
+                        {nearestOther.spot.appearances[0]?.workTitle
+                          ? `（${nearestOther.spot.appearances[0].workTitle}）`
+                          : ''}
+                      </Typography>
+                    </Box>
+                    <ArrowForwardIcon color="action" fontSize="small" sx={{ flexShrink: 0 }} />
+                  </Stack>
+                </ListItemButton>
+              </Paper>
             </Box>
           </>
         )}
@@ -540,6 +634,7 @@ export function SpotBottomSheet({
                 minYear={minYear}
                 maxYear={maxYear}
                 statusCounts={statusCounts}
+                categoryCounts={categoryCounts}
                 hitCount={filteredItems.length}
                 onUpdateFilter={onUpdateFilter}
                 onResetFilters={onResetFilters}
