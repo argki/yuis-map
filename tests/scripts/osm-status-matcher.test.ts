@@ -16,13 +16,13 @@ describe('osm-status-matcher', () => {
 
   it('OSMタグから営業中・常設施設・閉店・解体を正しく分類できる', () => {
     expect(classifyOsmTagsToStatus({ amenity: 'restaurant', name: 'A' }, '飲食店')?.status).toBe(
-      '開店中',
+      '営業中',
     );
     expect(classifyOsmTagsToStatus({ amenity: 'hospital', name: 'B' }, '学校・病院')?.status).toBe(
       '常設施設・屋外',
     );
     expect(classifyOsmTagsToStatus({ 'disused:shop': 'bakery', name: 'C' }, '飲食店')?.status).toBe(
-      '閉店',
+      '閉業',
     );
     expect(
       classifyOsmTagsToStatus({ 'demolished:building': 'yes', name: 'D' }, '商業施設')?.status,
@@ -57,7 +57,7 @@ describe('osm-status-matcher', () => {
     });
 
     expect(matched).not.toBeNull();
-    expect(matched?.status).toBe('開店中');
+    expect(matched?.status).toBe('営業中');
     expect(matched?.osmId).toBe('node/1001');
 
     const unmatched = matchSpotAgainstOsmCandidates({

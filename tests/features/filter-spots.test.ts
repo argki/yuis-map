@@ -21,9 +21,11 @@ const sampleSpots: readonly CompiledSpot[] = [
     lat: 35.6595,
     lng: 139.7004,
     nearestStation: null,
-    status: '閉店',
+    status: '閉業',
     statusMemo: '2011年3月13日閉店',
     statusCheckedAt: null,
+    openingHours: null,
+    yuiAppeared: true,
     category: '飲食店',
     description: '香坂よしのが友達と話をしていた喫茶店の店内',
     appearances: [
@@ -59,6 +61,8 @@ const sampleSpots: readonly CompiledSpot[] = [
     status: '常設施設・屋外',
     statusMemo: null,
     statusCheckedAt: null,
+    openingHours: null,
+    yuiAppeared: true,
     category: '商業施設',
     description: '津崎平匡の会社が入るビル',
     appearances: [
@@ -94,6 +98,8 @@ const sampleSpots: readonly CompiledSpot[] = [
     status: '常設施設・屋外',
     statusMemo: null,
     statusCheckedAt: null,
+    openingHours: null,
+    yuiAppeared: true,
     category: '公園・屋外',
     description: '散歩シーンの公園',
     appearances: [
@@ -131,13 +137,13 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
   it('作品・時期・営業状態フィルタが正しく絞り込める', () => {
     const base = createInitialFilterState();
 
-    // 訪問候補のみ（閉店を除外）
+    // 訪問候補のみ（閉業を除外）
     const visitable = filterAndRankSpots(sampleSpots, { ...base, onlyVisitable: true });
     expect(visitable.map((r) => r.spot.id)).not.toContain('spot-shibuya-closed');
     expect(visitable).toHaveLength(2);
 
-    // 閉店のみ指定
-    const closedOnly = filterAndRankSpots(sampleSpots, { ...base, selectedStatuses: ['閉店'] });
+    // 閉業のみ指定
+    const closedOnly = filterAndRankSpots(sampleSpots, { ...base, selectedStatuses: ['閉業'] });
     expect(closedOnly.map((r) => r.spot.id)).toEqual(['spot-shibuya-closed']);
 
     // 年代・年範囲指定
@@ -174,5 +180,68 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
     expect(formatDistanceLabel(346)).toBe('約350m');
     expect(formatDistanceLabel(2430)).toBe('約2.4km');
     expect(formatDistanceLabel(15400)).toBe('約15km');
+  });
+
+  it('車アクセス向けフィルタが最寄り駅距離と駅なしスポットを正確に絞り込む', () => {
+    const base = createInitialFilterState();
+    const [firstSpot, secondSpot, thirdSpot] = sampleSpots;
+    if (!firstSpot || !secondSpot || !thirdSpot) {
+      throw new Error('テスト用のサンプルスポット定義が不足しています');
+    }
+    const spotsWithStations: readonly CompiledSpot[] = [
+      {
+        ...firstSpot,
+        id: 'spot-near-station',
+        nearestStation: { name: '渋谷', line: 'JR山手線', distanceMeters: 400, walkMinutes: 5 },
+      },
+      {
+        ...secondSpot,
+        id: 'spot-far-station',
+        nearestStation: { name: '伊豆長岡', line: '駿豆線', distanceMeters: 2400, walkMinutes: 30 },
+      },
+      {
+        ...thirdSpot,
+        id: 'spot-no-station',
+        nearestStation: null,
+      },
+    ];
+
+    // 2km超・駅なし（車推奨）→ 2400m と null のみ残る
+    const carRecommended = filterAndRankSpots(spotsWithStations, {
+      ...base,
+      minStationDistanceMeters: 2000,
+    });
+    expect(carRecommended.map((r) => r.spot.id).sort()).toEqual([
+      'spot-far-station',
+      'spot-no-station',
+    ]);
+    expect(countActiveFilterGroups({ ...base, minStationDistanceMeters: 2000 })).toBe(1);
+
+    // 3km超・駅なし（車必須）→ null のみ残る
+    const carRequired = filterAndRankSpots(spotsWithStations, {
+      ...base,
+      minStationDistanceMeters: 3000,
+    });
+    expect(carRequired.map((r) => r.spot.id)).toEqual(['spot-no-station']);
+  });
+
+  it('本人出演シーン以外のスポットはデフォルト非表示で、スイッチON時のみ表示される', () => {
+    const base = createInitialFilterState();
+    const [firstSpot, secondSpot] = sampleSpots;
+    if (!firstSpot || !secondSpot) {
+      throw new Error('テスト用のサンプルスポット定義が不足しています');
+    }
+    const mixedSpots: readonly CompiledSpot[] = [
+      { ...firstSpot, id: 'spot-yui', yuiAppeared: true },
+      { ...secondSpot, id: 'spot-other-cast', yuiAppeared: false },
+    ];
+
+    // 初期状態では本人出演のみ表示
+    expect(filterAndRankSpots(mixedSpots, base).map((r) => r.spot.id)).toEqual(['spot-yui']);
+
+    // includeNonYuiSpots: true で作品関連のみも含まれる
+    expect(
+      filterAndRankSpots(mixedSpots, { ...base, includeNonYuiSpots: true }).map((r) => r.spot.id),
+    ).toHaveLength(2);
   });
 });

@@ -39,6 +39,15 @@ export interface CompiledNearestStation {
 }
 
 /**
+ * フロントエンド配信用の営業時間情報。
+ * osm が設定されている場合、現在時刻をもとにリアルタイムで営業中／営業時間外を色分け判定する。
+ */
+export interface CompiledOpeningHours {
+  readonly osm: string | null;
+  readonly displayText: string;
+}
+
+/**
  * ブラウザでのパース負荷とメモリ消費を最小化するため、
  * YAML からビルド時に変換・正規化済み検索テキストを付与したスポットレコード。
  */
@@ -55,6 +64,9 @@ export interface CompiledSpot {
   readonly status: BusinessStatus;
   readonly statusMemo: string | null;
   readonly statusCheckedAt: string | null;
+  readonly openingHours: CompiledOpeningHours | null;
+  /** 新垣結衣さん本人の出演シーン・訪問スポットか（false は作品関連のみ・初期非表示） */
+  readonly yuiAppeared: boolean;
   readonly category: SpotCategory;
   readonly description: string;
   readonly appearances: readonly CompiledSpotAppearance[];

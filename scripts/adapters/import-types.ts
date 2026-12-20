@@ -1,8 +1,14 @@
-import type { WorkCategory, WorkMaster } from '../../src/shared/schema/spot-schema.js';
+import type {
+  BusinessStatus,
+  OpeningHoursRecord,
+  SpotCategory,
+  WorkCategory,
+  WorkMaster,
+} from '../../src/shared/schema/spot-schema.js';
 
 /**
  * 各データソースのインポートアダプタが正規化前の中間形式として返す1地点分の生レコード。
- * GeoJSON / KML / KMZ / CSV など異なるソース形式の差異をこの型で吸収する。
+ * GeoJSON / KML / KMZ / キュレーション YAML など異なるソース形式の差異をこの型で吸収する。
  */
 export interface ImportedRawFeature {
   readonly sourceId: string;
@@ -19,6 +25,18 @@ export interface ImportedRawFeature {
   readonly workCategory: WorkCategory;
   readonly workYear: number | null;
   readonly workPeriodLabel: string | null;
+  /** キュレーション原本など構造化ソースが明示的に持つ任意メタデータ */
+  readonly aliases?: readonly string[] | undefined;
+  readonly prefecture?: string | null | undefined;
+  readonly city?: string | null | undefined;
+  readonly address?: string | null | undefined;
+  readonly explicitStatus?: BusinessStatus | undefined;
+  readonly explicitStatusMemo?: string | null | undefined;
+  readonly explicitStatusCheckedAt?: string | null | undefined;
+  readonly explicitOpeningHours?: OpeningHoursRecord | null | undefined;
+  readonly explicitYuiAppeared?: boolean | undefined;
+  readonly explicitCategory?: SpotCategory | undefined;
+  readonly extraTags?: readonly string[] | undefined;
 }
 
 export interface ImportAdapterContext {

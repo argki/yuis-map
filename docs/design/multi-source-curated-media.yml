@@ -1,0 +1,99 @@
+設計領域: マルチソース統合データパイプラインおよび媒体別キュレーション原本（curated-media）設計
+作成日: "2026-12-20"
+参照した調査資料:
+  - docs/research/multi-source-magazines-and-ndl.yml
+  - docs/research/multi-source-tv-and-unlisted-works.yml
+参照した既存設計:
+  - docs/design/data-model-yaml.yml
+  - docs/design/data-pipeline-and-scripts.yml
+
+設計方針とユーザー確定事項:
+  収録対象スコープ: >-
+    雑誌・Webマガジン（『旅色』全6旅号・NYLON JAPAN・VOCE）、写真集・展示、
+    テレビ番組ロケ（ぴったんこカン・カン等）、全国ロケ地ガイド未収録の映画11作・ドラマ3作・CM・MV・公式イベントをすべて収録する。
+  海外スポット対応: >-
+    日本国外（米国NY・ハワイ、カナダ・ノバスコシア等）の確定スポットも登録する。
+    検索タグに「海外」を付与し、`validate-spots.ts` の日本国外警告は仕様どおり情報警告（エラーではない）として扱う。
+  一般立入不可および非公開施設の扱い: >-
+    学校・企業研修施設・撮影用ハウススタジオ・閉園済み廃墟等も聖地記録として登録し、
+    営業状態の補足メモおよび検索タグに「立入注意」「一般非公開」等を明記して既存 loca-ash データと運用を統一する。
+  プライバシー配慮原則: >-
+    実家・自宅・母校・プライベート目撃噂等の非公開情報は原本レベルで完全除外する。
+
+第1層_原本データ構成（data/raw/curated-media/）:
+  格納ディレクトリ: data/raw/curated-media/
+  ファイル分割設計:
+    - パス: data/raw/curated-media/magazines-and-photobooks.yml
+      対象: 電子雑誌『月刊 旅色』、ファッション誌・美容誌、写真集・公式写真展
+    - パス: data/raw/curated-media/tv-and-variety.yml
+      対象: テレビ番組（バラエティ・旅・グルメ・特番）・Web配信旅番組
+    - パス: data/raw/curated-media/unlisted-movies-and-dramas.yml
+      対象: 全国ロケ地ガイド未収録の映画11作品・ドラマ3作品
+    - パス: data/raw/curated-media/cm-mv-and-events.yml
+      対象: CM・MV・ドキュメンタリーDVD・公式音楽イベント
+  原本YAMLスキーマ（scripts/adapters/curated-media/schema.ts で Zod 厳格検証）:
+    ルート構造:
+      ソースID: "string（固定値: 'curated-media'）"
+      ソース名: "string（例: '雑誌・Webメディア公式情報調査'）"
+      更新日: "YYYY-MM-DD"
+      作品一覧: "WorkMasterSchema[]（data/spots/works.yml と共通スキーマ）"
+      スポット一覧:
+        - 名称: "string（必須）"
+        - 別名一覧: "string[]（任意）"
+        - 所在地: "{ 都道府県: string|null, 市区町村: string|null, 住所: string|null }"
+        - 座標: "{ 緯度: number, 経度: number }（ジオコーディング検証済みの正確な実測座標）"
+        - 営業状態: "{ ステータス: BusinessStatus, 補足メモ: string|null, 最終確認日: YYYY-MM-DD|null }"
+        - カテゴリ: "SpotCategory"
+        - 説明: "string（訪問内容・シーン概要・注意点）"
+        - 作品ID: "string（作品一覧の 作品ID を参照）"
+        - 時期年: "number | null（任意。番組の特定放送年など作品開始年と異なる場合に上書き指定）"
+        - 時期ラベル: "string | null（任意。例: '2016年10月7日放送'）"
+        - 検索タグ: "string[]（任意。媒体名・海外・立入注意・一般非公開等）"
+        - 出典:
+            ソース名: "string（例: '月刊 旅色 2024年12月号'）"
+            参照URL: "SafeHttpUrlSchema | null（一時リダイレクトURL禁止・正規URLのみ）"
+            取得日: "YYYY-MM-DD"
+
+パイプラインおよびアダプタ拡張設計:
+  1_ImportedRawFeatureの非破壊拡張（scripts/adapters/import-types.ts）:
+    追加任意フィールド:
+      - aliases?: readonly string[]
+      - prefecture?: string | null
+      - city?: string | null
+      - address?: string | null
+      - explicitStatus?: BusinessStatus
+      - explicitStatusMemo?: string | null
+      - explicitStatusCheckedAt?: string | null
+      - explicitCategory?: SpotCategory
+      - extraTags?: readonly string[]
+    互換性: 既存の `loca-ash` アダプタは変更不要でそのまま動作する。
+  2_curated-mediaアダプタ新設（scripts/adapters/curated-media/importer.ts）:
+    処理内容: >-
+      `data/raw/curated-media/*.yml` を決定論的ソート順で読み込み、Zod 検証したうえで
+      作品一覧と ImportedRawFeature 一覧を返却する。同一ファイル内に参照先 作品ID が存在しない場合は
+      明示エラーを返し参照不整合を防ぐ。
+  3_import-map-data.ts のマルチソース統合（--source all 対応）:
+    デフォルト変更: >-
+      `--source` のデフォルトを `all` とし、登録済み全アダプタ（`loca-ash` + `curated-media`）を
+      統合実行して `data/spots/works.yml` と `data/spots/spots.yml` を生成する。
+      単一ソース指定（`--source loca-ash`, `--source curated-media`）も引き続き利用可能とする。
+    重複スポット統合: >-
+      既存 loca-ash と同一の著名スポット（例: 日本武道館、お台場海浜公園、東京タワー、山下公園、
+      よこはまコスモワールド、浅草寺等）は座標・名称の整合性を確認し、1スポット配下に複数作品として統合する。
+  4_座標検証・最寄り駅付与・検索インデックス改善:
+    座標検証: >-
+      全追加スポットの座標は国土地理院ジオコーディング API / OpenStreetMap Nominatim 等の公開ジオコーダで
+      実在住所・施設名から検証した正確座標を原本 YAML へ記録する（目測・推測座標は使用しない）。
+    最寄り駅付与: >-
+      新規スポット取り込み後、`npm run data:enrich-stations` を実行して国内スポットへ最寄り駅を自動付与する。
+    検索インデックス強化（scripts/build-spot-index.ts）: >-
+      `searchTokens` に `app.作品種別`（バラエティ・雑誌・写真集・CM・MV・映画等）を含め、
+      フリーワード検索で媒体種別名でも確実に絞り込めるようにする。
+    UI文言の微調整（src/features/filter/FilterPanel.tsx）: >-
+      フィルタ見出し「出演作品（ドラマ・映画・SP等）」を「出演作品・媒体（ドラマ・映画・TV・雑誌等）」へ更新する。
+
+再利用スクリプト台帳およびテスト設計:
+  台帳更新: scripts/catalog.yml の `import-map-data` エントリに `curated-media` および `--source all` を追記。
+  単体テスト（tests/scripts/）:
+    - `curated-media` アダプタの Zod 検証・読み込み・ImportedRawFeature 変換テスト
+    - `loca-ash` + `curated-media` マルチソース統合時の重複スポットマージ・明示営業状態保持・冪等性テスト

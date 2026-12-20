@@ -27,8 +27,18 @@ export interface FilterState {
   readonly selectedDecades: readonly DecadeBucket[];
   readonly yearRange: readonly [number, number] | null;
   readonly selectedStatuses: readonly BusinessStatus[];
-  /** true の場合は「閉店」「閉業」「解体・現存せず」を除外し訪問候補のみ表示 */
+  /** true の場合は「閉業」「解体・現存せず」を除外し訪問候補のみ表示 */
   readonly onlyVisitable: boolean;
+  /**
+   * false（初期値）のときは新垣結衣さん本人の出演シーン・訪問スポットのみ表示し、
+   * 作品関連のみのスポット（他キャスト専用シーン・大河紀行等）を非表示にする。
+   */
+  readonly includeNonYuiSpots: boolean;
+  /**
+   * 車アクセス向けフィルタ。指定距離（メートル）以上最寄り駅から離れているスポット
+   * または最寄り駅なし（5km超・離島・山間部等）のスポットのみに絞り込む。
+   */
+  readonly minStationDistanceMeters: number | null;
   readonly origin: SpatialOrigin | null;
   /** 基準地点からの最大半径（メートル）。null の場合は距離制限なし（距離順ソートのみ適用） */
   readonly radiusMeters: number | null;
@@ -40,11 +50,20 @@ export interface FilteredSpotItem {
   readonly distanceMeters: number | null;
 }
 
-const NON_VISITABLE_STATUSES: ReadonlySet<BusinessStatus> = new Set([
-  '閉店',
-  '閉業',
-  '解体・現存せず',
-]);
+const NON_VISITABLE_STATUSES: ReadonlySet<BusinessStatus> = new Set(['閉業', '解体・現存せず']);
+
+/** クイックチップ「車向け」タップ時に適用する標準閾値（最寄り駅から 2km 以上＝徒歩25分超、または駅なし） */
+export const DEFAULT_CAR_ACCESS_DISTANCE_METERS = 2000;
+
+/**
+ * 車でないと行きにくいスポットの絞り込みプリセット一覧。
+ */
+export const CAR_ACCESS_PRESETS = [
+  { label: '指定なし', shortLabel: '車向け', value: null },
+  { label: '徒歩20分超・駅なし (1.5km〜)', shortLabel: '車向け (1.5km〜)', value: 1500 },
+  { label: '車推奨 (2km〜・駅なし)', shortLabel: '車向け (2km〜)', value: 2000 },
+  { label: '車必須 (3km〜・駅なし)', shortLabel: '車必須 (3km〜)', value: 3000 },
+] as const;
 
 export const RADIUS_PRESET_METERS = [
   { label: '500m', value: 500 },
@@ -63,6 +82,8 @@ export function createInitialFilterState(): FilterState {
     yearRange: null,
     selectedStatuses: [],
     onlyVisitable: false,
+    includeNonYuiSpots: false,
+    minStationDistanceMeters: null,
     origin: null,
     radiusMeters: 3000,
   };
@@ -83,6 +104,11 @@ export function filterAndRankSpots(
   const results: FilteredSpotItem[] = [];
 
   for (const spot of spots) {
+    // 0. 本人出演シーン以外（作品関連のみ）のデフォルト非表示フィルタ
+    if (!filter.includeNonYuiSpots && !spot.yuiAppeared) {
+      continue;
+    }
+
     // 1. フリーワード（説明文・スポット名・別名・作品タイトル・別名・タグ）の複数語 AND 検索
     if (tokens.length > 0) {
       let matchedAllTokens = true;
@@ -122,6 +148,16 @@ export function filterAndRankSpots(
     }
     if (filter.onlyVisitable && NON_VISITABLE_STATUSES.has(spot.status)) {
       continue;
+    }
+
+    // 5.5. 車アクセス向けフィルタ（最寄り駅なし、または指定距離以上離れているスポットに限定）
+    if (filter.minStationDistanceMeters !== null) {
+      const isFarFromStation =
+        spot.nearestStation === null ||
+        spot.nearestStation.distanceMeters >= filter.minStationDistanceMeters;
+      if (!isFarFromStation) {
+        continue;
+      }
     }
 
     // 6. 現在地または指定キーワード地点からの距離計算・半径絞り込み
@@ -174,6 +210,12 @@ export function countActiveFilterGroups(filter: FilterState): number {
     count += 1;
   }
   if (filter.selectedStatuses.length > 0 || filter.onlyVisitable) {
+    count += 1;
+  }
+  if (filter.includeNonYuiSpots) {
+    count += 1;
+  }
+  if (filter.minStationDistanceMeters !== null) {
     count += 1;
   }
   if (filter.origin !== null) {

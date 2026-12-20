@@ -28,12 +28,12 @@ export const DecadeBucketSchema = z.enum(DECADE_BUCKETS);
 export type DecadeBucket = z.infer<typeof DecadeBucketSchema>;
 
 /**
- * 営業状態ステータス。
- * 閉店・閉業・開店中・常設屋外などの絞り込みに直結させる。
+ * 施設・店舗の存続ステータス。
+ * 「閉店」は「本日の営業時間外」と「永久閉業」で混同しやすいため廃止し、
+ * 永久終了は「閉業」「解体・現存せず」へ統一する。現在時刻の営業内/外は営業時間データから色分け判定する。
  */
 export const BUSINESS_STATUSES = [
-  '開店中',
-  '閉店',
+  '営業中',
   '閉業',
   '休業中',
   '解体・現存せず',
@@ -51,6 +51,17 @@ export type BusinessStatus = z.infer<typeof BusinessStatusSchema>;
 export function getBusinessStatusLabel(status: BusinessStatus): string {
   return status === '不明' ? '営業状況不明' : status;
 }
+
+/**
+ * 店舗・施設の営業時間定義。
+ * OSM形式（opening_hours構文）があればクライアント側で現在時刻からリアルタイム開店/営業時間外判定を行う。
+ */
+export const OpeningHoursSchema = z.object({
+  OSM形式: z.string().min(1).nullable().default(null),
+  表示テキスト: z.string().min(1),
+});
+
+export type OpeningHoursRecord = z.infer<typeof OpeningHoursSchema>;
 
 /**
  * スポットの施設・ロケーション分類。
@@ -198,6 +209,8 @@ export const SpotRecordSchema = z.object({
       .regex(/^\d{4}-\d{2}-\d{2}$/)
       .nullable(),
   }),
+  営業時間: OpeningHoursSchema.nullable().default(null),
+  本人登場: z.boolean().default(true),
   カテゴリ: SpotCategorySchema,
   説明: z.string().min(1),
   登場作品一覧: z.array(SpotAppearanceSchema).min(1),
@@ -215,7 +228,7 @@ export type SpotsDocument = z.infer<typeof SpotsDocumentSchema>;
 
 /**
  * 手動補完オーバーライド（data/overrides/spot-overrides.yml）の1スポット分の上書き定義。
- * 再変換スクリプト実行時に自動抽出値へ優先マージされ、閉店確認や住所追記が消失しないようにする。
+ * 再変換スクリプト実行時に自動抽出値へ優先マージされ、閉業確認や営業時間・住所追記が消失しないようにする。
  */
 export const SpotOverrideEntrySchema = z.object({
   スポットID: z.string().min(1),
@@ -239,6 +252,8 @@ export const SpotOverrideEntrySchema = z.object({
         .optional(),
     })
     .optional(),
+  営業時間: OpeningHoursSchema.nullable().optional(),
+  本人登場: z.boolean().optional(),
   最寄り駅: NearestStationSchema.nullable().optional(),
   カテゴリ: SpotCategorySchema.optional(),
   説明: z.string().min(1).optional(),

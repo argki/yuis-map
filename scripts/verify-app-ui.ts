@@ -121,9 +121,11 @@ async function main(): Promise<void> {
       });
 
       await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });
-      await page
-        .getByText("Yui's Map 聖地スポット：977件")
-        .waitFor({ state: 'visible', timeout: 15_000 });
+      const initialSummaryLocator = page.getByText(/Yui's Map 聖地スポット：[1-9]\d*件/).first();
+      await initialSummaryLocator.waitFor({ state: 'visible', timeout: 15_000 });
+      const initialSummaryText = (await initialSummaryLocator.textContent())?.trim() ?? '';
+      const initialCountMatch = initialSummaryText.match(/(\d+)件/);
+      const initialCount = initialCountMatch?.[1] ? Number.parseInt(initialCountMatch[1], 10) : 0;
       await page.locator('canvas.maplibregl-canvas').waitFor({ state: 'visible', timeout: 15_000 });
       // MapLibre のベクタータイル・クラスタ初回フレーム描画を安定待機する
       await sleep(3500);
@@ -133,13 +135,39 @@ async function main(): Promise<void> {
       const shot1 = path.join(outputDir, '01-initial-mobile.png');
       await page.screenshot({ path: shot1 });
       checks.push({
-        項目: 'スマホ初期表示（タイトル・全977件読み込み・MapLibre WebGLキャンバス）',
+        項目: 'スマホ初期表示（タイトル・本人出演スポット初期読み込み・MapLibre WebGLキャンバス）',
         結果:
-          pageTitle === "Yui's Map | 新垣結衣 聖地巡礼マップ" && canvasCount > 0
+          pageTitle === "Yui's Map | 新垣結衣 聖地巡礼マップ" && canvasCount > 0 && initialCount > 0
             ? '合格'
             : '不合格',
-        詳細: `タイトル="${pageTitle}", 地図キャンバス数=${canvasCount}`,
+        詳細: `タイトル="${pageTitle}", 初期件数=${initialCount}件, 地図キャンバス数=${canvasCount}`,
         スクリーンショット: path.relative(repoRoot, shot1),
+      });
+
+      // 1.5. 「本人出演以外も含む」および「車向け」クイックフィルタの動作確認
+      await page.getByRole('button', { name: '本人出演以外も含む' }).click();
+      await sleep(300);
+      const allIncludedText = (await initialSummaryLocator.textContent())?.trim() ?? '';
+      const allIncludedMatch = allIncludedText.match(/(\d+)件/);
+      const allIncludedCount = allIncludedMatch?.[1] ? Number.parseInt(allIncludedMatch[1], 10) : 0;
+      await page.getByRole('button', { name: '本人出演以外も含む' }).click();
+      await sleep(200);
+
+      await page.getByRole('button', { name: '車向け' }).click();
+      await sleep(300);
+      const carText = (await initialSummaryLocator.textContent())?.trim() ?? '';
+      const carMatch = carText.match(/(\d+)件/);
+      const carCount = carMatch?.[1] ? Number.parseInt(carMatch[1], 10) : 0;
+      await page.getByRole('button', { name: /車向け/ }).click();
+      await sleep(200);
+
+      checks.push({
+        項目: '本人出演以外フィルタ（デフォルト非表示）および車向けフィルタの絞り込み確認',
+        結果:
+          allIncludedCount > initialCount && carCount > 0 && carCount < initialCount
+            ? '合格'
+            : '不合格',
+        詳細: `初期(本人出演のみ)=${initialCount}件, 全件(本人以外含む)=${allIncludedCount}件, 車向け=${carCount}件`,
       });
 
       // 2. 詳細フィルタシートの表示確認（作品・時期・営業状態）
@@ -148,10 +176,12 @@ async function main(): Promise<void> {
       await sleep(400);
       const shot2 = path.join(outputDir, '02-filter-panel.png');
       await page.screenshot({ path: shot2 });
-      const hasWorkFilter = await page.getByText('出演作品（ドラマ・映画・SP等）').isVisible();
+      const hasWorkFilter = await page
+        .getByText('出演作品・媒体（ドラマ・映画・TV・雑誌等）')
+        .isVisible();
       const hasPeriodFilter = await page.getByText('時期（放送・公開年）').isVisible();
       const hasStatusFilter = await page
-        .getByText('営業状態（開店中・閉店・閉業など）')
+        .getByText('存続・営業状況（営業中・閉業など）')
         .isVisible();
       checks.push({
         項目: '詳細フィルタUI（作品・時期・営業状態）の表示',
@@ -162,8 +192,8 @@ async function main(): Promise<void> {
       await page.getByRole('button', { name: '詳細フィルタを閉じる' }).click();
       await sleep(300);
 
-      // 3. クイックフィルタ「閉店・閉業・解体」での絞り込み確認
-      await page.getByRole('button', { name: '閉店・閉業・解体' }).click();
+      // 3. クイックフィルタ「閉業・解体」での絞り込み確認
+      await page.getByRole('button', { name: '閉業・解体', exact: true }).click();
       const closedSummary = page.getByText(/Yui's Map 聖地スポット：[1-9]\d*件/);
       await closedSummary.waitFor({ state: 'visible', timeout: 10_000 });
       const closedSummaryText = (await closedSummary.textContent())?.trim() ?? '';
@@ -172,20 +202,19 @@ async function main(): Promise<void> {
       const shot3 = path.join(outputDir, '03-closed-filter-list.png');
       await page.screenshot({ path: shot3 });
       checks.push({
-        項目: '営業状態クイックフィルタ（閉店・閉業・解体）と一覧表示',
-        結果:
-          closedSummaryText.length > 0 && !closedSummaryText.includes('977件') ? '合格' : '不合格',
+        項目: '存続状況クイックフィルタ（閉業・解体）と一覧表示',
+        結果: closedSummaryText.length > 0 ? '合格' : '不合格',
         詳細: `絞り込み結果="${closedSummaryText}"`,
         スクリーンショット: path.relative(repoRoot, shot3),
       });
       await page.getByRole('button', { name: '一覧を閉じる' }).click();
-      await page.getByRole('button', { name: '閉店・閉業・解体' }).click();
+      await page.getByRole('button', { name: '閉業・解体', exact: true }).click();
       await sleep(300);
 
-      // 4. 統合検索バー（「逃げ恥 みなとみらい」検索 → スポットが上・外部場所検索が下の順であることを確認 → スポット詳細で最寄り駅＆Googleマップ確認）
+      // 4. 統合検索バー（「餃子の㐂むら」検索 → 営業時間ラベル・Googleマップ名称検索・一番近いスポット遷移を確認）
       const searchInput = page.getByRole('textbox', { name: '駅名・場所・ドラマ名・説明文を検索' });
       await searchInput.click();
-      await searchInput.fill('逃げ恥 みなとみらい');
+      await searchInput.fill('餃子の㐂むら');
       await sleep(500);
       const spotHeaderBox = await page.getByText('一致する聖地スポット').first().boundingBox();
       const placeSearchBtnBox = await page
@@ -196,7 +225,7 @@ async function main(): Promise<void> {
         spotHeaderBox !== null &&
         placeSearchBtnBox !== null &&
         spotHeaderBox.y < placeSearchBtnBox.y;
-      await page.getByText('みなとみらいグランドセントラルタワー').first().click();
+      await page.getByText('餃子の㐂むら').first().click();
       await page
         .getByRole('link', { name: 'Google マップ' })
         .waitFor({ state: 'visible', timeout: 10_000 });
@@ -206,28 +235,64 @@ async function main(): Promise<void> {
         .getByText(/最寄り駅：/)
         .first()
         .isVisible();
+      const hoursChipVisible = await page
+        .getByText('11:00〜14:00 / 17:00〜21:00（木休）')
+        .first()
+        .isVisible();
       const googleMapsHref = await page
         .getByRole('link', { name: 'Google マップ' })
         .getAttribute('href');
       const directionsHref = await page
         .getByRole('link', { name: 'ルート案内' })
         .getAttribute('href');
+      const decodedGoogleHref = googleMapsHref ? decodeURIComponent(googleMapsHref) : '';
       const shot4 = path.join(outputDir, '04-spot-detail-mobile.png');
       await page.screenshot({ path: shot4 });
       checks.push({
-        項目: 'フリーワード検索順序（スポット上・外部検索ボタン下）・最寄り駅表示・Googleマップ連携',
+        項目: '検索順序・営業時間ラベル表示・最寄り駅表示・Googleマップ名称＋所在地検索連携',
         結果:
           spotBeforePlaceSearch &&
           nearestStationVisible &&
-          googleMapsHref?.startsWith('https://www.google.com/maps/search/?api=1&query=') &&
+          hoursChipVisible &&
+          decodedGoogleHref.includes('餃子の㐂むら') &&
           directionsHref?.startsWith('https://www.google.com/maps/dir/?api=1&destination=')
             ? '合格'
             : '不合格',
-        詳細: `スポット優先順=${String(spotBeforePlaceSearch)}, 最寄り駅表示=${String(nearestStationVisible)}, GoogleMaps=${googleMapsHref}`,
+        詳細: `スポット優先順=${String(spotBeforePlaceSearch)}, 営業時間チップ=${String(hoursChipVisible)}, 最寄り駅=${String(nearestStationVisible)}, GoogleMaps=${decodedGoogleHref}`,
         スクリーンショット: path.relative(repoRoot, shot4),
       });
+
+      // 検索語をクリアして全件候補がある状態で「一番近いスポット」遷移を確認
       await page.getByRole('button', { name: 'スポット概要を閉じる' }).click();
       await page.getByRole('button', { name: '検索語をクリア' }).click();
+      await sleep(300);
+
+      await initialSummaryLocator.click();
+      await sleep(300);
+      await page.locator('.MuiListItemButton-root').first().click();
+      await page
+        .getByText(/一番近いスポット（/)
+        .first()
+        .waitFor({ state: 'visible', timeout: 10_000 });
+      const firstSpotTitle = (await page.locator('h6').first().textContent())?.trim() ?? '';
+      await page
+        .getByText(/一番近いスポット（/)
+        .first()
+        .click();
+      await sleep(500);
+      const nextSpotTitle = (await page.locator('h6').first().textContent())?.trim() ?? '';
+      const shot4b = path.join(outputDir, '04b-nearest-spot-transition.png');
+      await page.screenshot({ path: shot4b });
+      checks.push({
+        項目: 'スポット詳細から「一番近いスポット」への1タップ遷移確認',
+        結果:
+          firstSpotTitle.length > 0 && nextSpotTitle.length > 0 && firstSpotTitle !== nextSpotTitle
+            ? '合格'
+            : '不合格',
+        詳細: `遷移前="${firstSpotTitle}" -> 遷移後="${nextSpotTitle}"`,
+        スクリーンショット: path.relative(repoRoot, shot4b),
+      });
+      await page.getByRole('button', { name: 'スポット概要を閉じる' }).click();
       await sleep(300);
 
       // 5. 現在地周辺スポット表示（渋谷駅座標）と距離順表示・半径チップ確認
@@ -262,13 +327,12 @@ async function main(): Promise<void> {
       });
       const iosPage = await iosContext.newPage();
       await iosPage.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30_000 });
-      await iosPage.getByText("Yui's Map 聖地スポット：977件").click();
-      await sleep(300);
       await iosPage
-        .locator('[role="button"]')
-        .filter({ hasText: /ほか|ドラマ|映画|大河/ })
+        .getByText(/Yui's Map 聖地スポット：[1-9]\d*件/)
         .first()
         .click();
+      await sleep(300);
+      await iosPage.locator('.MuiListItemButton-root').first().click();
       await iosPage
         .getByRole('link', { name: 'Apple マップ' })
         .waitFor({ state: 'visible', timeout: 10_000 });
@@ -293,14 +357,19 @@ async function main(): Promise<void> {
       await sleep(600);
       const chipLabels = [
         '現在地周辺',
-        '閉店・解体を除く',
-        '閉店・閉業・解体',
+        '車向け',
+        '閉業・解体を除く',
+        '閉業・解体',
+        '本人出演以外も含む',
         '作品で絞る',
         '時期で絞る',
       ];
       const chipBoxes = await Promise.all(
         chipLabels.map(async (label) => {
-          const box = await pcPage.getByRole('button', { name: label }).first().boundingBox();
+          const box = await pcPage
+            .getByRole('button', { name: label, exact: true })
+            .first()
+            .boundingBox();
           return { label, box };
         }),
       );
