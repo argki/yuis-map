@@ -95,5 +95,5 @@
 再利用スクリプト台帳およびテスト設計:
   台帳更新: scripts/catalog.yml の `import-map-data` エントリに `curated-media` および `--source all` を追記。
   単体テスト（tests/scripts/）:
-    - `curated-media` アダプタの Zod 検証・読み込み・ImportedRawFeature 変換テスト
-    - `loca-ash` + `curated-media` マルチソース統合時の重複スポットマージ・明示営業状態保持・冪等性テスト
+    - "`curated-media` アダプタの Zod 検証・読み込み・ImportedRawFeature 変換テスト"
+    - "`loca-ash` + `curated-media` マルチソース統合時の重複スポットマージ・明示営業状態保持・冪等性テスト"
