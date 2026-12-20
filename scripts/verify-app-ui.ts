@@ -342,10 +342,29 @@ async function main(): Promise<void> {
       const appleHref = await iosPage
         .getByRole('link', { name: 'Apple マップ' })
         .getAttribute('href');
+      const iosGoogleHref = await iosPage
+        .getByRole('link', { name: 'Google マップ' })
+        .getAttribute('href');
+      const iosGoogleTarget = await iosPage
+        .getByRole('link', { name: 'Google マップ' })
+        .getAttribute('target');
+      const iosDirectionsHref = await iosPage
+        .getByRole('link', { name: 'ルート案内' })
+        .getAttribute('href');
+      const iosWebFallbackVisible = await iosPage
+        .getByRole('link', { name: 'アプリ未導入時は Web 版で開く' })
+        .isVisible();
       checks.push({
-        項目: 'iOS端末判定時の Apple マップ起動ボタン併設確認',
-        結果: appleHref?.startsWith('https://maps.apple.com/?ll=') ? '合格' : '不合格',
-        詳細: `AppleMaps=${appleHref}`,
+        項目: 'iOS端末判定時の Googleマップ直接起動（comgooglemaps://）および Appleマップ併設確認',
+        結果:
+          appleHref?.startsWith('https://maps.apple.com/?ll=') &&
+          iosGoogleHref?.startsWith('comgooglemaps://?q=') &&
+          iosGoogleTarget === null &&
+          iosDirectionsHref?.startsWith('comgooglemaps://?daddr=') &&
+          iosWebFallbackVisible
+            ? '合格'
+            : '不合格',
+        詳細: `GoogleApp=${iosGoogleHref}, target=${String(iosGoogleTarget)}, Directions=${iosDirectionsHref}, WebFallback=${String(iosWebFallbackVisible)}, AppleMaps=${appleHref}`,
       });
       await iosContext.close();
 

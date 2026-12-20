@@ -1,0 +1,45 @@
+設計領域: 座標・出典URL一括修正およびiOS Googleマップ直接起動（comgooglemaps://）設計
+作成日: "2026-12-20"
+参照した調査資料:
+  - docs/research/coord-url-audit-and-ios-gmaps.yml
+参照した既存設計:
+  - docs/design/car-filter-gmaps-and-visited-spots.yml
+  - docs/design/multi-source-curated-media.yml
+
+ユーザー確定事項:
+  iOS起動方式: >-
+    iPhone / iPad では comgooglemaps:// カスタムURLスキームで Google マップアプリを直接起動し、
+    Web版をワンクッション挟まないようにする。Google マップアプリ未導入端末向けに、
+    Web版（https://www.google.com/maps/...）で開くサブリンクも下に小さく併記する。
+
+1_外部地図リンク設計（src/features/spot-detail/externalMapLinks.ts）:
+  追加関数:
+    - buildIosGoogleMapsPlaceSearchUrl(spot): "comgooglemaps://?q=<query>&center=<lat>,<lng>&zoom=16"
+    - buildIosGoogleMapsCoordUrl(lat, lng): "comgooglemaps://?q=<lat>,<lng>&center=<lat>,<lng>&zoom=16"
+    - buildIosGoogleMapsDirectionsUrl(lat, lng): "comgooglemaps://?daddr=<lat>,<lng>"
+  GoogleMapsSpotLinkResult拡張:
+    - url: メイン遷移URL（isIos=true のときは comgooglemaps://、それ以外は https://www.google.com/maps/...）
+    - webUrl: 常に https://www.google.com/maps/... のWeb版URL（iOS未導入端末向けフォールバックリンク用）
+    - mode: "'place-search' | 'coordinates'"
+    - fallbackUrl: 反対モードへのフォールバックURL（isIos=true のときは comgooglemaps://、それ以外は https）
+    - opensDirectlyInApp: "boolean（isIos=true なら true。true のリンクでは target='_blank' を外して空タブ残存を防ぐ）"
+  buildGoogleMapsDirectionsUrl拡張:
+    - "引数 options?: { isIos?: boolean } を追加し、isIos=true のとき comgooglemaps://?daddr=<lat>,<lng> を返却。それ以外は従来の https://www.google.com/maps/dir/?api=1&destination=<lat>,<lng> を返却。"
+  UI適用（src/features/spot-detail/SpotBottomSheet.tsx）:
+    - isAppleMobileDevice() を利用して iOS 判定を一元化。
+    - iOS 時は「Google マップ」「ルート案内」「反対モードリンク」から target="_blank" を外し、comgooglemaps:// で直接アプリ起動する。
+    - iOS 時のみサブリンク行に「アプリ未導入時はWeb版で開く」（href={googleMapsLink.webUrl}, target="_blank"）を併記する。
+
+2_原本データ座標・出典URL修正（data/raw/curated-media/*.yml）:
+  方針: >-
+    docs/research/coord-url-audit-and-ios-gmaps.yml で特定した座標ズレ17件（16スポット）と
+    誤参照URL・リンク切れ11件を原本YAMLレベルで修正する。
+  再統合とオーバーライド整合: >-
+    座標変更に伴いスポットIDが再生成されるスポットについては、
+    data/overrides/spot-overrides.yml 内の旧スポットID孤児エントリを整理し、
+    npm run data:import -> npm run data:enrich-stations -> npm run data:import で
+    正確な最寄り駅・所在地・営業時間データを再同期する。
+
+3_テスト・動作確認設計:
+  - "tests/features/external-map-links.test.ts: iOS（isIos: true）時の comgooglemaps:// 生成・webUrl保持・ルート案内URL・非iOS時のHTTPS維持を検証。"
+  - "scripts/verify-app-ui.ts: iOS UA 検証項目で comgooglemaps:// 直接起動リンク（target属性なし）およびWeb版フォールバックリンク・Appleマップリンクを検証。"

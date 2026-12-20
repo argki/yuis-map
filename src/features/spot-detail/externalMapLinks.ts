@@ -22,12 +22,21 @@ export interface GoogleMapsSpotTarget {
 }
 
 export interface GoogleMapsSpotLinkResult {
-  /** メインの「Google マップ」ボタンで開く最適 URL */
+  /** メインの「Google マップ」ボタンで開く最適 URL（iOS では comgooglemaps:// でアプリ直接起動） */
   readonly url: string;
+  /** アプリ未導入端末・ブラウザ表示用の HTTPS Web 版 URL */
+  readonly webUrl: string;
   /** 名称検索（プレイスカード表示優先）か、座標ピン表示（位置精度優先）か */
   readonly mode: 'place-search' | 'coordinates';
   /** 反対モードへの 1 タップフォールバック URL（別店舗ヒット時や閉店跡地の名称検索用） */
   readonly fallbackUrl: string;
+  /** カスタム URL スキームで直接ネイティブアプリを起動するか（true の場合は target="_blank" を付けない） */
+  readonly opensDirectlyInApp: boolean;
+}
+
+export interface GoogleMapsLinkOptions {
+  /** iOS / iPadOS 端末として comgooglemaps:// 直接起動 URL を生成するか */
+  readonly isIos?: boolean;
 }
 
 const CLOSED_OR_GONE_STATUSES: ReadonlySet<BusinessStatus> = new Set(['閉業', '解体・現存せず']);
@@ -83,22 +92,52 @@ function pickLocationHint(spot: GoogleMapsSpotTarget, cleanedName: string): stri
 }
 
 /**
- * スポット名＋所在地ヒントによる Google マップ公式プレイス検索 URL を生成する。
+ * スポット名＋所在地ヒントによる Google マップ検索クエリ文字列を生成する。
  */
-export function buildGoogleMapsPlaceSearchUrl(spot: GoogleMapsSpotTarget): string {
+function buildSpotPlaceSearchQuery(spot: GoogleMapsSpotTarget): string {
   const cleanedName = cleanSpotNameForSearch(spot.name);
   const locationHint = pickLocationHint(spot, cleanedName);
-  const queryText = locationHint ? `${cleanedName} ${locationHint}` : cleanedName;
+  return locationHint ? `${cleanedName} ${locationHint}` : cleanedName;
+}
+
+/**
+ * スポット名＋所在地ヒントによる Google マップ公式プレイス検索 URL（HTTPS Web 版）を生成する。
+ */
+export function buildGoogleMapsPlaceSearchUrl(spot: GoogleMapsSpotTarget): string {
+  const queryText = buildSpotPlaceSearchQuery(spot);
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(queryText)}`;
 }
 
 /**
- * スポットの特性（営業状態・カテゴリ・名称・所在地ヒント）から、
- * 営業時間・口コミが表示される「名称検索 URL」と位置精度重視の「座標ピン URL」を自動選択する。
+ * iOS / iPadOS の Google マップアプリを Web 版を挟まず直接起動する公式カスタム URL スキーム（名称検索）。
  */
-export function buildGoogleMapsSpotLink(spot: GoogleMapsSpotTarget): GoogleMapsSpotLinkResult {
-  const coordUrl = buildGoogleMapsSearchUrl(spot.lat, spot.lng);
-  const placeUrl = buildGoogleMapsPlaceSearchUrl(spot);
+export function buildIosGoogleMapsPlaceSearchUrl(spot: GoogleMapsSpotTarget): string {
+  const queryText = buildSpotPlaceSearchQuery(spot);
+  return `comgooglemaps://?q=${encodeURIComponent(queryText)}&center=${spot.lat},${spot.lng}&zoom=16`;
+}
+
+/**
+ * iOS / iPadOS の Google マップアプリを Web 版を挟まず直接起動する公式カスタム URL スキーム（座標ピン）。
+ */
+export function buildIosGoogleMapsSearchUrl(lat: number, lng: number): string {
+  const coord = encodeURIComponent(`${lat},${lng}`);
+  return `comgooglemaps://?q=${coord}&center=${lat},${lng}&zoom=16`;
+}
+
+/**
+ * スポットの特性（営業状態・カテゴリ・名称・所在地ヒント）と実行端末から、
+ * 営業時間・口コミが表示される「名称検索 URL」と位置精度重視の「座標ピン URL」を自動選択する。
+ * iOS / iPadOS では comgooglemaps:// により Web 版を挟まず一発でネイティブアプリを起動する。
+ */
+export function buildGoogleMapsSpotLink(
+  spot: GoogleMapsSpotTarget,
+  options: GoogleMapsLinkOptions = {},
+): GoogleMapsSpotLinkResult {
+  const isIos = options.isIos ?? false;
+  const webCoordUrl = buildGoogleMapsSearchUrl(spot.lat, spot.lng);
+  const webPlaceUrl = buildGoogleMapsPlaceSearchUrl(spot);
+  const coordUrl = isIos ? buildIosGoogleMapsSearchUrl(spot.lat, spot.lng) : webCoordUrl;
+  const placeUrl = isIos ? buildIosGoogleMapsPlaceSearchUrl(spot) : webPlaceUrl;
   const cleanedName = cleanSpotNameForSearch(spot.name);
   const locationHint = pickLocationHint(spot, cleanedName);
 
@@ -111,23 +150,34 @@ export function buildGoogleMapsSpotLink(spot: GoogleMapsSpotTarget): GoogleMapsS
   if (shouldPreferCoordinates) {
     return {
       url: coordUrl,
+      webUrl: webCoordUrl,
       mode: 'coordinates',
       fallbackUrl: placeUrl,
+      opensDirectlyInApp: isIos,
     };
   }
 
   return {
     url: placeUrl,
+    webUrl: webPlaceUrl,
     mode: 'place-search',
     fallbackUrl: coordUrl,
+    opensDirectlyInApp: isIos,
   };
 }
 
 /**
- * Google マップ公式 Universal URL（ルート案内）。
- * 撮影地点・閉店跡地へ誤差なく到達させるため座標ベースを維持する。
+ * Google マップのルート案内 URL を生成する。
+ * iOS / iPadOS では comgooglemaps:// により Web 版を挟まず直接起動し、それ以外は公式 HTTPS URL を返す。
  */
-export function buildGoogleMapsDirectionsUrl(lat: number, lng: number): string {
+export function buildGoogleMapsDirectionsUrl(
+  lat: number,
+  lng: number,
+  options: GoogleMapsLinkOptions = {},
+): string {
+  if (options.isIos) {
+    return `comgooglemaps://?daddr=${lat},${lng}`;
+  }
   const destination = encodeURIComponent(`${lat},${lng}`);
   return `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
 }
