@@ -84,8 +84,9 @@
       6: "npm run data:enrich-status -- --provider osm-api（営業状況不明のみ）"
       7: "npm run data:enrich-hours -- --provider all（OSM + 公式サイト JSON-LD、未登録店舗のみ）"
       8: "npm run data:import（更新済み spot-overrides.yml を spots.yml へ反映）"
-      9: "npm run data:validate && npm run build（整合性とビルド通過を必須ゲート化）"
-      10: "peter-evans/create-pull-request@v8 で automation/periodic-data-sync ブランチから差分PRを自動作成・更新"
+      9: "npm run lint && npm run typecheck && npm test && npm run data:validate && npm run build（全品質ゲート通過必須）"
+      10: "peter-evans/create-pull-request@v8 で automation/periodic-data-sync ブランチから差分PRを自動作成・更新（token: secrets.DATA_SYNC_TOKEN || github.token）"
+      11: "DATA_SYNC_TOKEN 設定済みかつ安全ガード通過（data/ 配下のみの変更・閉業/解体への新規変更10件未満）の場合は gh pr merge --auto --squash で CI 合格後の自動マージを有効化"
   ジョブ2_health_check_report:
     permissions: "contents: read, issues: write"
     処理パイプライン:

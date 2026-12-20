@@ -94,26 +94,61 @@ jobs:
       - name: オーバーライド更新分の再統合インポート
         run: npm run data:import
 
+      - name: Biome による Lint およびフォーマット検証
+        run: npm run lint
+
+      - name: TypeScript 型チェック
+        run: npm run typecheck
+
+      - name: Vitest 単体テストの実行
+        run: npm test
+
       - name: スポットおよび作品 YAML の厳格整合性検証
         run: npm run data:validate
 
       - name: ビルド用インデックス生成および本番ビルド検証
         run: npm run build
 
-      - name: 自動更新サマリーの出力
+      - name: 自動更新サマリーおよび自動マージ安全ガード判定
         id: diff_check
+        env:
+          HAS_DATA_SYNC_TOKEN: ${{ secrets.DATA_SYNC_TOKEN != '' }}
         run: |
-          git status --short data/
+          git status --short
           if git diff --quiet data/; then
             echo "has_diff=false" >> "$GITHUB_OUTPUT"
+            echo "can_auto_merge=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "has_diff=true" >> "$GITHUB_OUTPUT"
+
+          # 1. data/ 以外のファイル変更が混入していないか確認する
+          NON_DATA_DIFF=$(git status --porcelain | awk '{print $2}' | grep -v '^data/' || true)
+          # 2. 閉業・解体への大量変更（10件以上）は誤照合防止のため手動レビューに回す
+          CLOSED_ADDED=$(git diff -U0 data/spots/spots.yml | grep -Ec '^\+\s+ステータス:\s*(閉業|解体・現存せず)\s*$' || true)
+          echo "closed_added=${CLOSED_ADDED}" >> "$GITHUB_OUTPUT"
+
+          if [ "$HAS_DATA_SYNC_TOKEN" != "true" ]; then
+            echo "can_auto_merge=false" >> "$GITHUB_OUTPUT"
+            echo "auto_merge_reason=DATA_SYNC_TOKEN が未設定のため手動レビューPRのみ作成" >> "$GITHUB_OUTPUT"
+          elif [ -n "$NON_DATA_DIFF" ]; then
+            echo "can_auto_merge=false" >> "$GITHUB_OUTPUT"
+            echo "auto_merge_reason=data/ 以外の変更を検出したため手動レビュー必須" >> "$GITHUB_OUTPUT"
+          elif [ "$CLOSED_ADDED" -ge 10 ]; then
+            echo "can_auto_merge=false" >> "$GITHUB_OUTPUT"
+            echo "auto_merge_reason=閉業・解体への変更が${CLOSED_ADDED}件（上限10件）に達したため手動レビュー必須" >> "$GITHUB_OUTPUT"
           else
-            echo "has_diff=true" >> "$GITHUB_OUTPUT"
+            echo "can_auto_merge=true" >> "$GITHUB_OUTPUT"
+            echo "auto_merge_reason=全安全ガード通過（CI合格後に自動マージ）" >> "$GITHUB_OUTPUT"
           fi
 
       - name: データ定期更新 Pull Request の自動作成・更新
+        id: create_pr
         if: steps.diff_check.outputs.has_diff == 'true' && inputs.dry_run != true
         uses: peter-evans/create-pull-request@v8
         with:
+          # DATA_SYNC_TOKEN（Fine-grained PAT / GitHub App）設定時は PR に対して ci-check が自動起動し Auto-merge 可能になる
+          token: ${{ secrets.DATA_SYNC_TOKEN || github.token }}
           branch: automation/periodic-data-sync
           delete-branch: true
           commit-message: 'chore(data): 定期自動収集によるスポット・営業時間データ更新'
@@ -125,12 +160,23 @@ jobs:
             ### 実行パイプライン
             - 全国ロケ地ガイド（`loca-ash`）新規・更新取得: `${{ steps.fetch_loca_ash.outcome }}`
             - 所在地・最寄り駅・OSM営業状態・OSM/公式JSON-LD営業時間の未設定補完
-            - `npm run data:import` / `npm run data:validate` / `npm run build` 合格済み
+            - `lint` / `typecheck` / `test` / `data:validate` / `build` すべて合格済み
 
-            ### レビュー時の確認ポイント
-            - `data/overrides/spot-overrides.yml` および `data/spots/spots.yml` の差分に誤照合がないか確認のうえマージしてください。
+            ### 自動マージ判定
+            - 自動マージ可否: `${{ steps.diff_check.outputs.can_auto_merge }}`（${{ steps.diff_check.outputs.auto_merge_reason }}）
+            - 閉業・解体への新規変更件数: `${{ steps.diff_check.outputs.closed_added }}` 件
           labels: |
             automated-data-sync
+
+      - name: 安全ガード通過 PR の自動マージ（Auto-merge）を有効化
+        if: >-
+          steps.create_pr.outputs.pull-request-url != '' &&
+          steps.diff_check.outputs.can_auto_merge == 'true' &&
+          inputs.dry_run != true
+        env:
+          PR_URL: ${{ steps.create_pr.outputs.pull-request-url }}
+          GH_TOKEN: ${{ secrets.DATA_SYNC_TOKEN }}
+        run: gh pr merge --auto --squash "$PR_URL"
 
   # ジョブ2: URLリンク切れ・閉業兆候・ホットペッパーAPI差分チェック → GitHub Issue レポート更新
   health-check-report:
