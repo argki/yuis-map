@@ -40,6 +40,17 @@
     npm run data:import -> npm run data:enrich-stations -> npm run data:import で
     正確な最寄り駅・所在地・営業時間データを再同期する。
 
-3_テスト・動作確認設計:
+3_スポット詳細の重複説明非表示設計（src/features/spot-detail/spotDescription.ts）:
+  課題: >-
+    現行データでは単一作品スポットの description と appearances[0].scene が完全一致し、
+    複数作品スポットでも description が「【作品名】シーン概要」の連結文字列となっており、
+    スポット詳細シートの「スポット概要」と「登場作品」で同じ文章が二重表示されていた。
+  解決策: >-
+    getStandaloneSpotDescription(spot) で重複判定を行い、appearances 側のシーン概要と
+    内容が重複している場合は「スポット概要」セクション自体を非表示にする。
+    将来手動オーバーライド等で作品シーンとは独立した施設説明が付与された場合のみ表示する。
+
+4_テスト・動作確認設計:
   - "tests/features/external-map-links.test.ts: iOS（isIos: true）時の comgooglemaps:// 生成・webUrl保持・ルート案内URL・非iOS時のHTTPS維持を検証。"
-  - "scripts/verify-app-ui.ts: iOS UA 検証項目で comgooglemaps:// 直接起動リンク（target属性なし）およびWeb版フォールバックリンク・Appleマップリンクを検証。"
+  - "tests/features/spot-description.test.ts: 単一作品一致・複数作品連結サマリー時の非表示（null）と独立説明時の表示維持を検証。"
+  - "scripts/verify-app-ui.ts: iOS UA 検証項目で comgooglemaps:// 直接起動リンク（target属性なし）およびWeb版フォールバックリンク・Appleマップリンク、さらにスポット詳細での重複説明非表示を検証。"

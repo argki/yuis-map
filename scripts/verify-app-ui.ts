@@ -249,19 +249,22 @@ async function main(): Promise<void> {
         .getByRole('link', { name: 'ルート案内' })
         .getAttribute('href');
       const decodedGoogleHref = googleMapsHref ? decodeURIComponent(googleMapsHref) : '';
+      const duplicateOverviewHidden =
+        (await page.getByText('スポット概要', { exact: true }).count()) === 0;
       const shot4 = path.join(outputDir, '04-spot-detail-mobile.png');
       await page.screenshot({ path: shot4 });
       checks.push({
-        項目: '検索順序・営業時間ラベル表示・最寄り駅表示・Googleマップ名称＋所在地検索連携',
+        項目: '検索順序・営業時間ラベル表示・最寄り駅表示・重複概要非表示・Googleマップ連携',
         結果:
           spotBeforePlaceSearch &&
           nearestStationVisible &&
           hoursChipVisible &&
+          duplicateOverviewHidden &&
           decodedGoogleHref.includes('餃子の㐂むら') &&
           directionsHref?.startsWith('https://www.google.com/maps/dir/?api=1&destination=')
             ? '合格'
             : '不合格',
-        詳細: `スポット優先順=${String(spotBeforePlaceSearch)}, 営業時間チップ=${String(hoursChipVisible)}, 最寄り駅=${String(nearestStationVisible)}, GoogleMaps=${decodedGoogleHref}`,
+        詳細: `スポット優先順=${String(spotBeforePlaceSearch)}, 営業時間チップ=${String(hoursChipVisible)}, 最寄り駅=${String(nearestStationVisible)}, 重複概要非表示=${String(duplicateOverviewHidden)}, GoogleMaps=${decodedGoogleHref}`,
         スクリーンショット: path.relative(repoRoot, shot4),
       });
 
