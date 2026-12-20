@@ -63,19 +63,19 @@ describe('compassHeading 方位計算・コンパス制御ロジック', () => {
   });
 
   it('現在地の方向ビーム画像が上方向（0°）にのみ青い扇形として生成される', () => {
-    const size = 96;
+    const size = 128;
     const img = createHeadingConeImage(size);
     expect(img.width).toBe(size);
     expect(img.height).toBe(size);
     expect(img.data.length).toBe(size * size * 4);
 
     const alphaAt = (x: number, y: number) => img.data[(y * size + x) * 4 + 3] ?? 0;
-    // 上方向（中心 x=48, y=24）は扇形内のため不透明度が 0 より大きい
-    expect(alphaAt(48, 24)).toBeGreaterThan(0);
-    // 下方向（中心 x=48, y=72）および左右（x=20, y=48）は扇形外のため完全透明
-    expect(alphaAt(48, 72)).toBe(0);
-    expect(alphaAt(20, 48)).toBe(0);
+    // 上方向（中心 x=64, y=32）は扇形内のため十分な不透明度で描画される
+    expect(alphaAt(64, 32)).toBeGreaterThan(80);
+    // 下方向（中心 x=64, y=96）および左右（x=24, y=64）は扇形外のため完全透明
+    expect(alphaAt(64, 96)).toBe(0);
+    expect(alphaAt(24, 64)).toBe(0);
     // 中心より遠い位置ほどフェードアウトしていること
-    expect(alphaAt(48, 30)).toBeGreaterThan(alphaAt(48, 10));
+    expect(alphaAt(64, 40)).toBeGreaterThan(alphaAt(64, 12));
   });
 });
