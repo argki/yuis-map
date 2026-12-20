@@ -1,0 +1,51 @@
+設計領域: 星野源さん・交友関係発信源のキュレーション原本データ追加設計
+作成日: "2026-12-20"
+参照した調査資料:
+  - docs/research/hoshino-and-friends-sources.yml
+参照した既存設計:
+  - docs/design/multi-source-curated-media.yml
+  - docs/design/spot-detail-sources-and-gourmet.yml
+
+設計方針:
+  ファイル分離: >-
+    既存の `data/raw/curated-media/` 配下は変更せず、責務を明確化するため新規ファイル
+    `data/raw/curated-media/hoshino-and-friends-sources.yml` を追加する。
+    `scripts/adapters/curated-media/importer.ts` はディレクトリ内全 `*.yml` を自動取り込みするため、
+    スクリプト・フロントエンドのコード変更は不要。
+  スキーマ準拠: >-
+    `CuratedMediaFileSchema`（Zod厳格検証）に準拠し、複数出典は `追加出典一覧`、
+    メニュー・エピソードは `飲食メモ`、営業時間は `営業時間`（OSM形式＋表示テキスト）へ格納する。
+  誤認防止と透明性: >-
+    差し入れゆかり店（直接来店ではない）や支店未特定の報道に基づく本店参照ピンについては、
+    `説明`・`営業状態.補足メモ`・`飲食メモ.エピソード一覧` へ明確に注記する。
+
+追加する作品ID定義:
+  - 作品ID: radio_yashoku_202602
+    タイトル: "FMヨコハマ『深夜の音楽食堂』（星野源さんゲスト出演・夫婦エピソード）"
+    作品種別: バラエティ
+    年代区分: 2020年代
+    収録対象: カフェ・ヴィヴモン・ディモンシュ（café vivement dimanche）
+  - 作品ID: tv_vsarashi_201707
+    タイトル: "VS嵐 夏の2時間スペシャル（比嘉愛未さんエピソード公表）"
+    作品種別: バラエティ
+    年代区分: 2010年代
+    収録対象: 東京ディズニーランド
+  - 作品ID: friends_sashiire_spots
+    タイトル: "共演者・スタッフ発信の撮影現場差し入れゆかり店"
+    作品種別: その他
+    年代区分: 2010年代
+    収録対象:
+      - 京菓子処 吉廼家
+      - さつまや 原宿本店（さつまやとんとん 原宿）
+
+検索タグ運用:
+  - 星野源さん発信・関連スポットには「星野源」タグを付与し、フリーワード検索で即座に抽出できるようにする。
+  - 共演者・交友関係発信スポットには発信者名（「松重豊」「比嘉愛未」等）および「差し入れ」「ラジオ」「プライベート」等のタグを付与する。
+
+反映・検証パイプライン:
+  1: "npm run data:import（allソース再統合で spots.yml / works.yml 生成）"
+  2: "npm run data:enrich-stations（新規4スポットへ最寄り駅を自動付与）"
+  3: "npm run data:import（オーバーライドの再マージ確認）"
+  4: "npm run data:validate（スキーマ・参照整合性・座標検証）"
+  5: "npm run data:build（最適化JSONインデックス再生成）"
+  6: "npm run lint / npm run typecheck / npm test / npm run build"
