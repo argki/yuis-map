@@ -8,7 +8,6 @@ import MovieIcon from '@mui/icons-material/Movie';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import PlaceIcon from '@mui/icons-material/Place';
 import SearchIcon from '@mui/icons-material/Search';
-import StorefrontIcon from '@mui/icons-material/Storefront';
 import StoreMallDirectoryIcon from '@mui/icons-material/StoreMallDirectory';
 import {
   Badge,
@@ -56,9 +55,8 @@ interface SearchOverlayProps {
   readonly onRequestCurrentLocation: () => void;
   readonly onClearOrigin: () => void;
   readonly onChangeRadius: (radiusMeters: number | null) => void;
-  readonly onToggleOnlyVisitable: () => void;
-  readonly onToggleClosedOnly: () => void;
   readonly onToggleCarOnly: () => void;
+  readonly onToggleIncludeClosed: () => void;
   readonly onToggleIncludeNonYui: () => void;
   readonly onOpenFilterSheet: () => void;
   readonly onPlaceProviderChange: (provider: PlaceProviderKind, notice: string | null) => void;
@@ -81,9 +79,8 @@ export function SearchOverlay({
   onRequestCurrentLocation,
   onClearOrigin,
   onChangeRadius,
-  onToggleOnlyVisitable,
-  onToggleClosedOnly,
   onToggleCarOnly,
+  onToggleIncludeClosed,
   onToggleIncludeNonYui,
   onOpenFilterSheet,
   onPlaceProviderChange,
@@ -196,10 +193,6 @@ export function SearchOverlay({
   const activeCarPreset = CAR_ACCESS_PRESETS.find(
     (preset) => preset.value === filter.minStationDistanceMeters,
   );
-  const isClosedOnlyActive =
-    filter.selectedStatuses.length === 2 &&
-    filter.selectedStatuses.includes('閉業') &&
-    filter.selectedStatuses.includes('解体・現存せず');
 
   const trimmedInput = inputText.trim();
   const canSearchPlaces = trimmedInput.length >= 2;
@@ -511,62 +504,6 @@ export function SearchOverlay({
           />
           <Chip
             size="small"
-            icon={<DirectionsCarIcon />}
-            label={isCarOnlyActive ? (activeCarPreset?.shortLabel ?? '車向け') : '車向け'}
-            color={isCarOnlyActive ? 'primary' : 'default'}
-            variant={isCarOnlyActive ? 'filled' : 'outlined'}
-            onClick={onToggleCarOnly}
-            sx={{
-              bgcolor: isCarOnlyActive ? undefined : 'background.paper',
-              boxShadow: 1,
-              pointerEvents: 'auto',
-              flexShrink: 0,
-            }}
-          />
-          <Chip
-            size="small"
-            icon={<StorefrontIcon />}
-            label="閉業・解体を除く"
-            color={filter.onlyVisitable ? 'primary' : 'default'}
-            variant={filter.onlyVisitable ? 'filled' : 'outlined'}
-            onClick={onToggleOnlyVisitable}
-            sx={{
-              bgcolor: filter.onlyVisitable ? undefined : 'background.paper',
-              boxShadow: 1,
-              pointerEvents: 'auto',
-              flexShrink: 0,
-            }}
-          />
-          <Chip
-            size="small"
-            icon={<StoreMallDirectoryIcon />}
-            label="閉業・解体"
-            color={isClosedOnlyActive ? 'primary' : 'default'}
-            variant={isClosedOnlyActive ? 'filled' : 'outlined'}
-            onClick={onToggleClosedOnly}
-            sx={{
-              bgcolor: isClosedOnlyActive ? undefined : 'background.paper',
-              boxShadow: 1,
-              pointerEvents: 'auto',
-              flexShrink: 0,
-            }}
-          />
-          <Chip
-            size="small"
-            icon={<GroupsIcon />}
-            label="本人出演以外も含む"
-            color={filter.includeNonYuiSpots ? 'primary' : 'default'}
-            variant={filter.includeNonYuiSpots ? 'filled' : 'outlined'}
-            onClick={onToggleIncludeNonYui}
-            sx={{
-              bgcolor: filter.includeNonYuiSpots ? undefined : 'background.paper',
-              boxShadow: 1,
-              pointerEvents: 'auto',
-              flexShrink: 0,
-            }}
-          />
-          <Chip
-            size="small"
             icon={<MovieIcon />}
             label={
               filter.selectedWorkIds.length > 0
@@ -601,6 +538,48 @@ export function SearchOverlay({
                 filter.yearRange || filter.selectedDecades.length > 0
                   ? undefined
                   : 'background.paper',
+              boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
+            }}
+          />
+          <Chip
+            size="small"
+            icon={<DirectionsCarIcon />}
+            label={isCarOnlyActive ? (activeCarPreset?.shortLabel ?? '車向け') : '車向け'}
+            color={isCarOnlyActive ? 'primary' : 'default'}
+            variant={isCarOnlyActive ? 'filled' : 'outlined'}
+            onClick={onToggleCarOnly}
+            sx={{
+              bgcolor: isCarOnlyActive ? undefined : 'background.paper',
+              boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
+            }}
+          />
+          <Chip
+            size="small"
+            icon={<StoreMallDirectoryIcon />}
+            label="閉業・解体も含む"
+            color={filter.includeClosedSpots ? 'primary' : 'default'}
+            variant={filter.includeClosedSpots ? 'filled' : 'outlined'}
+            onClick={onToggleIncludeClosed}
+            sx={{
+              bgcolor: filter.includeClosedSpots ? undefined : 'background.paper',
+              boxShadow: 1,
+              pointerEvents: 'auto',
+              flexShrink: 0,
+            }}
+          />
+          <Chip
+            size="small"
+            icon={<GroupsIcon />}
+            label="本人出演以外も含む"
+            color={filter.includeNonYuiSpots ? 'primary' : 'default'}
+            variant={filter.includeNonYuiSpots ? 'filled' : 'outlined'}
+            onClick={onToggleIncludeNonYui}
+            sx={{
+              bgcolor: filter.includeNonYuiSpots ? undefined : 'background.paper',
               boxShadow: 1,
               pointerEvents: 'auto',
               flexShrink: 0,

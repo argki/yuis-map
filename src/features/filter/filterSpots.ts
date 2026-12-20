@@ -27,8 +27,11 @@ export interface FilterState {
   readonly selectedDecades: readonly DecadeBucket[];
   readonly yearRange: readonly [number, number] | null;
   readonly selectedStatuses: readonly BusinessStatus[];
-  /** true の場合は「閉業」「解体・現存せず」を除外し訪問候補のみ表示 */
-  readonly onlyVisitable: boolean;
+  /**
+   * false（初期値）のときは「閉業」「解体・現存せず」を非表示にし、訪問可能なスポットのみ表示する。
+   * true にすると閉業・解体済みスポットも含めて表示する。
+   */
+  readonly includeClosedSpots: boolean;
   /**
    * false（初期値）のときは新垣結衣さん本人の出演シーン・訪問スポットのみ表示し、
    * 作品関連のみのスポット（他キャスト専用シーン・大河紀行等）を非表示にする。
@@ -81,7 +84,7 @@ export function createInitialFilterState(): FilterState {
     selectedDecades: [],
     yearRange: null,
     selectedStatuses: [],
-    onlyVisitable: false,
+    includeClosedSpots: false,
     includeNonYuiSpots: false,
     minStationDistanceMeters: null,
     origin: null,
@@ -101,6 +104,9 @@ export function filterAndRankSpots(
   const workIdSet = new Set(filter.selectedWorkIds);
   const decadeSet = new Set(filter.selectedDecades);
   const statusSet = new Set(filter.selectedStatuses);
+  const hasExplicitClosedStatus = filter.selectedStatuses.some((status) =>
+    NON_VISITABLE_STATUSES.has(status),
+  );
   const results: FilteredSpotItem[] = [];
 
   for (const spot of spots) {
@@ -142,11 +148,15 @@ export function filterAndRankSpots(
       }
     }
 
-    // 5. 営業状態フィルタ（明示選択または訪問候補ワンタップ）
+    // 5. 営業状態フィルタ（デフォルトでは閉業・解体を除外し、明示ONまたは閉業ステータス直接選択時のみ含める）
     if (statusSet.size > 0 && !statusSet.has(spot.status)) {
       continue;
     }
-    if (filter.onlyVisitable && NON_VISITABLE_STATUSES.has(spot.status)) {
+    if (
+      !filter.includeClosedSpots &&
+      !hasExplicitClosedStatus &&
+      NON_VISITABLE_STATUSES.has(spot.status)
+    ) {
       continue;
     }
 
@@ -209,7 +219,7 @@ export function countActiveFilterGroups(filter: FilterState): number {
   if (filter.selectedDecades.length > 0 || filter.yearRange !== null) {
     count += 1;
   }
-  if (filter.selectedStatuses.length > 0 || filter.onlyVisitable) {
+  if (filter.selectedStatuses.length > 0 || filter.includeClosedSpots) {
     count += 1;
   }
   if (filter.includeNonYuiSpots) {

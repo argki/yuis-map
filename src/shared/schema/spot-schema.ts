@@ -23,7 +23,7 @@ export type WorkCategory = z.infer<typeof WorkCategorySchema>;
 /**
  * 時期フィルタの年代プリセット区分。
  */
-export const DECADE_BUCKETS = ['2000年代', '2010年代', '2020年代', '2030年代'] as const;
+export const DECADE_BUCKETS = ['1990年代', '2000年代', '2010年代', '2020年代', '2030年代'] as const;
 export const DecadeBucketSchema = z.enum(DECADE_BUCKETS);
 export type DecadeBucket = z.infer<typeof DecadeBucketSchema>;
 

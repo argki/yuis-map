@@ -85,6 +85,12 @@ describe('原本マップデータ変換パイプライン（GeoJSON / KML / KMZ
   });
 
   it('制作年表記および作品IDから時期・年代区分を正しく解析する', () => {
+    expect(parseWorkPeriod('1995年4月', 'profile_schools')).toEqual({
+      startYear: 1995,
+      startMonth: 4,
+      label: '1995年4月',
+      decade: '1990年代',
+    });
     expect(parseWorkPeriod('2016年10月', 'd201610_nigehaji')).toEqual({
       startYear: 2016,
       startMonth: 10,

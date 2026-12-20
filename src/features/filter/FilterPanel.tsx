@@ -70,7 +70,12 @@ export function FilterPanel({
       const nextStatuses = exists
         ? prev.selectedStatuses.filter((item) => item !== status)
         : [...prev.selectedStatuses, status];
-      return { ...prev, selectedStatuses: nextStatuses, onlyVisitable: false };
+      const addingClosed = !exists && (status === '閉業' || status === '解体・現存せず');
+      return {
+        ...prev,
+        selectedStatuses: nextStatuses,
+        includeClosedSpots: addingClosed ? true : prev.includeClosedSpots,
+      };
     });
   };
 
@@ -171,16 +176,18 @@ export function FilterPanel({
           </Typography>
           <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
             <Typography variant="caption" color="text.secondary">
-              閉業・解体を除く
+              閉業・解体も含む
             </Typography>
             <Switch
               size="small"
-              checked={filter.onlyVisitable}
+              checked={filter.includeClosedSpots}
               onChange={(_event, checked) => {
                 onUpdateFilter((prev) => ({
                   ...prev,
-                  onlyVisitable: checked,
-                  selectedStatuses: checked ? [] : prev.selectedStatuses,
+                  includeClosedSpots: checked,
+                  selectedStatuses: checked
+                    ? prev.selectedStatuses
+                    : prev.selectedStatuses.filter((s) => s !== '閉業' && s !== '解体・現存せず'),
                 }));
               }}
             />

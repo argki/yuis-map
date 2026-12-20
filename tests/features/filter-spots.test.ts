@@ -125,8 +125,12 @@ const sampleSpots: readonly CompiledSpot[] = [
 describe('複合フィルタ・検索・周辺距離ランキング（filterAndRankSpots）', () => {
   it('説明文・カタカナ/ひらがな揺れ・複数語 AND 検索が機能する', () => {
     const base = createInitialFilterState();
-    // 「でざーと 喫茶店」のようにひらがな＋説明文の複数語 AND で一致すること
-    const res = filterAndRankSpots(sampleSpots, { ...base, keyword: 'でざーと　喫茶店' });
+    // 閉業スポットは「閉業・解体も含む」ON の状態で検索ヒットすること
+    const res = filterAndRankSpots(sampleSpots, {
+      ...base,
+      includeClosedSpots: true,
+      keyword: 'でざーと　喫茶店',
+    });
     expect(res.map((r) => r.spot.id)).toEqual(['spot-shibuya-closed']);
 
     // 略称「逃げ恥」で一致すること
@@ -134,15 +138,20 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
     expect(resAlias.map((r) => r.spot.id)).toEqual(['spot-yokohama-open']);
   });
 
-  it('作品・時期・営業状態フィルタが正しく絞り込める', () => {
+  it('作品・時期・営業状態フィルタが正しく絞り込める（閉業・解体はデフォルト非表示）', () => {
     const base = createInitialFilterState();
 
-    // 訪問候補のみ（閉業を除外）
-    const visitable = filterAndRankSpots(sampleSpots, { ...base, onlyVisitable: true });
-    expect(visitable.map((r) => r.spot.id)).not.toContain('spot-shibuya-closed');
-    expect(visitable).toHaveLength(2);
+    // デフォルトでは閉業を除外し訪問候補のみ表示される
+    const defaultVisitable = filterAndRankSpots(sampleSpots, base);
+    expect(defaultVisitable.map((r) => r.spot.id)).not.toContain('spot-shibuya-closed');
+    expect(defaultVisitable).toHaveLength(2);
 
-    // 閉業のみ指定
+    // includeClosedSpots: true で閉業スポットも含まれる
+    const withClosed = filterAndRankSpots(sampleSpots, { ...base, includeClosedSpots: true });
+    expect(withClosed).toHaveLength(3);
+    expect(countActiveFilterGroups({ ...base, includeClosedSpots: true })).toBe(1);
+
+    // 閉業のみ明示指定した場合も正しく表示される
     const closedOnly = filterAndRankSpots(sampleSpots, { ...base, selectedStatuses: ['閉業'] });
     expect(closedOnly.map((r) => r.spot.id)).toEqual(['spot-shibuya-closed']);
 
@@ -150,9 +159,10 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
     const range2015To2017 = filterAndRankSpots(sampleSpots, { ...base, yearRange: [2015, 2017] });
     expect(range2015To2017.map((r) => r.spot.id)).toEqual(['spot-yokohama-open']);
 
-    // 作品複数選択（OR）
+    // 作品複数選択（OR・閉業含む）
     const multiWork = filterAndRankSpots(sampleSpots, {
       ...base,
+      includeClosedSpots: true,
       selectedWorkIds: ['d200507_dragon', 'd201810_kemonare'],
     });
     expect(multiWork).toHaveLength(2);
@@ -167,9 +177,10 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
       lng: 139.7016,
     };
 
-    // 半径 3km 以内 → 渋谷の2件のみヒットし、より近いデザート王国渋谷が先頭
+    // 半径 3km 以内（閉業含む）→ 渋谷の2件のみヒットし、より近いデザート王国渋谷が先頭
     const within3km = filterAndRankSpots(sampleSpots, {
       ...base,
+      includeClosedSpots: true,
       origin: shibuyaOrigin,
       radiusMeters: 3000,
     });
@@ -206,9 +217,10 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
       },
     ];
 
-    // 2km超・駅なし（車推奨）→ 2400m と null のみ残る
+    // 2km超・駅なし（車推奨・閉業含む）→ 2400m と null のみ残る
     const carRecommended = filterAndRankSpots(spotsWithStations, {
       ...base,
+      includeClosedSpots: true,
       minStationDistanceMeters: 2000,
     });
     expect(carRecommended.map((r) => r.spot.id).sort()).toEqual([
@@ -220,6 +232,7 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
     // 3km超・駅なし（車必須）→ null のみ残る
     const carRequired = filterAndRankSpots(spotsWithStations, {
       ...base,
+      includeClosedSpots: true,
       minStationDistanceMeters: 3000,
     });
     expect(carRequired.map((r) => r.spot.id)).toEqual(['spot-no-station']);
@@ -232,8 +245,8 @@ describe('複合フィルタ・検索・周辺距離ランキング（filterAndR
       throw new Error('テスト用のサンプルスポット定義が不足しています');
     }
     const mixedSpots: readonly CompiledSpot[] = [
-      { ...firstSpot, id: 'spot-yui', yuiAppeared: true },
-      { ...secondSpot, id: 'spot-other-cast', yuiAppeared: false },
+      { ...firstSpot, id: 'spot-yui', status: '営業中', yuiAppeared: true },
+      { ...secondSpot, id: 'spot-other-cast', status: '営業中', yuiAppeared: false },
     ];
 
     // 初期状態では本人出演のみ表示

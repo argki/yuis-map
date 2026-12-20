@@ -192,23 +192,26 @@ async function main(): Promise<void> {
       await page.getByRole('button', { name: '詳細フィルタを閉じる' }).click();
       await sleep(300);
 
-      // 3. クイックフィルタ「閉業・解体」での絞り込み確認
-      await page.getByRole('button', { name: '閉業・解体', exact: true }).click();
-      const closedSummary = page.getByText(/Yui's Map 聖地スポット：[1-9]\d*件/);
+      // 3. クイックフィルタ「閉業・解体も含む」で件数が増えることを確認
+      await page.getByRole('button', { name: '閉業・解体も含む', exact: true }).click();
+      await sleep(300);
+      const closedSummary = page.getByText(/Yui's Map 聖地スポット：[1-9]\d*件/).first();
       await closedSummary.waitFor({ state: 'visible', timeout: 10_000 });
       const closedSummaryText = (await closedSummary.textContent())?.trim() ?? '';
+      const withClosedMatch = closedSummaryText.match(/(\d+)件/);
+      const withClosedCount = withClosedMatch?.[1] ? Number.parseInt(withClosedMatch[1], 10) : 0;
       await closedSummary.click();
       await sleep(400);
       const shot3 = path.join(outputDir, '03-closed-filter-list.png');
       await page.screenshot({ path: shot3 });
       checks.push({
-        項目: '存続状況クイックフィルタ（閉業・解体）と一覧表示',
-        結果: closedSummaryText.length > 0 ? '合格' : '不合格',
-        詳細: `絞り込み結果="${closedSummaryText}"`,
+        項目: '閉業・解体デフォルト非表示と「閉業・解体も含む」トグル確認',
+        結果: withClosedCount > initialCount ? '合格' : '不合格',
+        詳細: `初期(閉業除く)=${initialCount}件 -> 閉業・解体も含む=${withClosedCount}件`,
         スクリーンショット: path.relative(repoRoot, shot3),
       });
       await page.getByRole('button', { name: '一覧を閉じる' }).click();
-      await page.getByRole('button', { name: '閉業・解体', exact: true }).click();
+      await page.getByRole('button', { name: '閉業・解体も含む', exact: true }).click();
       await sleep(300);
 
       // 4. 統合検索バー（「餃子の㐂むら」検索 → 営業時間ラベル・Googleマップ名称検索・一番近いスポット遷移を確認）
@@ -357,12 +360,11 @@ async function main(): Promise<void> {
       await sleep(600);
       const chipLabels = [
         '現在地周辺',
-        '車向け',
-        '閉業・解体を除く',
-        '閉業・解体',
-        '本人出演以外も含む',
         '作品で絞る',
         '時期で絞る',
+        '車向け',
+        '閉業・解体も含む',
+        '本人出演以外も含む',
       ];
       const chipBoxes = await Promise.all(
         chipLabels.map(async (label) => {
@@ -380,6 +382,18 @@ async function main(): Promise<void> {
           item.box.x + item.box.width <= 1280 &&
           item.box.width > 40,
       );
+      const isExpectedOrder = chipBoxes.every((item, idx) => {
+        if (idx === 0) {
+          return true;
+        }
+        const prev = chipBoxes[idx - 1];
+        return (
+          prev?.box !== null &&
+          prev?.box !== undefined &&
+          item.box !== null &&
+          prev.box.x < item.box.x
+        );
+      });
       const shot7 = path.join(outputDir, '07-pc-chips-no-clipping.png');
       await pcPage.screenshot({ path: shot7 });
 
@@ -397,12 +411,12 @@ async function main(): Promise<void> {
       await pcPage.screenshot({ path: shot8 });
 
       checks.push({
-        項目: 'PC画面（1280x800）検索バー下チップ見切れなし・営業状況不明ラベル確認',
+        項目: 'PC画面（1280x800）検索バー下チップ順序・見切れなし・営業状況不明ラベル確認',
         結果:
-          allChipsVisibleInViewport && unknownChipText?.includes('営業状況不明')
+          allChipsVisibleInViewport && isExpectedOrder && unknownChipText?.includes('営業状況不明')
             ? '合格'
             : '不合格',
-        詳細: `全5チップ見切れなし=${String(allChipsVisibleInViewport)}, 不明ラベル="${unknownChipText?.trim() ?? ''}"`,
+        詳細: `全6チップ見切れなし=${String(allChipsVisibleInViewport)}, 指定順=${String(isExpectedOrder)}, 不明ラベル="${unknownChipText?.trim() ?? ''}"`,
         スクリーンショット: path.relative(repoRoot, shot7),
       });
       await pcContext.close();
