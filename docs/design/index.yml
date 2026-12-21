@@ -102,3 +102,8 @@
     概要: 現在地アイコンの独立状態保持・地図レイヤー分離設計、および本人出演シーン判定の除外限定方式への刷新設計
     参照するタイミング:
       - 現在地アイコン表示の改修や本人出演シーン判定（yui-appearance-classifier）を実装・保守するとき
+
+  - ファイルパス: docs/design/health-check-false-positives.yml
+    概要: 定期ヘルスチェックの HTTP 405/406・タイムアウト・fetch failed を接続警告（warning）へ分離する誤検知削減設計
+    参照するタイミング:
+      - scripts/lib/spot-health-check.ts の分類ルールやレポート表記を改修するとき

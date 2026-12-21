@@ -31,17 +31,43 @@ describe('spot-health-check', () => {
     expect(soft404.severity).toBe('broken');
   });
 
-  it('HTTP 403 / 429 はボット対策の誤報防止のため warning に分離する', () => {
-    const blocked = classifyUrlCheckResult({
-      url: 'https://example.com/protected',
-      httpStatus: 403,
+  it('HTTP 403 / 405 / 406 / 429 はボット対策・ヘッダ拒否の誤報防止のため warning に分離する', () => {
+    for (const status of [403, 405, 406, 429]) {
+      const blocked = classifyUrlCheckResult({
+        url: `https://example.com/protected-${status}`,
+        httpStatus: status,
+        html: null,
+        errorMessage: null,
+        spotIds: ['spot-3'],
+        spotNames: ['テスト店3'],
+        checkClosureSignals: true,
+      });
+      expect(blocked.severity).toBe('warning');
+    }
+  });
+
+  it('タイムアウトや fetch failed は海外IP遮断・一時障害の誤報防止のため warning に分離する', () => {
+    const timedOut = classifyUrlCheckResult({
+      url: 'https://example.com/timeout',
+      httpStatus: null,
       html: null,
-      errorMessage: null,
-      spotIds: ['spot-3'],
-      spotNames: ['テスト店3'],
+      errorMessage: 'The operation was aborted due to timeout',
+      spotIds: ['spot-6'],
+      spotNames: ['テスト店6'],
       checkClosureSignals: true,
     });
-    expect(blocked.severity).toBe('warning');
+    expect(timedOut.severity).toBe('warning');
+
+    const fetchFailed = classifyUrlCheckResult({
+      url: 'https://example.com/fetch-failed',
+      httpStatus: null,
+      html: null,
+      errorMessage: 'fetch failed',
+      spotIds: ['spot-7'],
+      spotNames: ['テスト店7'],
+      checkClosureSignals: true,
+    });
+    expect(fetchFailed.severity).toBe('warning');
   });
 
   it('公式サイト本文やタイトルの閉店告知を closure-signal として検知する', () => {
