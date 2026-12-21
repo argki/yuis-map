@@ -15,10 +15,10 @@ description: >-
 
 ## 実行手順
 
-1. **`main` ブランチとの差分確認（コミットメッセージ優先）**:
+1. **リモート `origin/main` ブランチとの差分確認（コミットメッセージ優先）**:
    - 現在のブランチ名を確認する（`git branch --show-current`）。
-   - まず `git log main..HEAD --format=fuller` でコミットメッセージ一覧を確認する（`main` にまだコミットがない場合や未コミット差分を含む場合は `git log --format=fuller` や `git status` も適宜確認する）。
-   - コミットメッセージだけでは変更内容や背景を十分に判断できない場合のみ、`git diff main...HEAD` 等のソース差分を追加確認する。
+   - 必要に応じて `git fetch origin main` でリモート `main` の最新状態を取得したうえで、`git log origin/main..HEAD --format=fuller` でリモート `origin/main` との差分コミットメッセージ一覧を確認する（未コミット差分がある場合は `git status` も適宜確認する）。
+   - コミットメッセージだけでは変更内容や背景を十分に判断できない場合のみ、`git diff origin/main...HEAD` 等のソース差分を追加確認する。
 2. **動作確認結果・エビデンスの ZIP アーカイブ化（同時実行）**:
    - `work/evidence/` 配下に対象ブランチまたは直近作業の動作確認結果・エビデンスが存在するか確認する。
    - 存在する場合は、`work/archives/` ディレクトリを作成し、`zip -r work/archives/<ブランチ名>-evidence.zip <対象ディレクトリ>` で PR 添付用 ZIP ファイルを生成する（ブランチ名に `/` が含まれる場合は `-` に置換する）。
