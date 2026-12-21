@@ -1,0 +1,83 @@
+設計テーマ: 追加ロケ地ソース網羅取り込み・個人ブログ巡回台帳および無料API自動収集パイプライン設計
+設計日: "2026-12-21"
+参照調査資料:
+  - docs/research/additional-location-sites-and-blogs.yml
+  - docs/research/free-collection-apis-and-blog-harvesting.yml
+ユーザー確定方針:
+  未収録スポット取り込み方針:
+    - ドラマロケ地案内（location.la.coocan.jp）の座標付き未収録候補および地ムービー・自治体FC・個人ブログ発掘の映画/ドラマ未収録スポットを優先取り込みする
+    - ドラマロケ地案内26作品の全未マッチ（座標なし行含む336件）をジオコーディング＋距離・名称重複排除して網羅的に取り込む
+    - 特定の個人ロケ地ブログ（WordPress系・はてな・Ameblo・MV検証ブログ等）を巡回台帳化し、継続的に深掘り調査を行う
+  無料APIおよび自動収集パイプライン方針:
+    - APIキー不要の完全無料構成（WP REST API＋Google News RSS＋はてなブックマークRSS＋登録ブログRSS）を週次監視へ組み込む
+    - クレカ不要のAI検索・クロールAPI（Tavily / Firecrawl / Jina Reader）を任意環境変数連携で組み込み、個人ブログの自動収集パイプラインを構築する
+    - OpenPOI API（完全無料・APIキー不要・永続保存許可）を店舗・施設の補完および存続確認へ追加する
+    - YouTube Data API v3（クレカ不要・自動課金なし）で聖地巡礼Vlogの概要欄収集を行う
+
+1_データ原本およびアダプタ拡張設計:
+  新規原本ディレクトリ構成:
+    - パス: "data/raw/coocan-location/"
+      用途: ドラマロケ地案内（location.la.coocan.jp）26作品の取得原本HTMLおよび構造化抽出YAMLの保管
+      アダプタ: "scripts/adapters/coocan-location.ts（既存 loca-ash / curated-media と並列の独立アダプタ）"
+    - パス: "data/raw/curated-media/additional-movies-and-blogs.yml"
+      用途: 地ムービー（jimovie.jp）、自治体フィルムコミッション、特定個人ブログ深掘り（正欲・BALLAD・フレフレ少女・S奪還・フェンス・ミックス。・ゴーストブック・陽のかげる丘MV等）から発掘した未収録スポットの保管
+    - パス: "data/raw/blog-sources/watchlist.yml"
+      用途: "優良な個人ロケ地ブログ・専門メディアの巡回台帳（種別: wp-rest / rss / hatena-rss / google-news-rss / html、URL、対象作品タグ、最終確認日）"
+
+  ドラマロケ地案内336件の重複排除・ジオコーディング設計:
+    ステップ1_抽出: "location.la.coocan.jp 26作品のHTMLテーブルから シーン説明・住所・施設名・座標（北緯,東経）を構造化抽出"
+    ステップ2_座標補完: >-
+      座標未記載行は住所文字列を用いて国土地理院住所検索API（完全無料・APIキー不要）および
+      OpenPOI API / HeartRails Geo APIでジオコーディング補完する（座標確定できない曖昧行は手動レビュー候補へ分離）。
+    ステップ3_既存突合と重複排除: >-
+      既存 data/spots/spots.yml に対して「座標半径120m以内」または「正規化施設名の一致」で突合。
+      一致したスポットは重複新規作成せず、出典一覧・シーン説明の補完のみ行い、未収録スポットのみ新規ID付与で統合する。
+    ステップ4_本人出演判定: >-
+      既存 scripts/lib/yui-appearance-classifier.ts を適用し、ドラマロケ地案内のシーン説明（役名・出演者名）から
+      本人登場フラグを自動判定する。
+
+2_無料APIおよび個人ブログ収集スクリプト設計:
+  再利用可能スクリプト群（scripts/catalog.yml 登録対象）:
+    - スクリプト: "scripts/fetch-coocan-locations.ts"
+      責務: ドラマロケ地案内26作品の礼儀正しい間隔（1,500ms以上）での取得・HTMLパース・ジオコーディング・差分抽出
+    - スクリプト: "scripts/harvest-blog-feeds.ts"
+      責務: >-
+        APIキー不要の完全無料ソース（data/raw/blog-sources/watchlist.yml に登録された WP REST API・ブログRSS・
+        はてなブックマーク検索RSS・Google News RSS）を巡回し、前回以降の新着記事・未登録ロケ地候補を検知してレポート出力する。
+    - スクリプト: "scripts/deep-crawl-blogs.ts"
+      責務: >-
+        Jina Reader（https://r.jina.ai/、APIキー不要フォールバック対応）を標準とし、
+        任意環境変数（TAVILY_API_KEY / FIRECRAWL_API_KEY / JINA_API_KEY / YOUTUBE_API_KEY）が設定されている場合に
+        特定個人ブログのサイト内検索・全記事クロール・聖地巡礼Vlog概要欄収集を実行し、候補スポットJSONを出力する。
+        未設定のAPIはエラーにせず安全スキップする（既存 HOTPEPPER_API_KEY と同一ポリシー）。
+    - スクリプト: "scripts/enrich-openpoi.ts"
+      責務: >-
+        OpenPOI API（完全無料・APIキー不要・永続保存可）を利用し、新規・既存スポットの施設名・住所・座標・カテゴリ・
+        営業許可情報の照合と補完を行う（出典表記をアプリ帰属情報へ追記）。
+
+3_GitHub_Actions週次自動監視の拡張設計:
+  対象ワークフロー: ".github/workflows/periodic-data-sync.yml"
+  追加ジョブ内容:
+    - "APIキー不要の harvest-blog-feeds.ts を毎週月曜 04:00 JST の定期実行へ組み込む"
+    - "任意シークレット（TAVILY_API_KEY / FIRECRAWL_API_KEY / YOUTUBE_API_KEY）が登録済みの場合のみ deep-crawl-blogs.ts を追加実行する"
+    - "新規ロケ地記事・未収録候補・Vlogレポートが見つかった場合は、既存の定期レポート用 GitHub Issue へ自動追記して作業者へ通知する（データ自動破壊は行わず人間レビュー経由で反映）"
+
+4_環境変数および自動課金ゼロの安全設計:
+  必須新規シークレット: なし（WP REST API・各種RSS・Jina Reader・OpenPOI API・国土地理院APIはすべてAPIキー不要で動作）
+  任意シークレット_クレカ不要かつ自動課金ゼロ:
+    - "TAVILY_API_KEY（月1,000クレジット無料・超過時停止）"
+    - "FIRECRAWL_API_KEY（月1,000クレジット無料・超過時停止）"
+    - "JINA_API_KEY（無料枠1,000万トークン・未設定時はキー不要20RPMで動作）"
+    - "YOUTUBE_API_KEY（日次10,000 units無料・有料プラン自体が存在しないため課金ゼロ）"
+
+5_段階的実装フェーズ計画:
+  フェーズ1_即効未収録スポット取り込み: >-
+    地ムービー・自治体FC・個人ブログ発掘（正欲7件・BALLAD4件・フレフレ少女3件・S奪還3件・フェンス3件・ミックス2件・
+    ゴーストブック1件・劇場版コードブルー1件・麒麟の翼2件・MV4件等）およびドラマロケ地案内の座標付き未収録候補を
+    原本YAML化・座標検証・マージ・ビルド確認する。
+  フェーズ2_ドラマロケ地案内336件網羅アダプタ実装: >-
+    fetch-coocan-locations.ts および coocan-location アダプタを実装し、座標なし行のジオコーディング＋重複排除を経て
+    26作品全体の未収録スポットを網羅的に統合する。
+  フェーズ3_個人ブログ巡回台帳および無料API自動収集基盤実装: >-
+    watchlist.yml、harvest-blog-feeds.ts、deep-crawl-blogs.ts、enrich-openpoi.ts を実装し、
+    週次 GitHub Actions ワークフロー（periodic-data-sync.yml）へ統合する。

@@ -107,3 +107,8 @@
     概要: 定期ヘルスチェックの HTTP 405/406・タイムアウト・fetch failed を接続警告（warning）へ分離する誤検知削減設計
     参照するタイミング:
       - scripts/lib/spot-health-check.ts の分類ルールやレポート表記を改修するとき
+
+  - ファイルパス: docs/design/additional-sources-and-free-api-pipeline.yml
+    概要: ドラマロケ地案内26作品網羅アダプタ・地ムービー/自治体FC/個人ブログ未収録スポット取り込み・個人ブログ巡回台帳・無料API（WP REST API/RSS/Tavily/Firecrawl/Jina Reader/OpenPOI/YouTube Data API v3）自動収集パイプラインの段階的設計
+    参照するタイミング:
+      - 追加ロケ地ソースの取り込みスクリプトや個人ブログ深掘り・週次自動監視パイプラインを実装・保守するとき
