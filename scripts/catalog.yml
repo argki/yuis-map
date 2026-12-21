@@ -209,3 +209,15 @@
       - "--output-dir <dir>（証跡保存先ディレクトリ）"
     実行例:
       - "npm run verify:ui"
+
+  - スクリプト名: scripts/fetch-coocan-locations.ts
+    用途: ドラマロケ地案内（location.la.coocan.jp）26作品のHTML解析・国土地理院APIジオコーディング・既存スポット重複排除を行い、未収録スポットを data/raw/coocan-location/coocan-locations.yml へ保存する
+    主要引数:
+      - "--output <path>（デフォルト: data/raw/coocan-location/coocan-locations.yml）"
+      - "--existing <path>（デフォルト: data/spots/spots.yml）"
+      - "--delay-ms <number>（デフォルト: 800）"
+      - "--threshold-m <number>（デフォルト: 120）"
+      - "--dry-run"
+    実行コマンド例:
+      - "npm run data:fetch-coocan -- --dry-run"
+      - "npm run data:fetch-coocan"

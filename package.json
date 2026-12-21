@@ -6,6 +6,7 @@
   "description": "新垣結衣さん関連のロケ地を地図上で閲覧・検索できる Web アプリケーション",
   "scripts": {
     "data:fetch": "tsx scripts/fetch-raw-data.ts",
+    "data:fetch-coocan": "tsx scripts/fetch-coocan-locations.ts",
     "data:import": "tsx scripts/import-map-data.ts",
     "data:enrich-status": "tsx scripts/enrich-spot-status.ts",
     "data:enrich-stations": "tsx scripts/enrich-nearest-stations.ts",
