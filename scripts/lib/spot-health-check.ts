@@ -100,12 +100,19 @@ export function classifyUrlCheckResult(params: {
   const { url, httpStatus, html, errorMessage, spotIds, spotNames, checkClosureSignals } = params;
 
   if (errorMessage !== null || httpStatus === null) {
+    const rawReason = errorMessage ?? '応答なし';
+    // タイムアウトや fetch failed は海外クラウド IP 遮断（Geo-block/WAF）や一時的な接続断で多発するため警告へ分離する
+    const isLikelyTransientOrBlocked = /timeout|abort|fetch failed|econnreset|etimedout/i.test(
+      rawReason,
+    );
     return {
       url,
-      severity: 'broken',
+      severity: isLikelyTransientOrBlocked ? 'warning' : 'broken',
       httpStatus: null,
       pageTitle: null,
-      reason: `接続失敗: ${errorMessage ?? '応答なし'}`,
+      reason: isLikelyTransientOrBlocked
+        ? `接続失敗（海外IP遮断または一時エラーの可能性・要目視確認）: ${rawReason}`
+        : `接続失敗: ${rawReason}`,
       matchedKeyword: null,
       spotIds,
       spotNames,
@@ -125,17 +132,24 @@ export function classifyUrlCheckResult(params: {
     };
   }
 
-  // 403 / 429 / 5xx はボット対策や一時障害の可能性があるため確定リンク切れと分けて警告扱いとする
-  if (httpStatus === 403 || httpStatus === 429 || httpStatus >= 500) {
+  // 403 / 405 / 406 / 429 / 5xx はボット対策・ヘッダ拒否・一時障害の可能性があるため確定リンク切れと分けて警告扱いとする
+  if (
+    httpStatus === 403 ||
+    httpStatus === 405 ||
+    httpStatus === 406 ||
+    httpStatus === 429 ||
+    httpStatus >= 500
+  ) {
+    const isBotOrHeaderBlock =
+      httpStatus === 403 || httpStatus === 405 || httpStatus === 406 || httpStatus === 429;
     return {
       url,
       severity: 'warning',
       httpStatus,
       pageTitle: html ? extractHtmlTitle(html) : null,
-      reason:
-        httpStatus === 403 || httpStatus === 429
-          ? `HTTP ${httpStatus}（ボット制御またはレート制限の可能性・要目視確認）`
-          : `HTTP ${httpStatus}（サーバーエラー・一時障害の可能性）`,
+      reason: isBotOrHeaderBlock
+        ? `HTTP ${httpStatus}（ボット制御またはレート制限の可能性・要目視確認）`
+        : `HTTP ${httpStatus}（サーバーエラー・一時障害の可能性）`,
       matchedKeyword: null,
       spotIds,
       spotNames,
@@ -246,7 +260,7 @@ export function buildHealthReportMarkdown(report: HealthCheckReport): string {
     `- 検査対象 URL 数: **${report.checkedUrlCount} 件**（関連スポット数: ${report.checkedSpotCount} 件）`,
     `- リンク切れ確定: **${report.brokenUrls.length} 件**`,
     `- 閉業・移転兆候: **${report.closureSignals.length} 件**`,
-    `- 接続警告（403/429/5xx 等）: **${report.warningUrls.length} 件**`,
+    `- 接続警告（ボット制御・タイムアウト・一時エラー等）: **${report.warningUrls.length} 件**`,
     `- ホットペッパーグルメ API 照合: ${
       report.hotpepperEnabled
         ? `有効（検査 ${report.hotpepperCheckedCount} 件 / 要確認候補 ${report.hotpepperFindings.length} 件）`
@@ -314,7 +328,7 @@ export function buildHealthReportMarkdown(report: HealthCheckReport): string {
   if (report.warningUrls.length > 0) {
     lines.push(
       '<details>',
-      `<summary>接続警告（ボット制御 403/429 や一時エラー等: ${report.warningUrls.length} 件）</summary>`,
+      `<summary>接続警告（ボット制御・タイムアウト・一時エラー等: ${report.warningUrls.length} 件）</summary>`,
       '',
     );
     lines.push('| スポット名 | 理由 | 対象 URL |');

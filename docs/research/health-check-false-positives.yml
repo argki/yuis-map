@@ -1,0 +1,25 @@
+調査領域: 定期ヘルスチェックのリンク切れ誤検知削減
+作成日: "2026-12-21"
+背景: >-
+  2026-12-20 実行の定期ヘルスチェックレポート Issue にて、リンク切れ確定 14 件中 11 件が
+  ボット制御（HTTP 405/406）または海外クラウド IP ブロック・応答遅延（timeout / fetch failed）による
+  誤検知候補となっていた。
+
+誤検知要因の分類:
+  HTTP_405_406:
+    対象例:
+      - natalie.mu（HTTP 405）
+      - retty.me（HTTP 406）
+    要因: カスタムボット UA や Accept ヘッダ制約によるサーバー側拒否であり、ページ消失（404/410）ではない。
+  timeout_fetch_failed:
+    対象例:
+      - hoshinoya.com
+      - tokyodisneyresort.jp
+      - fukuyama-kanko.com
+      - azukiya-ando.jp
+      - ippin.gnavi.co.jp
+    要因: GitHub Actions（米国等のデータセンター IP）に対する Geo-block / WAF 遮断、または一時的な応答遅延。
+  VPNGate利用可否の結論: >-
+    公開 VPN IP は既に WAF / ボット制御のブロック対象になっていることが多く、
+    接続不安定・CI 信頼性低下のリスクも高いため不採用。
+    判定分類の適正化によりノイズを除外し、真の 404/410 と閉業兆候に集中する方針とする。
