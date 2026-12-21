@@ -43,6 +43,7 @@ import {
 } from './features/spot-detail/spotShare.js';
 import type { SpotCategory } from './shared/schema/spot-schema.js';
 import type { CompiledSpot, CompiledSpotIndex } from './shared/types/spot-index.js';
+import { calculateDistanceMeters } from './shared/utils/search-normalize.js';
 import { buildSpotIndexUrl } from './shared/utils/spot-index-url.js';
 
 /**
@@ -459,7 +460,61 @@ export function App() {
     });
   }, []);
 
+  // 位置情報が一度取得できたら watchPosition で端末の移動を継続監視し、現在地アイコンをリアルタイム追従させる
   const hasCurrentLocation = currentLocation !== null;
+  useEffect(() => {
+    if (!hasCurrentLocation || typeof navigator === 'undefined' || !navigator.geolocation) {
+      return;
+    }
+
+    const watchId = navigator.geolocation.watchPosition(
+      (position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        setCurrentLocation({
+          lat: latitude,
+          lng: longitude,
+          accuracyMeters: accuracy,
+        });
+        // 「現在地周辺」フィルタ中のみ、GPS 微揺らぎを避けるため 15m 以上移動したときだけ基準地点を更新する
+        setFilter((prev) => {
+          if (prev.origin?.type !== 'current') {
+            return prev;
+          }
+          const movedMeters = calculateDistanceMeters(
+            prev.origin.lat,
+            prev.origin.lng,
+            latitude,
+            longitude,
+          );
+          if (movedMeters < 15) {
+            return prev;
+          }
+          return {
+            ...prev,
+            origin: {
+              ...prev.origin,
+              lat: latitude,
+              lng: longitude,
+              accuracyMeters: accuracy,
+            },
+          };
+        });
+      },
+      () => {
+        // 一時的な測位ロスト（トンネル・屋内移動等）では既存の現在地アイコンを消さずに継続監視する
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15_000,
+        maximumAge: 5_000,
+      },
+    );
+
+    return () => {
+      navigator.geolocation.clearWatch(watchId);
+    };
+  }, [hasCurrentLocation]);
+
   const compassModeRef = useRef<CompassMode>(compassMode);
   compassModeRef.current = compassMode;
 
