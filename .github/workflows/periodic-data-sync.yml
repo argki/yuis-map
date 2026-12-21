@@ -22,6 +22,10 @@ on:
         description: URLリンク切れ・閉業兆候・ホットペッパーAPI差分チェックを実行する
         type: boolean
         default: true
+      run_blog_harvest:
+        description: 個人ブログ巡回台帳（RSS/WP REST API）および任意無料APIによる新着ロケ地記事収集を実行する
+        type: boolean
+        default: true
       dry_run:
         description: PRおよびIssueを作成せず動作確認のみ行う
         type: boolean
@@ -85,6 +89,11 @@ jobs:
         if: github.event_name == 'schedule' || inputs.run_enrichment == true
         continue-on-error: true
         run: npm run data:enrich-status -- --provider osm-api
+
+      - name: 営業状況不明スポットの OpenPOI API 自動照合（APIキー不要・永続保存可）
+        if: github.event_name == 'schedule' || inputs.run_enrichment == true
+        continue-on-error: true
+        run: npm run data:enrich-openpoi -- --limit 40
 
       - name: 営業時間未登録店舗の自動補完（公式 JSON-LD + OSM）
         if: github.event_name == 'schedule' || inputs.run_enrichment == true
@@ -281,6 +290,127 @@ jobs:
                 repo: context.repo.repo,
                 title: issueTitle,
                 body: reportMd,
+                labels: [labelName],
+              });
+              core.info(`新規レポート Issue #${created.data.number} を作成しました。`);
+            }
+
+  # ジョブ3: 個人ブログ巡回台帳（APIキー不要）および任意無料API（Tavily/Firecrawl/YouTube）による新着ロケ地記事監視 → GitHub Issue 通知
+  blog-and-api-harvest:
+    name: blog-and-api-harvest
+    if: github.event_name == 'schedule' || inputs.run_blog_harvest == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: リポジトリのチェックアウト
+        uses: actions/checkout@v7
+
+      - name: Node.js のセットアップ
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: 依存パッケージのインストール
+        run: npm ci
+
+      - name: 個人ブログ巡回台帳（WP REST API / RSS）の収集実行
+        continue-on-error: true
+        run: >-
+          npm run data:harvest-blogs --
+          --report-json work/blog-harvest-report.json
+          --report-md work/blog-harvest-report.md
+
+      - name: 任意無料AI検索・YouTube Vlog収集の実行（未設定キーは自動スキップ）
+        continue-on-error: true
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+        run: >-
+          npm run data:deep-crawl --
+          --report-json work/deep-crawl-report.json
+          --report-md work/deep-crawl-report.md
+
+      - name: 新着ロケ地ブログ・記事候補レポートの GitHub Issue 作成または更新
+        if: inputs.dry_run != true
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = await import('node:fs/promises');
+            let blogMd = '';
+            let deepMd = '';
+            let newCount = 0;
+
+            try {
+              const blogJson = JSON.parse(await fs.readFile('work/blog-harvest-report.json', 'utf-8'));
+              blogMd = await fs.readFile('work/blog-harvest-report.md', 'utf-8');
+              newCount += blogJson.newItemCount ?? 0;
+            } catch {
+              core.warning('work/blog-harvest-report.json の読み込みをスキップしました。');
+            }
+
+            try {
+              const deepJson = JSON.parse(await fs.readFile('work/deep-crawl-report.json', 'utf-8'));
+              deepMd = await fs.readFile('work/deep-crawl-report.md', 'utf-8');
+              newCount += (deepJson.candidates ?? []).length;
+            } catch {
+              core.warning('work/deep-crawl-report.json の読み込みをスキップしました。');
+            }
+
+            if (newCount === 0) {
+              core.info('新規の未参照ブログ・記事候補は 0 件でした。');
+              return;
+            }
+
+            const labelName = 'blog-harvest-report';
+            const issueTitle = '[自動収集] 個人ブログ・メディアの新着ロケ地記事レポート';
+            const body = [blogMd, deepMd].filter(Boolean).join('\n---\n\n');
+
+            try {
+              await github.rest.issues.getLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: labelName,
+              });
+            } catch {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: labelName,
+                color: '0e8a16',
+                description: '個人ブログ巡回・無料API収集で検知された新着ロケ地記事候補',
+              });
+            }
+
+            const existingIssues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: labelName,
+              per_page: 5,
+            });
+            const targetIssue = existingIssues.data[0];
+
+            if (targetIssue) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: targetIssue.number,
+                title: issueTitle,
+                body,
+              });
+              core.info(`既存レポート Issue #${targetIssue.number} を更新しました。`);
+            } else {
+              const created = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: issueTitle,
+                body,
                 labels: [labelName],
               });
               core.info(`新規レポート Issue #${created.data.number} を作成しました。`);
