@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { loadLocalEnvFile } from './lib/load-local-env.js';
 
 /**
  * クレジットカード不要の無料API（Jina Reader / Tavily / Firecrawl / YouTube Data API v3）を用いて
@@ -92,12 +93,12 @@ async function searchWithTavily(
   return results;
 }
 
-/** Firecrawl Map API による特定ブログ内URLの深掘り列挙 */
+/** Firecrawl Map API v2 による特定ブログ内URLの深掘り列挙 */
 async function mapSiteWithFirecrawl(
   apiKey: string,
   targetUrl: string,
 ): Promise<DeepCrawlCandidate[]> {
-  const response = await fetch('https://api.firecrawl.dev/v1/map', {
+  const response = await fetch('https://api.firecrawl.dev/v2/map', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -113,14 +114,24 @@ async function mapSiteWithFirecrawl(
   if (!response.ok) {
     throw new Error(`Firecrawl HTTP ${response.status}`);
   }
-  const payload = (await response.json()) as { readonly links?: readonly string[] };
-  return (payload.links ?? []).map((link) => ({
-    provider: 'firecrawl',
-    title: link,
-    url: link,
-    snippet: `Firecrawl Map (${targetUrl}) により発見されたサイト内URL`,
-    publishedAt: null,
-  }));
+  const payload = (await response.json()) as {
+    readonly links?: ReadonlyArray<string | { readonly url?: string; readonly title?: string }>;
+  };
+  const results: DeepCrawlCandidate[] = [];
+  for (const item of payload.links ?? []) {
+    const link = typeof item === 'string' ? item : (item.url ?? '');
+    const title = typeof item === 'string' ? item : (item.title ?? link);
+    if (link) {
+      results.push({
+        provider: 'firecrawl',
+        title,
+        url: link,
+        snippet: `Firecrawl Map (${targetUrl}) により発見されたサイト内URL`,
+        publishedAt: null,
+      });
+    }
+  }
+  return results;
 }
 
 /** YouTube Data API v3 による聖地巡礼Vlog検索・概要欄収集 */
@@ -220,6 +231,9 @@ async function main(): Promise<void> {
     printHelp();
     return;
   }
+
+  // ローカル動作確認用: 既存の環境変数（GitHub Actions Secrets 等）を優先しつつ .env.local を自動読み込み
+  await loadLocalEnvFile();
 
   const repoRoot = process.cwd();
   const tavilyKey = process.env.TAVILY_API_KEY?.trim();
