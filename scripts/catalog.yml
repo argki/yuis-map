@@ -209,3 +209,51 @@
       - "--output-dir <dir>（証跡保存先ディレクトリ）"
     実行例:
       - "npm run verify:ui"
+
+  - スクリプト名: scripts/fetch-coocan-locations.ts
+    用途: ドラマロケ地案内（location.la.coocan.jp）26作品のHTML解析・国土地理院APIジオコーディング・既存スポット重複排除を行い、未収録スポットを data/raw/coocan-location/coocan-locations.yml へ保存する
+    主要引数:
+      - "--output <path>（デフォルト: data/raw/coocan-location/coocan-locations.yml）"
+      - "--existing <path>（デフォルト: data/spots/spots.yml）"
+      - "--delay-ms <number>（デフォルト: 800）"
+      - "--threshold-m <number>（デフォルト: 120）"
+      - "--dry-run"
+    実行コマンド例:
+      - "npm run data:fetch-coocan -- --dry-run"
+      - "npm run data:fetch-coocan"
+
+  - スクリプト名: scripts/harvest-blog-feeds.ts
+    用途: 個人ブログ巡回台帳（data/raw/blog-sources/watchlist.yml）の APIキー不要ソース（WP REST API / はてなRSS / Google News RSS / 個人ブログRSS）を巡回し、未参照ロケ地記事レポートを生成する
+    主要引数:
+      - "--watchlist <path>"
+      - "--report-json <path>"
+      - "--report-md <path>"
+      - "--max-per-source <number>"
+      - "--dry-run"
+    実行コマンド例:
+      - "npm run data:harvest-blogs -- --dry-run"
+      - "npm run data:harvest-blogs -- --report-json work/blog-harvest.json --report-md work/blog-harvest.md"
+
+  - スクリプト名: scripts/deep-crawl-blogs.ts
+    用途: クレカ不要の無料API（Jina Reader / Tavily / Firecrawl / YouTube Data API v3）で個人ブログ記事や聖地巡礼Vlog概要欄を深掘り収集する（未設定APIキーは自動スキップ）
+    主要引数:
+      - "--query <text>"
+      - "--map-url <url>"
+      - "--jina-url <url>"
+      - "--report-json <path>"
+      - "--report-md <path>"
+      - "--dry-run"
+    実行コマンド例:
+      - "npm run data:deep-crawl -- --dry-run"
+      - "npm run data:deep-crawl -- --jina-url https://nurarikurariblog.com/seiyoku --dry-run"
+
+  - スクリプト名: scripts/enrich-openpoi.ts
+    用途: OpenPOI API（完全無料・APIキー不要・DB永続保存可）で営業状態「不明」スポットを照合し、営業中ステータスおよび公式URLを data/overrides/spot-overrides.yml へ非破壊追記する
+    主要引数:
+      - "--limit <number>（デフォルト: 40）"
+      - "--radius-m <number>（デフォルト: 150）"
+      - "--delay-ms <number>（デフォルト: 300）"
+      - "--dry-run"
+    実行コマンド例:
+      - "npm run data:enrich-openpoi -- --dry-run"
+      - "npm run data:enrich-openpoi -- --limit 40"

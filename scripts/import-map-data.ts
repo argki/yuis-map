@@ -7,6 +7,7 @@ import {
   OverridesDocumentSchema,
   type WorkMaster,
 } from '../src/shared/schema/spot-schema.js';
+import { coocanLocationImportAdapter } from './adapters/coocan-location/importer.js';
 import { curatedMediaImportAdapter } from './adapters/curated-media/importer.js';
 import type { ImportedRawFeature, MapImportAdapter } from './adapters/import-types.js';
 import { locaAshImportAdapter } from './adapters/loca-ash/importer.js';
@@ -20,6 +21,7 @@ import { buildNormalizedDocuments } from './lib/spot-transform.js';
 const IMPORT_ADAPTER_LIST: readonly MapImportAdapter[] = [
   locaAshImportAdapter,
   curatedMediaImportAdapter,
+  coocanLocationImportAdapter,
 ];
 
 const IMPORT_ADAPTERS: Readonly<Record<string, MapImportAdapter>> = Object.fromEntries(

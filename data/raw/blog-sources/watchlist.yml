@@ -1,0 +1,103 @@
+台帳名: 新垣結衣さん関連ロケ地 個人ブログ・専門メディア巡回台帳
+更新日: "2026-12-21"
+概要: >-
+  APIキー不要・完全無料で巡回できる WordPress REST API・はてなブックマーク検索RSS・
+  Google News RSS・個人ブログRSSを一元管理し、週次自動収集（harvest-blog-feeds.ts）で
+  新着の聖地巡礼レポートや未収録スポット記事を継続検知する。
+巡回対象一覧:
+  # --- 1. WordPress REST API（/wp-json/wp/v2/posts） ---
+  - ソースID: wp-jimovie
+    名称: 地ムービー（映画ロケ地・プロダクションノート）
+    種別: wp-rest
+    URL: "https://jimovie.jp/wp-json/wp/v2/posts?search=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3&per_page=20"
+    対象キーワード:
+      - 新垣結衣
+      - ロケ地
+    有効: true
+
+  - ソースID: wp-asikotz
+    名称: 足コツ（ドラマ全話ロケ地まとめ）
+    種別: wp-rest
+    URL: "https://asikotz.com/wp-json/wp/v2/posts?search=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3&per_page=20"
+    対象キーワード:
+      - 新垣結衣
+      - ロケ地
+    有効: true
+
+  - ソースID: wp-nurarikurari
+    名称: ぬらりくらりブログ（映画・ドラマ聖地巡礼）
+    種別: wp-rest
+    URL: "https://nurarikurariblog.com/wp-json/wp/v2/posts?search=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3&per_page=20"
+    対象キーワード:
+      - 新垣結衣
+      - 正欲
+      - 聖地巡礼
+    有効: true
+
+  - ソースID: wp-ma-manger
+    名称: ma-manger.com（映画ロケ地調査）
+    種別: wp-rest
+    URL: "https://ma-manger.com/wp-json/wp/v2/posts?search=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3&per_page=20"
+    対象キーワード:
+      - 新垣結衣
+      - 違国日記
+    有効: true
+
+  # --- 2. はてなブックマーク キーワード検索RSS ---
+  - ソースID: hatena-aragaki-rokechi
+    名称: はてなブックマーク検索（新垣結衣 ロケ地）
+    種別: hatena-rss
+    URL: "https://b.hatena.ne.jp/search/text?q=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3+%E3%83%AD%E3%82%B1%E5%9C%B0&mode=rss&sort=recent"
+    対象キーワード:
+      - 新垣結衣
+      - ロケ地
+      - 聖地巡礼
+    有効: true
+
+  - ソースID: hatena-nigehaji-seichi
+    名称: はてなブックマーク検索（逃げ恥 聖地巡礼）
+    種別: hatena-rss
+    URL: "https://b.hatena.ne.jp/search/text?q=%E9%80%83%E3%81%92%E6%81%A5+%E8%81%96%E5%9C%B0%E5%B7%A1%E7%A4%BC&mode=rss&sort=recent"
+    対象キーワード:
+      - 逃げ恥
+      - 逃げるは恥だが役に立つ
+      - 聖地巡礼
+      - ロケ地
+    有効: true
+
+  # --- 3. Google News RSS 検索 ---
+  - ソースID: gnews-aragaki-rokechi
+    名称: Google News RSS（新垣結衣 ロケ地）
+    種別: google-news-rss
+    URL: "https://news.google.com/rss/search?q=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3+%E3%83%AD%E3%82%B1%E5%9C%B0&hl=ja&gl=JP&ceid=JP:ja"
+    対象キーワード:
+      - 新垣結衣
+      - 逃げ恥
+      - 違国日記
+      - 正欲
+      - 鎌倉殿
+      - コード・ブルー
+    有効: true
+
+  - ソースID: gnews-aragaki-seichi
+    名称: Google News RSS（新垣結衣 聖地巡礼）
+    種別: google-news-rss
+    URL: "https://news.google.com/rss/search?q=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3+%E8%81%96%E5%9C%B0%E5%B7%A1%E7%A4%BC&hl=ja&gl=JP&ceid=JP:ja"
+    対象キーワード:
+      - 新垣結衣
+      - 聖地
+      - ロケ地
+    有効: true
+
+  # --- 4. 個人ブログRSS（はてなブログ等） ---
+  - ソースID: rss-mrsaraie-hatena
+    名称: ウォーク更家の散歩（はてなブログ・ロケ地探訪）
+    種別: rss
+    URL: "https://mrsaraie.hatenablog.com/rss"
+    対象キーワード:
+      - 新垣結衣
+      - 恋空
+      - 逃げ恥
+      - ロケ地
+      - 千手山公園
+    有効: true
