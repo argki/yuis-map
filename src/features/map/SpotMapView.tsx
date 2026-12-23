@@ -14,6 +14,15 @@ import type { CompiledSpot } from '../../shared/types/spot-index.js';
 import { getSeasonalVisualSpec, type SeasonalEvent } from '../../theme/seasonalTheme.js';
 import type { SpatialOrigin } from '../filter/filterSpots.js';
 import { createHeadingConeImage } from './compassHeading.js';
+import {
+  buildCurrentLocationGeoJson,
+  computeTransitionDurationMs,
+  EMPTY_LOCATION_GEOJSON,
+  easeOutQuad,
+  interpolateLocation,
+  type LatLngPoint,
+  shouldSnapImmediately,
+} from './locationAnimation.js';
 import { type LoadedMapStyle, loadJapaneseMapStyle } from './mapStyle.js';
 
 // MapLibre GL JS v6 は別ファイルの ES Module Worker を動的ロードするため、
@@ -73,6 +82,7 @@ const SELECTED_SPOT_HALO_LAYER_ID = 'selected-spot-halo';
 const SPOT_LABEL_LAYER_ID = 'unclustered-spot-label';
 const ORIGIN_HEADING_CONE_IMAGE_ID = 'origin-heading-cone-img';
 const ORIGIN_HEADING_CONE_LAYER_ID = 'origin-heading-cone';
+const CURRENT_LOCATION_SOURCE_ID = 'current-location-source';
 
 /**
  * 中心座標と半径（メートル）から地図表示用の概算円ポリゴン GeoJSON を生成する。
@@ -127,6 +137,10 @@ export function SpotMapView({
   const [isMapLoaded, setIsMapLoaded] = useState(false);
   // マップロード前に届いた方位値も保持し、ロード直後に方向ビームへ即座に反映できるようにする
   const latestUserHeadingRef = useRef<number | null>(null);
+  // 現在地アイコンの補間アニメーション用状態（毎フレームの React 再描画を回避するため Ref で管理）
+  const displayedLocationRef = useRef<LatLngPoint | null>(null);
+  const lastLocationUpdateTimeRef = useRef<number | null>(null);
+  const locationAnimFrameRef = useRef<number | null>(null);
 
   // 現在地の方向ビームレイヤーへ方位角（または非表示）を React 再描画なしで直接適用する
   const applyHeadingConeToMap = useCallback((heading: number | null) => {
@@ -253,27 +267,72 @@ export function SpotMapView({
     };
   }, [origin]);
 
-  // 現在地アイコン用の GeoJSON（現在地周辺フィルタを解除しても取得済みなら残す）
-  const currentLocationGeoJson = useMemo<FeatureCollection<Point>>(() => {
-    if (!currentLocation) {
-      return { type: 'FeatureCollection', features: [] };
+  // 現在地座標の更新を GeoJSONSource へ直接流し込み、React 再描画なしで 60fps の滑らかな補間追従を行う
+  useEffect(() => {
+    if (!isMapLoaded) {
+      return;
     }
-    return {
-      type: 'FeatureCollection',
-      features: [
-        {
-          type: 'Feature',
-          properties: {
-            label: '現在地',
-          },
-          geometry: {
-            type: 'Point',
-            coordinates: [currentLocation.lng, currentLocation.lat],
-          },
-        },
-      ],
+    const map = mapRef.current?.getMap();
+    const source = map?.getSource(CURRENT_LOCATION_SOURCE_ID) as GeoJSONSource | undefined;
+    if (!source) {
+      return;
+    }
+
+    if (locationAnimFrameRef.current !== null) {
+      cancelAnimationFrame(locationAnimFrameRef.current);
+      locationAnimFrameRef.current = null;
+    }
+
+    if (!currentLocation) {
+      displayedLocationRef.current = null;
+      lastLocationUpdateTimeRef.current = null;
+      source.setData(EMPTY_LOCATION_GEOJSON);
+      return;
+    }
+
+    const target: LatLngPoint = { lat: currentLocation.lat, lng: currentLocation.lng };
+    const now = performance.now();
+    const elapsedSincePrev =
+      lastLocationUpdateTimeRef.current === null ? null : now - lastLocationUpdateTimeRef.current;
+    lastLocationUpdateTimeRef.current = now;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+
+    const start = displayedLocationRef.current;
+    if (!start || prefersReducedMotion || shouldSnapImmediately(start, target)) {
+      displayedLocationRef.current = target;
+      source.setData(buildCurrentLocationGeoJson(target));
+      return;
+    }
+
+    const durationMs = computeTransitionDurationMs(elapsedSincePrev);
+    const animStartTime = now;
+
+    const step = (frameTime: number) => {
+      const progress = Math.min(1, Math.max(0, (frameTime - animStartTime) / durationMs));
+      const eased = easeOutQuad(progress);
+      const interpolated = interpolateLocation(start, target, eased);
+      displayedLocationRef.current = interpolated;
+      source.setData(buildCurrentLocationGeoJson(interpolated));
+
+      if (progress < 1) {
+        locationAnimFrameRef.current = requestAnimationFrame(step);
+      } else {
+        locationAnimFrameRef.current = null;
+      }
     };
-  }, [currentLocation]);
+
+    locationAnimFrameRef.current = requestAnimationFrame(step);
+
+    return () => {
+      if (locationAnimFrameRef.current !== null) {
+        cancelAnimationFrame(locationAnimFrameRef.current);
+        locationAnimFrameRef.current = null;
+      }
+    };
+  }, [currentLocation, isMapLoaded]);
 
   // 検索半径サークル（または現在地精度円）のポリゴン GeoJSON
   const radiusPolygonGeoJson = useMemo<FeatureCollection<Polygon>>(() => {
@@ -435,6 +494,45 @@ export function SpotMapView({
         />
       </Source>
 
+      {/* 現在地マーカーはスポット・クラスタ円より背面（下）へ描画し、スポット数の丸を優先表示する。
+          座標は React state の直接差し替えではなく GeoJSONSource.setData() の補間アニメーションで更新する */}
+      <Source id={CURRENT_LOCATION_SOURCE_ID} type="geojson" data={EMPTY_LOCATION_GEOJSON}>
+        <Layer
+          id="current-location-halo"
+          type="circle"
+          paint={{
+            'circle-radius': 15,
+            'circle-color': '#1a73e8',
+            'circle-opacity': 0.22,
+          }}
+        />
+        {/* 現在地から端末の向いている方向へ広がる扇形ビーム（北上固定・ヘディングアップ両対応） */}
+        <Layer
+          id={ORIGIN_HEADING_CONE_LAYER_ID}
+          type="symbol"
+          layout={{
+            visibility: 'none',
+            'icon-image': ORIGIN_HEADING_CONE_IMAGE_ID,
+            'icon-size': 1.65,
+            'icon-anchor': 'center',
+            'icon-rotation-alignment': 'map',
+            'icon-pitch-alignment': 'map',
+            'icon-allow-overlap': true,
+            'icon-ignore-placement': true,
+          }}
+        />
+        <Layer
+          id="current-location-dot"
+          type="circle"
+          paint={{
+            'circle-radius': 7,
+            'circle-color': '#1a73e8',
+            'circle-stroke-width': 2.5,
+            'circle-stroke-color': '#ffffff',
+          }}
+        />
+      </Source>
+
       {/* 全縮尺 WebGL クラスタリング付きスポットデータソース */}
       <Source
         id={SPOTS_SOURCE_ID}
@@ -444,7 +542,7 @@ export function SpotMapView({
         clusterMaxZoom={14}
         clusterRadius={48}
       >
-        {/* 広域〜中域のクラスタ円（件数に応じてサイズ・色を3段階変化） */}
+        {/* 広域〜中域のクラスタ円（件数に応じてサイズ・色を3段階変化。背面の現在地マークをうっすら透かすため若干透明にする） */}
         <Layer
           id={CLUSTER_CIRCLE_LAYER_ID}
           type="circle"
@@ -462,7 +560,7 @@ export function SpotMapView({
             'circle-radius': ['step', ['get', 'point_count'], 18, 10, 23, 50, 28],
             'circle-stroke-width': 2.5,
             'circle-stroke-color': '#ffffff',
-            'circle-opacity': 0.92,
+            'circle-opacity': 0.82,
           }}
         />
 
@@ -558,44 +656,6 @@ export function SpotMapView({
           paint={{
             'circle-radius': 7,
             'circle-color': mapPalette?.placeOrigin ?? '#188038',
-            'circle-stroke-width': 2.5,
-            'circle-stroke-color': '#ffffff',
-          }}
-        />
-      </Source>
-
-      {/* 現在地マーカー（現在地周辺フィルタ解除後や別場所検索中も取得済みなら維持する） */}
-      <Source id="current-location-source" type="geojson" data={currentLocationGeoJson}>
-        <Layer
-          id="current-location-halo"
-          type="circle"
-          paint={{
-            'circle-radius': 15,
-            'circle-color': '#1a73e8',
-            'circle-opacity': 0.22,
-          }}
-        />
-        {/* 現在地から端末の向いている方向へ広がる扇形ビーム（北上固定・ヘディングアップ両対応） */}
-        <Layer
-          id={ORIGIN_HEADING_CONE_LAYER_ID}
-          type="symbol"
-          layout={{
-            visibility: 'none',
-            'icon-image': ORIGIN_HEADING_CONE_IMAGE_ID,
-            'icon-size': 1.65,
-            'icon-anchor': 'center',
-            'icon-rotation-alignment': 'map',
-            'icon-pitch-alignment': 'map',
-            'icon-allow-overlap': true,
-            'icon-ignore-placement': true,
-          }}
-        />
-        <Layer
-          id="current-location-dot"
-          type="circle"
-          paint={{
-            'circle-radius': 7,
-            'circle-color': '#1a73e8',
             'circle-stroke-width': 2.5,
             'circle-stroke-color': '#ffffff',
           }}

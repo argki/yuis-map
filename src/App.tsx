@@ -576,7 +576,8 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
       {
         enableHighAccuracy: true,
         timeout: 15_000,
-        maximumAge: 5_000,
+        // 移動中の追従遅延を抑えるためキャッシュ有効期限を短く保つ
+        maximumAge: 1_000,
       },
     );
 

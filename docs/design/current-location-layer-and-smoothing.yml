@@ -1,0 +1,50 @@
+設計領域: 現在地マークの背面配置・クラスター透過調整・滑らかな位置補間追従
+作成日: "2026-12-24"
+参照した調査資料:
+  - docs/research/current-location-layer-and-smoothing.yml
+参照した既存設計:
+  - docs/design/current-location-pin-and-yui-classifier.yml
+  - docs/design/compass-and-heading-control.yml
+
+1_地図レイヤー描画順と透過設計:
+  レイヤー順_下から上:
+    1: "origin-radius-source（検索半径・現在地精度の半透明サークル）"
+    2: "current-location-source（現在地ハロー・方位扇形ビーム・現在地ドット）"
+    3: "yuis-spots-source（クラスター円・件数テキスト・選択中ハロー・個別スポットピン・名称ラベル）"
+    4: "place-origin-source（キーワード・駅名検索の中心点マーカー）"
+  クラスター円透過調整:
+    変更前: "circle-opacity: 0.92"
+    変更後: "circle-opacity: 0.82"
+    意図: >-
+      スポット数を示すクラスター円を現在地マークより優先的に前面表示しつつ、
+      背後に重なった青い現在地マークの存在もわずかに透けて把握できる視認性を両立する。
+
+2_現在地マーク補間アニメーション設計:
+  新規純粋ロジックモジュール:
+    ファイルパス: src/features/map/locationAnimation.ts
+    責務:
+      - "`buildCurrentLocationGeoJson(lng, lat)`: 単一 Point の FeatureCollection を生成する。"
+      - "`interpolateLocation(from, to, progress)`: 2点間の座標を線形補間する。"
+      - "`easeOutQuad(t)`: 0〜1 の進行度へ滑らかなイージングを適用する。"
+      - "`computeTransitionDurationMs(elapsedMs)`: 前回測位からの経過間隔に応じて補間時間を 400〜1200ms へクランプ算出する。"
+      - "`shouldSnapImmediately(from, to, maxAnimateMeters)`: 500m 超の急激なジャンプや微小すぎる移動を判定し、不要な補間を防ぐ。"
+  SpotMapViewでの適用:
+    方針:
+      - "`<Source id=\"current-location-source\" type=\"geojson\" data={EMPTY_LOCATION_GEOJSON}>` を固定の初期データで保持し、React 再レンダリングで座標を直接ワープさせない。"
+      - "`currentLocation` 更新時に `useEffect` から `map.getSource('current-location-source')` の `setData()` を `requestAnimationFrame` で呼び出し、現在描画位置から最新測位位置へ滑らかに補間更新する。"
+      - "初回表示時・地図ロード完了時・`prefers-reduced-motion: reduce` 時・異常ジャンプ時は補間せず即座に反映する。"
+      - "新しい座標受信時およびアンマウント時は進行中の `requestAnimationFrame` を確実にキャンセルする。"
+  watchPosition鮮度改善:
+    ファイルパス: src/App.tsx
+    変更内容: "`maximumAge: 5_000` を `maximumAge: 1_000` へ短縮し、移動中の測位座標キャッシュ遅延を軽減する。"
+
+3_検証設計:
+  単体テスト:
+    ファイルパス: tests/features/location-animation.test.ts
+    検証内容:
+      - GeoJSON 生成形式の整合性
+      - 補間計算（0, 0.5, 1）と easeOutQuad の単調性・境界値
+      - 補間時間のクランプ（下限 400ms / 上限 1200ms）
+      - スナップ判定（通常移動は補間、500m 超ジャンプは即時スナップ）
+  UI確認:
+    - "既存の `npm run format`, `npm run typecheck`, `npm test`, `npm run build` および YAML 構文検証を通過させる。"
