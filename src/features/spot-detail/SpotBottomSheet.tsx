@@ -38,9 +38,10 @@ import {
 import type { CompiledSpot, CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { resolveSpotHoursBadge } from '../../shared/utils/opening-hours.js';
 import { formatDistanceLabel } from '../../shared/utils/search-normalize.js';
+import { getSeasonalVisualSpec, type SeasonalEvent } from '../../theme/seasonalTheme.js';
 import { FilterPanel } from '../filter/FilterPanel.js';
 import type { FilteredSpotItem, FilterState } from '../filter/filterSpots.js';
-import { GarlandTopBorder, MiniChristmasTree } from '../seasonal/ChristmasDecorations.js';
+import { SeasonalGarlandBorder, SeasonalMiniIcon } from '../seasonal/SeasonalDecorations.js';
 import {
   buildAppleMapsUrl,
   buildGoogleMapsDirectionsUrl,
@@ -64,7 +65,7 @@ interface SpotBottomSheetProps {
   readonly maxYear: number;
   readonly statusCounts: Readonly<Record<BusinessStatus, number>>;
   readonly categoryCounts: Readonly<Record<SpotCategory, number>>;
-  readonly isChristmas?: boolean;
+  readonly seasonalEvent?: SeasonalEvent;
   readonly onChangeMode: (mode: SheetMode) => void;
   readonly onSelectSpot: (spotId: string) => void;
   readonly onNavigateTourSpot: (spotId: string) => void;
@@ -94,7 +95,7 @@ export function SpotBottomSheet({
   maxYear,
   statusCounts,
   categoryCounts,
-  isChristmas = false,
+  seasonalEvent = 'none',
   onChangeMode,
   onSelectSpot,
   onNavigateTourSpot,
@@ -627,6 +628,8 @@ export function SpotBottomSheet({
     );
   };
 
+  const seasonalSpec = getSeasonalVisualSpec(seasonalEvent);
+
   return (
     <>
       {/* 画面下端の軽量ピーキングバー（閉じている間もヒット件数確認・ワンタップ展開が可能） */}
@@ -656,10 +659,10 @@ export function SpotBottomSheet({
             pt: 1,
             pb: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
             cursor: 'pointer',
-            borderTop: isChristmas ? '1px solid rgba(212, 175, 95, 0.45)' : undefined,
+            borderTop: seasonalSpec ? `1px solid ${seasonalSpec.borderAccent}` : undefined,
           }}
         >
-          {isChristmas && <GarlandTopBorder />}
+          <SeasonalGarlandBorder event={seasonalEvent} />
           <Box
             sx={{
               width: 36,
@@ -672,8 +675,8 @@ export function SpotBottomSheet({
           />
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              {isChristmas ? (
-                <MiniChristmasTree size={22} />
+              {seasonalSpec ? (
+                <SeasonalMiniIcon event={seasonalEvent} size={22} />
               ) : (
                 <ListIcon color="primary" fontSize="small" />
               )}
@@ -713,12 +716,12 @@ export function SpotBottomSheet({
               px: 2,
               pt: 1,
               pb: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
-              borderTop: isChristmas ? '1px solid rgba(212, 175, 95, 0.45)' : undefined,
+              borderTop: seasonalSpec ? `1px solid ${seasonalSpec.borderAccent}` : undefined,
             },
           },
         }}
       >
-        {isChristmas && <GarlandTopBorder />}
+        <SeasonalGarlandBorder event={seasonalEvent} />
         {/* ドラッグハンドル */}
         <Box
           sx={{
@@ -796,6 +799,7 @@ export function SpotBottomSheet({
                   <List dense disablePadding>
                     {visibleItems.map((item) => {
                       const itemBadge = resolveSpotHoursBadge(item.spot);
+
                       return (
                         <Box key={item.spot.id}>
                           <ListItemButton

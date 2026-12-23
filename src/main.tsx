@@ -6,14 +6,13 @@ import { App } from './App.js';
 import './index.css';
 import {
   getMsUntilNextJstMidnight,
-  isChristmasEvent,
   resolveSeasonalEvent,
   type SeasonalEvent,
 } from './theme/seasonalTheme.js';
-import { appTheme, christmasTheme } from './theme/theme.js';
+import { resolveMuiThemeForEvent } from './theme/theme.js';
 
 /**
- * 日本時間（JST）の季節イベントに応じてテーマを切り替え、
+ * 日本時間（JST）の季節イベント・記念日に応じてテーマを切り替え、
  * タブを開きっぱなしで日付をまたいだ際にも自動で反映するルートラッパー。
  */
 function Root() {
@@ -38,7 +37,7 @@ function Root() {
     };
   }, []);
 
-  const activeTheme = isChristmasEvent(seasonalEvent) ? christmasTheme : appTheme;
+  const activeTheme = resolveMuiThemeForEvent(seasonalEvent);
 
   return (
     <ThemeProvider theme={activeTheme}>

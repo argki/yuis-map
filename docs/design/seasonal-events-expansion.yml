@@ -1,0 +1,83 @@
+設計対象: 季節イベント拡張（お正月・桜・6/11誕生日・七夕・ハロウィン・クリスマス）
+
+作成日: "2026-12-23"
+参照調査: docs/research/seasonal-events-expansion.yml
+関連設計: docs/design/christmas-seasonal-theme.yml
+
+データモデルおよび判定仕様:
+  実装ファイル: src/theme/seasonalTheme.ts
+  SeasonalEvent型:
+    - none
+    - new-year
+    - sakura
+    - yui-birthday
+    - tanabata
+    - halloween
+    - christmas-eve
+    - christmas-day
+  判定期間_JST:
+    new-year: "1月1日〜1月3日"
+    sakura: "3月25日〜4月10日"
+    yui-birthday: "6月11日"
+    tanabata: "7月7日"
+    halloween: "10月29日〜10月31日"
+    christmas-eve: "12月24日"
+    christmas-day: "12月25日"
+  プレビューオーバーライド:
+    クエリ指定: "`?theme=new-year`, `?theme=sakura`, `?theme=yui-birthday`（別名 `birthday`）, `?theme=tanabata`, `?theme=halloween`, `?theme=christmas`, `?theme=christmas-eve`, `?theme=default`"
+
+テーマカラーおよび地図配色レジストリ:
+  実装ファイル: src/theme/theme.ts
+  方針: 各イベントを落ち着いた大人トーンのライトテーマで統一し、地図の視認性を維持する。現在地マーカーは全イベントでブルー（#1a73e8）を維持する。
+  パレット要約:
+    new-year: "紅 #9e2a2b / 金 #c29b45 / 藍 #2d3f54 / 和紙背景 #fcfaf4"
+    sakura: "桜ローズ #c46883 / 若葉 #568560 / 薄金 #c9a66b / 薄桜背景 #fdf8f9"
+    yui-birthday: "沖縄アクア #1e8291 / コーラル #de7467 / ゴールド #c9a44c / 爽やか背景 #f6fbfc"
+    tanabata: "藍 #2a4875 / 笹グリーン #35755a / 天の川ゴールド #c4a351 / 薄藍背景 #f6f8fc"
+    halloween: "ロイヤルパープル #5d3e78 / パンプキン #c96a28 / ゴールド #b89140 / ウォーム背景 #faf7f5"
+    christmas: "フォレストグリーン #1f5c45 / クランベリー #a62c37 / シャンパンゴールド #b88b3a / 背景 #faf7f2"
+
+汎用装飾コンポーネント設計:
+  実装ファイル: src/features/seasonal/SeasonalDecorations.tsx
+  旧ファイル対応: src/features/seasonal/ChristmasDecorations.tsx は本モジュールから再エクスポートして互換性を維持するか整理する。
+  共通制約:
+    - "すべて pointer-events: none、aria-hidden='true' を付与する。"
+    - "SwipeableDrawer の slotProps.paper.sx には position: 'relative' を絶対に指定しない（画面下端固定を維持するため）。"
+    - "prefers-reduced-motion: reduce 時はアニメーションとパーティクルを抑制する。"
+  イベント別装飾要素:
+    new-year:
+      検索バー右上: 紅梅のワンポイント
+      ピーキングバー: ミニ鏡餅アイコン + 紅白金の水引風ガーランドライン
+      背景オーバーレイ: 舞う金粉・初日の出と富士山・松のシルエット（左下）・控えめに浮かぶ鶴シルエット
+    sakura:
+      検索バー右上: 桜の花モチーフ
+      ピーキングバー: ミニ桜アイコン + 桜×若葉×金のガーランドライン
+      背景オーバーレイ: 舞い散る桜の花びら・左下の桜の枝シルエット
+    yui-birthday:
+      検索バー右上: ミニバースデー王冠（ゴールド×アクアジュエル）
+      ピーキングバー: ミニバースデーケーキ + アクア×コーラル×ゴールドのガーランドライン
+      背景オーバーレイ: カラフル上品な紙吹雪（コンフェッティ）・左下のバルーン＆ギフトボックス
+    tanabata:
+      検索バー右上: 星飾り（シャンパンゴールド）
+      ピーキングバー: ミニ笹飾りアイコン + 藍×金×笹グリーンのガーランドライン
+      背景オーバーレイ: きらめく星粒・左下の上品な笹と短冊
+    halloween:
+      検索バー右上: 魔女帽子（パープル×パンプキンリボン）
+      ピーキングバー: ミニジャック・オー・ランタン + パープル×アンバー×ゴールドのガーランドライン
+      背景オーバーレイ: 静かに横切るコウモリシルエット・左下のパンプキン＆ランタン・舞う小さな星
+    christmas:
+      既存仕様を維持（サンタ帽・サンタとトナカイのソリ・クリスマスツリーとギフト箱・雪）
+
+影響ファイル一覧:
+  新規作成:
+    - src/features/seasonal/SeasonalDecorations.tsx
+  更新:
+    - src/theme/seasonalTheme.ts
+    - src/theme/theme.ts
+    - src/index.css
+    - src/main.tsx
+    - src/App.tsx
+    - src/features/search/SearchOverlay.tsx
+    - src/features/spot-detail/SpotBottomSheet.tsx
+    - src/features/map/SpotMapView.tsx
+    - tests/features/seasonal-theme.test.ts
