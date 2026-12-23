@@ -40,6 +40,7 @@ import { resolveSpotHoursBadge } from '../../shared/utils/opening-hours.js';
 import { formatDistanceLabel } from '../../shared/utils/search-normalize.js';
 import { FilterPanel } from '../filter/FilterPanel.js';
 import type { FilteredSpotItem, FilterState } from '../filter/filterSpots.js';
+import { GarlandTopBorder, MiniChristmasTree } from '../seasonal/ChristmasDecorations.js';
 import {
   buildAppleMapsUrl,
   buildGoogleMapsDirectionsUrl,
@@ -63,6 +64,7 @@ interface SpotBottomSheetProps {
   readonly maxYear: number;
   readonly statusCounts: Readonly<Record<BusinessStatus, number>>;
   readonly categoryCounts: Readonly<Record<SpotCategory, number>>;
+  readonly isChristmas?: boolean;
   readonly onChangeMode: (mode: SheetMode) => void;
   readonly onSelectSpot: (spotId: string) => void;
   readonly onNavigateTourSpot: (spotId: string) => void;
@@ -92,6 +94,7 @@ export function SpotBottomSheet({
   maxYear,
   statusCounts,
   categoryCounts,
+  isChristmas = false,
   onChangeMode,
   onSelectSpot,
   onNavigateTourSpot,
@@ -653,8 +656,10 @@ export function SpotBottomSheet({
             pt: 1,
             pb: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
             cursor: 'pointer',
+            borderTop: isChristmas ? '1px solid rgba(212, 175, 95, 0.45)' : undefined,
           }}
         >
+          {isChristmas && <GarlandTopBorder />}
           <Box
             sx={{
               width: 36,
@@ -667,7 +672,11 @@ export function SpotBottomSheet({
           />
           <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between' }}>
             <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-              <ListIcon color="primary" fontSize="small" />
+              {isChristmas ? (
+                <MiniChristmasTree size={22} />
+              ) : (
+                <ListIcon color="primary" fontSize="small" />
+              )}
               <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
                 {summaryTitle}
               </Typography>
@@ -704,10 +713,13 @@ export function SpotBottomSheet({
               px: 2,
               pt: 1,
               pb: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
+              position: 'relative',
+              borderTop: isChristmas ? '1px solid rgba(212, 175, 95, 0.45)' : undefined,
             },
           },
         }}
       >
+        {isChristmas && <GarlandTopBorder />}
         {/* ドラッグハンドル */}
         <Box
           sx={{

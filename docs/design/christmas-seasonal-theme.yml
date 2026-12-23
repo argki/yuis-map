@@ -1,0 +1,86 @@
+設計対象: 日本時間（JST）限定クリスマス仕様テーマおよび装飾（ツリー・サンタ・雪）
+
+作成日: "2026-12-23"
+参照調査: docs/research/christmas-seasonal-theme.yml
+
+期間判定仕様:
+  実装ファイル: src/theme/seasonalTheme.ts
+  有効期間:
+    タイムゾーン: Asia/Tokyo（JST）
+    開始: 毎年 12月24日 00:00:00 JST（クリスマスイブ）
+    終了: 毎年 12月25日 23:59:59 JST（クリスマス）
+  イベント種別:
+    - christmas-eve（12月24日 JST）
+    - christmas-day（12月25日 JST）
+    - none（上記以外）
+  確認用プレビューオーバーライド:
+    クエリパラメータ: "`?theme=christmas`（強制有効）、`?theme=christmas-eve`、`?theme=default`（強制無効）"
+    目的: 期間外でもデザイン確認・自動 UI テストを実行可能にする。
+  日付またぎ自動切替:
+    - App ルート層で次の JST 00:00 を計算し setTimeout で季節状態を更新する。
+
+カラーパレット設計（大人・北欧風クリスマス）:
+  実装ファイル: src/theme/theme.ts
+  基本方針: 原色の派手さを避け、落ち着いたフォレストグリーン・クランベリー・シャンパンゴールド・ウォームアイボリーで上品に構成する。
+  palette定義:
+    primary:
+      main: "#1f5c45"
+      dark: "#143d2d"
+      light: "#e6f0ec"
+    secondary:
+      main: "#a62c37"
+    success:
+      main: "#2a6f4e"
+    warning:
+      main: "#b88b3a"
+    background:
+      default: "#faf7f2"
+      paper: "#fffdf9"
+
+装飾コンポーネント設計:
+  実装ファイル: src/features/seasonal/ChristmasDecorations.tsx
+  共通制約:
+    - "すべて pointer-events: none（地図やボタンのタップ操作を阻害しない）。"
+    - 'aria-hidden="true" を付与しスクリーンリーダーの読み上げノイズを防ぐ。'
+    - "アニメーションは CSS transform / opacity のみ使用し、prefers-reduced-motion: reduce では静止する。"
+  装飾要素一覧:
+    サンタ帽オーバーレイ:
+      配置: 検索バー（SearchOverlay）の右上端（ちょこんと被せたワンポイント）
+      表現: クランベリーレッドの帽子・クリーム色のファー縁・丸いポンポンの北欧風ミニマル SVG
+    ミニクリスマスツリー装飾:
+      配置: ボトムシート下端ピーキングバーのアイコン脇／右端アクセント、および開いたシートのヘッダー補助装飾
+      表現: 多段シルエットのモミの木・シャンパンゴールドのトップスター・小さなオーナメント玉
+    画面背景オーバーレイ（雪とサンタのソリ）:
+      配置: "画面全体を覆う最背面〜UI直下の固定レイヤー（zIndex: 1020、UI操作ボタンより下）"
+      表現:
+        - ゆっくり舞い降りる控えめな雪の結晶・スノーフレイク（約16粒）
+        - 画面上方を静かに横切るサンタとトナカイのソリの繊細なシャンパンゴールドシルエット
+        - 左下に配置する控えめな北欧風クリスマスツリーと小さなギフトボックスのシルエット（帰属表示と重ならない余白を確保）
+    季節挨拶トースト:
+      表示タイミング: クリスマス期間中の初回表示時に1セッション1回だけ Snackbar 表示（sessionStorage で制御）
+      メッセージ:
+        christmas-eve: "Merry Christmas Eve! "
+        christmas-day: "Merry Christmas! "
+
+地図レイヤー配色調和:
+  実装ファイル: src/features/map/SpotMapView.tsx
+  プロパティ: "isChristmas?: boolean"
+  変更点:
+    - クラスタ円: 10件未満 #1f5c45 / 10件以上 #b88b3a / 50件以上 #a62c37
+    - 個別スポットピン: 通常 #a62c37 / 休業中 #b88b3a / 選択中 #1f5c45 / 閉業 #78716c
+    - 検索中心点マーカー: #1f5c45
+    - 現在地マーカー: 視認性確保のため通常のブルー（#1a73e8）を維持
+
+影響ファイル一覧:
+  新規作成:
+    - src/theme/seasonalTheme.ts
+    - src/features/seasonal/ChristmasDecorations.tsx
+    - tests/features/seasonal-theme.test.ts
+  更新:
+    - src/theme/theme.ts
+    - src/main.tsx
+    - src/index.css
+    - src/App.tsx
+    - src/features/search/SearchOverlay.tsx
+    - src/features/spot-detail/SpotBottomSheet.tsx
+    - src/features/map/SpotMapView.tsx

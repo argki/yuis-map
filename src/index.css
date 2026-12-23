@@ -25,3 +25,58 @@ body,
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* クリスマス期間（JST 12/24〜12/25）限定の軽量アニメーション（transform のみ使用） */
+@keyframes christmas-snow-fall {
+  0% {
+    transform: translate3d(0, -24px, 0);
+  }
+  50% {
+    transform: translate3d(var(--snow-drift, 14px), 52dvh, 0);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-drift, 14px) * -0.4), 108dvh, 0);
+  }
+}
+
+@keyframes christmas-sleigh-glide {
+  0% {
+    transform: translate3d(-140px, 8px, 0);
+  }
+  50% {
+    transform: translate3d(48vw, -6px, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 140px), 10px, 0);
+  }
+}
+
+.christmas-snowflake {
+  animation-name: christmas-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.christmas-sleigh {
+  animation: christmas-sleigh-glide 28s linear infinite;
+  will-change: transform;
+}
+
+/* モーション低減設定（prefers-reduced-motion）の利用者向けにはアニメーションを停止する */
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snowflake,
+  .christmas-sleigh {
+    animation: none;
+  }
+
+  .christmas-snowflake {
+    display: none;
+  }
+
+  .christmas-sleigh {
+    left: auto;
+    right: 16px;
+    transform: none;
+  }
+}

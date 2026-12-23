@@ -36,6 +36,10 @@ import {
 } from './features/search/placeSearchProvider.js';
 import { SearchOverlay } from './features/search/SearchOverlay.js';
 import {
+  ChristmasAmbientOverlay,
+  MiniChristmasTree,
+} from './features/seasonal/ChristmasDecorations.js';
+import {
   buildNearestSpotTour,
   resolveSpotTourNavigation,
 } from './features/spot-detail/nearestSpot.js';
@@ -49,13 +53,25 @@ import type { SpotCategory } from './shared/schema/spot-schema.js';
 import type { CompiledSpot, CompiledSpotIndex } from './shared/types/spot-index.js';
 import { calculateDistanceMeters } from './shared/utils/search-normalize.js';
 import { buildSpotIndexUrl } from './shared/utils/spot-index-url.js';
+import {
+  getChristmasGreetingMessage,
+  isChristmasEvent,
+  type SeasonalEvent,
+} from './theme/seasonalTheme.js';
+
+interface AppProps {
+  readonly seasonalEvent?: SeasonalEvent;
+}
+
+const CHRISTMAS_GREETING_STORAGE_KEY = 'yuis-map:christmas-greeting-shown';
 
 /**
  * Yui's Map（新垣結衣 聖地巡礼マップ）ルートコンポーネント。
  * 事前コンパイル済み JSON（public/generated/spots-index.json）を非同期読み込みし、
  * フルスクリーン地図・検索オーバーレイ・ボトムシートを統合制御する。
  */
-export function App() {
+export function App({ seasonalEvent = 'none' }: AppProps) {
+  const isChristmas = isChristmasEvent(seasonalEvent);
   const [spotIndex, setSpotIndex] = useState<CompiledSpotIndex | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [filter, setFilter] = useState<FilterState>(() => createInitialFilterState());
@@ -697,6 +713,24 @@ export function App() {
     [],
   );
 
+  // クリスマス期間中の初回表示時に1セッション1回だけ控えめな挨拶を表示する
+  useEffect(() => {
+    const greeting = getChristmasGreetingMessage(seasonalEvent);
+    if (!greeting) {
+      return;
+    }
+    try {
+      const storageKey = `${CHRISTMAS_GREETING_STORAGE_KEY}:${seasonalEvent}`;
+      if (window.sessionStorage.getItem(storageKey) === '1') {
+        return;
+      }
+      window.sessionStorage.setItem(storageKey, '1');
+    } catch {
+      // プライベートブラウジング等で sessionStorage が使えない場合でも表示自体は継続する
+    }
+    setSnackbarMessage(greeting);
+  }, [seasonalEvent]);
+
   return (
     <Box sx={{ position: 'relative', width: '100%', height: '100dvh', overflow: 'hidden' }}>
       {/* フルスクリーン WebGL 聖地巡礼マップ */}
@@ -708,6 +742,7 @@ export function App() {
         radiusMeters={filter.radiusMeters}
         cameraTarget={cameraTarget}
         showGeoapifyAttribution={usedGeoapify}
+        isChristmas={isChristmas}
         controlRef={mapControlRef}
         onBearingChange={handleMapBearingChange}
         onUserRotateStart={handleUserRotateStart}
@@ -721,6 +756,9 @@ export function App() {
           }
         }}
       />
+
+      {/* クリスマス期間中（JST 12/24〜12/25）のみ重ねる雪・サンタソリ・左下のツリー装飾 */}
+      {isChristmas && <ChristmasAmbientOverlay />}
 
       {/* 初回データ読み込みインジケータ */}
       {!spotIndex && !loadError && (
@@ -757,6 +795,7 @@ export function App() {
         categoryCounts={categoryCounts}
         placeSearchProvider={placeSearchProvider}
         isLocating={isLocating}
+        isChristmas={isChristmas}
         onChangeKeyword={(keyword) => setFilter((prev) => ({ ...prev, keyword }))}
         onSelectPlace={handleSelectPlace}
         onSelectSpotFromSearch={handleSelectSpotFromSearch}
@@ -902,6 +941,7 @@ export function App() {
           maxYear={spotIndex.maxYear}
           statusCounts={spotIndex.statusCounts}
           categoryCounts={categoryCounts}
+          isChristmas={isChristmas}
           onChangeMode={(nextMode) => {
             setSheetMode(nextMode);
             if (nextMode === 'closed') {
@@ -937,13 +977,19 @@ export function App() {
         autoHideDuration={4000}
         onClose={() => setSnackbarMessage(null)}
         anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-        sx={{ mb: 9 }}
+        sx={{ mb: { xs: 11, sm: 9 } }}
       >
         <Alert
           severity="info"
           variant="filled"
+          icon={isChristmas ? <MiniChristmasTree size={18} /> : undefined}
           onClose={() => setSnackbarMessage(null)}
-          sx={{ width: '100%' }}
+          sx={{
+            width: '100%',
+            bgcolor: isChristmas ? 'primary.main' : undefined,
+            color: isChristmas ? '#fffdf9' : undefined,
+            border: isChristmas ? '1px solid rgba(212, 175, 95, 0.65)' : undefined,
+          }}
         >
           {snackbarMessage}
         </Alert>
