@@ -40,6 +40,7 @@ import {
   RADIUS_PRESET_METERS,
   TRANSIT_ACCESS_PRESETS,
 } from '../filter/filterSpots.js';
+import { SantaHatAccent } from '../seasonal/ChristmasDecorations.js';
 import type {
   PlaceProviderKind,
   PlaceSearchProvider,
@@ -53,6 +54,7 @@ interface SearchOverlayProps {
   readonly categoryCounts: Readonly<Record<SpotCategory, number>>;
   readonly placeSearchProvider: PlaceSearchProvider;
   readonly isLocating: boolean;
+  readonly isChristmas?: boolean;
   readonly onChangeKeyword: (keyword: string) => void;
   readonly onSelectPlace: (place: PlaceSuggestion) => void;
   readonly onSelectSpotFromSearch: (spot: CompiledSpot) => void;
@@ -80,6 +82,7 @@ export function SearchOverlay({
   categoryCounts,
   placeSearchProvider,
   isLocating,
+  isChristmas = false,
   onChangeKeyword,
   onSelectPlace,
   onSelectSpotFromSearch,
@@ -242,6 +245,8 @@ export function SearchOverlay({
         <Paper
           elevation={4}
           sx={{
+            position: 'relative',
+            overflow: 'visible',
             display: 'flex',
             alignItems: 'center',
             width: { xs: '100%', sm: 420 },
@@ -249,9 +254,12 @@ export function SearchOverlay({
             px: 1,
             py: 0.5,
             borderRadius: 999,
+            border: isChristmas ? '1px solid rgba(212, 175, 95, 0.55)' : undefined,
             pointerEvents: 'auto',
           }}
         >
+          {/* クリスマス期間は検索バーの右上にサンタ帽をちょこんと添える */}
+          {isChristmas && <SantaHatAccent />}
           <SearchIcon color="action" sx={{ mx: 1 }} />
           <InputBase
             fullWidth

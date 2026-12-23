@@ -1,0 +1,36 @@
+調査テーマ: 日本時間（JST）限定のクリスマス仕様デザインおよび装飾実装方式
+
+調査日時: "2026-12-23"
+
+調査対象と現状確認:
+  テーマ管理方式:
+    ファイル: src/theme/theme.ts
+    内容: MUI v9 の createTheme によるライトテーマ一元管理（appTheme）。
+    適用箇所: src/main.tsx の ThemeProvider でアプリ全体に適用。
+  主要UI構成:
+    検索バー: src/features/search/SearchOverlay.tsx（画面上部のフローティング Paper）
+    地図描画: src/features/map/SpotMapView.tsx（MapLibre GL JS v6 + WebGL レイヤー）
+    ボトムシート: src/features/spot-detail/SpotBottomSheet.tsx（下端ピーキングバー + SwipeableDrawer）
+    ルート制御: src/App.tsx（Snackbar・右下 FAB 群・各オーバーレイ統合）
+  スタイル方針制約:
+    - カスタム CSS は最小限に留め、MUI 標準パーツ（Box, Stack, Paper, sx 等）を最大活用する。
+    - 地図操作・タップ判定を妨げる装飾には pointer-events: none を必須とする。
+    - モーション低減設定（prefers-reduced-motion: reduce）を尊重する。
+
+技術調査結果:
+  日本時間の日付判定:
+    推奨API: "Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric' })"
+    選定理由:
+      - ブラウザ標準 API のため新規ライブラリ追加不要（バンドル増ゼロ）。
+      - 閲覧者の端末タイムゾーンが海外でも JST（UTC+9）基準で 12/24 00:00〜12/25 23:59 を正確に判定可能。
+      - 単体テストで任意の Date オブジェクトを渡して境界時刻を容易に検証可能。
+  日付またぎ時の自動反映:
+    方針: 次の JST 00:00 までのミリ秒を算出し setTimeout で再評価（長期タブ放置に対応）。
+    制約: ブラウザの setTimeout 上限（約24.8日）を超えないよう上限キャップを設ける。
+  装飾表現の選定:
+    採用方式: 軽量インライン SVG（北欧風ツリー・サンタ帽・ソリとトナカイ・オーナメント・雪の結晶）＋ MUI sx
+    比較結果:
+      - 外部画像・GIF: 読み込み遅延やサブパス配信（/yuis-map/）不整合・解像度劣化リスクがあり不採用。
+      - 大規模パーティクルライブラリ: 地図 WebGL 描画との負荷競合や新規依存増になるため不採用。
+      - インライン SVG + CSS transform: 軽量・高精細（Retina 対応）・依存ゼロ・pointer-events 制御が容易なため採用。
+  新規ライブラリ導入要否: 不要（既存の React 19 / MUI v9 / MapLibre GL JS v6 のみで完結）。

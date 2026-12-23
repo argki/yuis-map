@@ -55,6 +55,7 @@ interface SpotMapViewProps {
   readonly radiusMeters: number | null;
   readonly cameraTarget: MapCameraTarget | null;
   readonly showGeoapifyAttribution: boolean;
+  readonly isChristmas?: boolean;
   readonly controlRef?: RefObject<SpotMapControl | null>;
   readonly onBearingChange?: (bearing: number) => void;
   readonly onUserRotateStart?: () => void;
@@ -110,6 +111,7 @@ export function SpotMapView({
   radiusMeters,
   cameraTarget,
   showGeoapifyAttribution,
+  isChristmas = false,
   controlRef,
   onBearingChange,
   onUserRotateStart,
@@ -416,7 +418,7 @@ export function SpotMapView({
           id="origin-radius-fill"
           type="fill"
           paint={{
-            'fill-color': '#1a73e8',
+            'fill-color': isChristmas ? '#1f5c45' : '#1a73e8',
             'fill-opacity': 0.1,
           }}
         />
@@ -424,7 +426,7 @@ export function SpotMapView({
           id="origin-radius-outline"
           type="line"
           paint={{
-            'line-color': '#1a73e8',
+            'line-color': isChristmas ? '#1f5c45' : '#1a73e8',
             'line-width': 1.5,
             'line-opacity': 0.55,
           }}
@@ -449,11 +451,11 @@ export function SpotMapView({
             'circle-color': [
               'step',
               ['get', 'point_count'],
-              '#1a73e8',
+              isChristmas ? '#1f5c45' : '#1a73e8',
               10,
-              '#e37400',
+              isChristmas ? '#b88b3a' : '#e37400',
               50,
-              '#d93025',
+              isChristmas ? '#a62c37' : '#d93025',
             ],
             'circle-radius': ['step', ['get', 'point_count'], 18, 10, 23, 50, 28],
             'circle-stroke-width': 2.5,
@@ -485,10 +487,10 @@ export function SpotMapView({
           filter={['all', ['!', ['has', 'point_count']], ['==', ['get', 'isSelected'], 1]]}
           paint={{
             'circle-radius': 16,
-            'circle-color': '#1a73e8',
+            'circle-color': isChristmas ? '#1f5c45' : '#1a73e8',
             'circle-opacity': 0.25,
             'circle-stroke-width': 2,
-            'circle-stroke-color': '#1a73e8',
+            'circle-stroke-color': isChristmas ? '#1f5c45' : '#1a73e8',
           }}
         />
 
@@ -501,12 +503,12 @@ export function SpotMapView({
             'circle-color': [
               'case',
               ['==', ['get', 'isSelected'], 1],
-              '#1a73e8',
+              isChristmas ? '#1f5c45' : '#1a73e8',
               ['==', ['get', 'isClosed'], 1],
-              '#70757a',
+              isChristmas ? '#78716c' : '#70757a',
               ['==', ['get', 'status'], '休業中'],
-              '#e37400',
-              '#ea4335',
+              isChristmas ? '#b88b3a' : '#e37400',
+              isChristmas ? '#a62c37' : '#ea4335',
             ],
             'circle-radius': ['case', ['==', ['get', 'isSelected'], 1], 10, 7.5],
             'circle-stroke-width': 2.2,
@@ -544,7 +546,7 @@ export function SpotMapView({
           type="circle"
           paint={{
             'circle-radius': 15,
-            'circle-color': '#188038',
+            'circle-color': isChristmas ? '#1f5c45' : '#188038',
             'circle-opacity': 0.22,
           }}
         />
@@ -553,7 +555,7 @@ export function SpotMapView({
           type="circle"
           paint={{
             'circle-radius': 7,
-            'circle-color': '#188038',
+            'circle-color': isChristmas ? '#1f5c45' : '#188038',
             'circle-stroke-width': 2.5,
             'circle-stroke-color': '#ffffff',
           }}
