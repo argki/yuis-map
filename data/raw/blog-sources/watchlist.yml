@@ -45,9 +45,9 @@
 
   # --- 2. はてなブックマーク キーワード検索RSS ---
   - ソースID: hatena-aragaki-rokechi
-    名称: はてなブックマーク検索（新垣結衣 ロケ地）
+    名称: はてなブックマーク検索（"新垣結衣" ロケ地）
     種別: hatena-rss
-    URL: "https://b.hatena.ne.jp/search/text?q=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3+%E3%83%AD%E3%82%B1%E5%9C%B0&mode=rss&sort=recent"
+    URL: "https://b.hatena.ne.jp/search/text?q=%22%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3%22+%E3%83%AD%E3%82%B1%E5%9C%B0&mode=rss&sort=recent"
     対象キーワード:
       - 新垣結衣
       - ロケ地
@@ -55,9 +55,9 @@
     有効: true
 
   - ソースID: hatena-nigehaji-seichi
-    名称: はてなブックマーク検索（逃げ恥 聖地巡礼）
+    名称: はてなブックマーク検索（"逃げ恥" 聖地巡礼）
     種別: hatena-rss
-    URL: "https://b.hatena.ne.jp/search/text?q=%E9%80%83%E3%81%92%E6%81%A5+%E8%81%96%E5%9C%B0%E5%B7%A1%E7%A4%BC&mode=rss&sort=recent"
+    URL: "https://b.hatena.ne.jp/search/text?q=%22%E9%80%83%E3%81%92%E6%81%A5%22+%E8%81%96%E5%9C%B0%E5%B7%A1%E7%A4%BC&mode=rss&sort=recent"
     対象キーワード:
       - 逃げ恥
       - 逃げるは恥だが役に立つ
@@ -67,9 +67,9 @@
 
   # --- 3. Google News RSS 検索 ---
   - ソースID: gnews-aragaki-rokechi
-    名称: Google News RSS（新垣結衣 ロケ地）
+    名称: Google News RSS（"新垣結衣" ロケ地/撮影場所）
     種別: google-news-rss
-    URL: "https://news.google.com/rss/search?q=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3+%E3%83%AD%E3%82%B1%E5%9C%B0&hl=ja&gl=JP&ceid=JP:ja"
+    URL: "https://news.google.com/rss/search?q=%22%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3%22+%28%22%E3%83%AD%E3%82%B1%E5%9C%B0%22+OR+%22%E6%92%AE%E5%BD%B1%E5%A0%B4%E6%89%80%22%29&hl=ja&gl=JP&ceid=JP:ja"
     対象キーワード:
       - 新垣結衣
       - 逃げ恥
@@ -80,9 +80,9 @@
     有効: true
 
   - ソースID: gnews-aragaki-seichi
-    名称: Google News RSS（新垣結衣 聖地巡礼）
+    名称: Google News RSS（"新垣結衣" 聖地巡礼/舞台挨拶）
     種別: google-news-rss
-    URL: "https://news.google.com/rss/search?q=%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3+%E8%81%96%E5%9C%B0%E5%B7%A1%E7%A4%BC&hl=ja&gl=JP&ceid=JP:ja"
+    URL: "https://news.google.com/rss/search?q=%22%E6%96%B0%E5%9E%A3%E7%B5%90%E8%A1%A3%22+%28%22%E8%81%96%E5%9C%B0%E5%B7%A1%E7%A4%BC%22+OR+%22%E8%88%9E%E5%8F%B0%E6%8C%A8%E6%8B%B6%22%29&hl=ja&gl=JP&ceid=JP:ja"
     対象キーワード:
       - 新垣結衣
       - 聖地

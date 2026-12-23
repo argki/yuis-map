@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   type BlogWatchSource,
   formatBlogHarvestMarkdown,
+  isRelevantYuiLocationItem,
   parseRssOrAtomFeed,
   parseWpRestPosts,
   stripHtmlToExcerpt,
@@ -27,10 +28,10 @@ describe('blog-feed-parser', () => {
     const items = parseWpRestPosts(
       [
         {
-          title: { rendered: '既存記事' },
+          title: { rendered: '新垣結衣 既存記事' },
           link: 'https://example.com/old',
           date: '2026-12-01T10:00:00',
-          excerpt: { rendered: '<p>既存</p>' },
+          excerpt: { rendered: '<p>逃げ恥ロケ地</p>' },
         },
         {
           title: { rendered: '新規ロケ地記事' },
@@ -75,5 +76,43 @@ describe('blog-feed-parser', () => {
     });
     expect(md).toContain('未参照URL: **1件**');
     expect(md).toContain('逃げ恥のロケ地巡り');
+  });
+
+  it('関連度フィルタで無関係記事・ゴシップ・不要ドメインを除外できる', () => {
+    expect(
+      isRelevantYuiLocationItem({
+        title: '新垣結衣と磯村勇斗が登壇、映画『正欲』広島バルト11舞台挨拶',
+        excerpt: '福山ロケを振り返る',
+        url: 'https://example.com/seiyoku',
+      }),
+    ).toBe(true);
+    expect(
+      isRelevantYuiLocationItem({
+        title: 'Snow Man目黒蓮「午後の紅茶」CMロケ地はカナダ',
+        excerpt: '新CM撮影エピソード',
+        url: 'https://example.com/other',
+      }),
+    ).toBe(false);
+    expect(
+      isRelevantYuiLocationItem({
+        title: '新垣結衣『逃げ恥』マンションにファンが迷惑行為',
+        excerpt: 'ロケ地トラブル注意喚起',
+        url: 'https://example.com/gossip',
+      }),
+    ).toBe(false);
+    expect(
+      isRelevantYuiLocationItem({
+        title: '新垣結衣 #shorts 切り抜き',
+        excerpt: '逃げ恥',
+        url: 'https://www.youtube.com/watch?v=abc',
+      }),
+    ).toBe(false);
+    expect(
+      isRelevantYuiLocationItem({
+        title: '新垣結衣 ロケ地',
+        excerpt: 'まとめ',
+        url: 'https://www.instagram.com/popular/yui-aragaki-movie',
+      }),
+    ).toBe(false);
   });
 });

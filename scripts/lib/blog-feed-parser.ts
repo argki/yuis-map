@@ -60,6 +60,99 @@ export function stripHtmlToExcerpt(rawHtml: string, maxLength = 160): string {
   return plain.length > maxLength ? `${plain.slice(0, maxLength)}…` : plain;
 }
 
+/**
+ * 新垣結衣さん関連のロケ地・聖地巡礼記事として妥当か判定するための共通ルール。
+ * 検索エンジン側で広くヒットした無関係記事（他俳優CM・ゴシップ・切り抜き動画・SNS人気ページ）を除外する。
+ */
+const DEFAULT_REQUIRED_PERSON_OR_WORK_KEYWORDS = [
+  '新垣結衣',
+  'ガッキー',
+  '新垣结衣',
+  '逃げ恥',
+  '逃げるは恥だが役に立つ',
+  '獣になれない私たち',
+  'けもなれ',
+  '空飛ぶ広報室',
+  '掟上今日子',
+  '全開ガール',
+  'リーガルハイ',
+  'リーガル・ハイ',
+  'パパとムスメの7日間',
+  'コード・ブルー',
+  'コードブルー',
+  '違国日記',
+  '正欲',
+  'ゴーストブック',
+  'くちびるに歌を',
+  'トワイライト ささらさや',
+  'ささらさや',
+  'ハナミズキ',
+  'ミックス。',
+  '恋空',
+  'フレフレ少女',
+  'ワルボロ',
+  '恋するマドリ',
+  '麒麟の翼',
+  '鎌倉殿の13人',
+  'フェンス',
+  '教場0',
+  '親バカ青春白書',
+  '十六茶',
+  'マルエフ',
+] as const;
+
+const DEFAULT_NOISE_EXCLUDE_KEYWORDS = [
+  '迷惑行為',
+  'トラブル発生',
+  '注意喚起',
+  '騒動',
+  'ヒンシュク',
+  '結婚に一切批判',
+  'ロス',
+  '降板',
+  'スポンサーがつかない',
+  'チャーター便',
+  '#shorts',
+  'shorts',
+  'highlights',
+  'clips',
+  'キャストの変化',
+] as const;
+
+const DEFAULT_EXCLUDED_URL_PATTERNS = [
+  /instagram\.com\/popular\//i,
+  /web\.archive\.org\//i,
+] as const;
+
+/**
+ * 収集した記事・動画候補が「新垣結衣さん関連かつノイズでない」かを判定する純粋関数。
+ * `extraKeywords` が指定された場合は必須語候補へ合算して判定する。
+ */
+export function isRelevantYuiLocationItem(params: {
+  readonly title: string;
+  readonly excerpt: string;
+  readonly url: string;
+  readonly extraKeywords?: readonly string[] | undefined;
+}): boolean {
+  if (DEFAULT_EXCLUDED_URL_PATTERNS.some((pattern) => pattern.test(params.url))) {
+    return false;
+  }
+
+  const combined = `${params.title} ${params.excerpt}`;
+  const combinedLower = combined.toLowerCase();
+
+  if (DEFAULT_NOISE_EXCLUDE_KEYWORDS.some((ng) => combinedLower.includes(ng.toLowerCase()))) {
+    return false;
+  }
+
+  const requiredKeywords =
+    params.extraKeywords && params.extraKeywords.length > 0
+      ? [...DEFAULT_REQUIRED_PERSON_OR_WORK_KEYWORDS, ...params.extraKeywords]
+      : DEFAULT_REQUIRED_PERSON_OR_WORK_KEYWORDS;
+
+  return requiredKeywords.some((kw) => combined.includes(kw));
+}
+
 interface WpPostRaw {
   readonly title?: { readonly rendered?: string };
   readonly link?: string;
@@ -84,7 +177,11 @@ export function parseWpRestPosts(
     const post = raw as WpPostRaw;
     const title = stripHtmlToExcerpt(post.title?.rendered ?? '', 120);
     const url = typeof post.link === 'string' ? post.link.trim() : '';
+    const excerpt = stripHtmlToExcerpt(post.excerpt?.rendered ?? '', 140);
     if (!title || !url) {
+      continue;
+    }
+    if (!isRelevantYuiLocationItem({ title, excerpt, url })) {
       continue;
     }
     items.push({
@@ -94,7 +191,7 @@ export function parseWpRestPosts(
       title,
       url,
       publishedAt: typeof post.date === 'string' ? post.date.slice(0, 10) : null,
-      excerpt: stripHtmlToExcerpt(post.excerpt?.rendered ?? '', 140),
+      excerpt,
       isAlreadyReferenced: existingUrls.has(url),
     });
   }
@@ -208,7 +305,18 @@ export function parseRssOrAtomFeed(
     }
     const cleanTitle = stripHtmlToExcerpt(entry.title, 120);
     const cleanDesc = stripHtmlToExcerpt(entry.desc, 140);
-    // 個人ブログRSSなど広範なフィードは対象キーワードに1語以上ヒットする記事のみ採用
+    // 全フィード共通で新垣結衣さん関連語必須チェック・NGワード・不要ドメイン除外を適用する
+    if (
+      !isRelevantYuiLocationItem({
+        title: cleanTitle,
+        excerpt: cleanDesc,
+        url: entry.url,
+        extraKeywords: source.種別 === 'rss' ? keywords : undefined,
+      })
+    ) {
+      continue;
+    }
+    // 個人ブログRSSなど広範なフィードはさらに対象キーワードに1語以上ヒットする記事のみ採用
     if (source.種別 === 'rss' && keywords.length > 0) {
       const combined = `${cleanTitle} ${cleanDesc}`;
       if (!keywords.some((kw) => combined.includes(kw))) {

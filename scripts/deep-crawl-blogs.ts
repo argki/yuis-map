@@ -1,6 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { isRelevantYuiLocationItem } from './lib/blog-feed-parser.js';
 import { loadLocalEnvFile } from './lib/load-local-env.js';
 
 /**
@@ -18,12 +19,12 @@ interface DeepCrawlCandidate {
 }
 
 const DEFAULT_QUERIES = [
-  '新垣結衣 ロケ地巡り ブログ',
-  '逃げ恥 聖地巡礼 レポート ブログ',
-  '違国日記 正欲 映画 ロケ地 ブログ',
+  '"新垣結衣" ロケ地 ブログ',
+  '"新垣結衣" "逃げ恥" 聖地巡礼 ブログ',
+  '"新垣結衣" ("違国日記" OR "正欲") ロケ地',
 ] as const;
 
-const DEFAULT_YOUTUBE_QUERIES = ['新垣結衣 ロケ地巡り', '逃げ恥 聖地巡礼'] as const;
+const DEFAULT_YOUTUBE_QUERIES = ['"新垣結衣" ロケ地巡り', '"逃げ恥" 聖地巡礼'] as const;
 
 function printHelp(): void {
   console.log(`使い方:
@@ -293,12 +294,26 @@ async function main(): Promise<void> {
     }
   }
 
-  // URL単位で重複除去
+  // URL単位で重複除去し、さらに共通関連度フィルタで無関係記事・ゴシップ・切り抜き動画を除外する
   const uniqueMap = new Map<string, DeepCrawlCandidate>();
+  let filteredOutCount = 0;
   for (const item of candidates) {
-    if (!uniqueMap.has(item.url)) {
-      uniqueMap.set(item.url, item);
+    if (uniqueMap.has(item.url)) {
+      continue;
     }
+    // Jina / Firecrawl はユーザーが明示指定した記事・サイト深掘りのためフィルタをバイパスする
+    if (
+      (item.provider === 'tavily' || item.provider === 'youtube') &&
+      !isRelevantYuiLocationItem({
+        title: item.title,
+        excerpt: item.snippet,
+        url: item.url,
+      })
+    ) {
+      filteredOutCount += 1;
+      continue;
+    }
+    uniqueMap.set(item.url, item);
   }
   const uniqueCandidates = [...uniqueMap.values()];
   const executedAt = new Date().toISOString();
@@ -307,7 +322,7 @@ async function main(): Promise<void> {
     '### 無料AI検索・Vlog深掘り収集結果（deep-crawl-blogs）',
     '',
     `- 実行日時: ${executedAt}`,
-    `- 取得候補数: ${uniqueCandidates.length}件`,
+    `- 取得候補数: ${uniqueCandidates.length}件（関連度フィルタ除外: ${filteredOutCount}件）`,
     skippedProviders.length > 0
       ? `- スキップ済み（キー未設定）: ${skippedProviders.join(', ')}`
       : '',
