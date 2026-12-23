@@ -1,4 +1,5 @@
-import { createTheme } from '@mui/material/styles';
+import { createTheme, type Theme } from '@mui/material/styles';
+import type { SeasonalEvent } from './seasonalTheme.js';
 
 /**
  * スマホ最優先（Google マップアプリ風）の MUI v9 テーマ定義。
@@ -42,6 +43,17 @@ const commonThemeOptions = {
   },
 };
 
+const seasonalComponents = {
+  ...commonThemeOptions.components,
+  MuiPaper: {
+    styleOverrides: {
+      root: {
+        backgroundImage: 'none',
+      },
+    },
+  },
+};
+
 export const appTheme = createTheme({
   ...commonThemeOptions,
   palette: {
@@ -67,13 +79,145 @@ export const appTheme = createTheme({
   },
 });
 
-/**
- * 日本時間のクリスマスイブ（12/24）・クリスマス（12/25）限定テーマ。
- * 原色の赤緑を避け、北欧風のフォレストグリーン・クランベリー・シャンパンゴールド・
- * ウォームアイボリーで地図の視認性を損なわない上品な配色にまとめる。
- */
+/** お正月仕様（JST 1/1〜1/3）: 紅・金箔・藍・和紙ホワイト */
+export const newYearTheme = createTheme({
+  ...commonThemeOptions,
+  components: seasonalComponents,
+  palette: {
+    mode: 'light',
+    primary: {
+      main: '#9e2a2b',
+      dark: '#751c1d',
+      light: '#f9eaea',
+    },
+    secondary: {
+      main: '#2d3f54',
+    },
+    success: {
+      main: '#35684d',
+    },
+    warning: {
+      main: '#c29b45',
+    },
+    background: {
+      default: '#fcfaf4',
+      paper: '#fffdf8',
+    },
+  },
+});
+
+/** 春・桜シーズン仕様（JST 3/25〜4/10）: 桜ローズ・若葉グリーン・薄桜背景 */
+export const sakuraTheme = createTheme({
+  ...commonThemeOptions,
+  components: seasonalComponents,
+  palette: {
+    mode: 'light',
+    primary: {
+      main: '#c46883',
+      dark: '#9b4a62',
+      light: '#f9ebf0',
+    },
+    secondary: {
+      main: '#568560',
+    },
+    success: {
+      main: '#4e875c',
+    },
+    warning: {
+      main: '#c9a66b',
+    },
+    background: {
+      default: '#fdf8f9',
+      paper: '#fffcfd',
+    },
+  },
+});
+
+/** 新垣結衣さん誕生日仕様（JST 6/11）: 沖縄アクア・コーラル・シャンパンゴールド */
+export const yuiBirthdayTheme = createTheme({
+  ...commonThemeOptions,
+  components: seasonalComponents,
+  palette: {
+    mode: 'light',
+    primary: {
+      main: '#1e8291',
+      dark: '#145e69',
+      light: '#e4f4f6',
+    },
+    secondary: {
+      main: '#de7467',
+    },
+    success: {
+      main: '#2a856f',
+    },
+    warning: {
+      main: '#c9a44c',
+    },
+    background: {
+      default: '#f6fbfc',
+      paper: '#fcfeff',
+    },
+  },
+});
+
+/** 七夕仕様（JST 7/7）: 藍・笹の葉グリーン・天の川ゴールド */
+export const tanabataTheme = createTheme({
+  ...commonThemeOptions,
+  components: seasonalComponents,
+  palette: {
+    mode: 'light',
+    primary: {
+      main: '#2a4875',
+      dark: '#1c3252',
+      light: '#e6edf7',
+    },
+    secondary: {
+      main: '#35755a',
+    },
+    success: {
+      main: '#35755a',
+    },
+    warning: {
+      main: '#c4a351',
+    },
+    background: {
+      default: '#f6f8fc',
+      paper: '#fcfdff',
+    },
+  },
+});
+
+/** ハロウィン仕様（JST 10/29〜10/31）: ロイヤルパープル・パンプキンアンバー */
+export const halloweenTheme = createTheme({
+  ...commonThemeOptions,
+  components: seasonalComponents,
+  palette: {
+    mode: 'light',
+    primary: {
+      main: '#5d3e78',
+      dark: '#412a54',
+      light: '#efeaf4',
+    },
+    secondary: {
+      main: '#c96a28',
+    },
+    success: {
+      main: '#4c7356',
+    },
+    warning: {
+      main: '#c96a28',
+    },
+    background: {
+      default: '#faf7f5',
+      paper: '#fffcf9',
+    },
+  },
+});
+
+/** クリスマス仕様（JST 12/24〜12/25）: フォレストグリーン・クランベリー・シャンパンゴールド */
 export const christmasTheme = createTheme({
   ...commonThemeOptions,
+  components: seasonalComponents,
   palette: {
     mode: 'light',
     primary: {
@@ -99,14 +243,25 @@ export const christmasTheme = createTheme({
       paper: '#fffdf9',
     },
   },
-  components: {
-    ...commonThemeOptions.components,
-    MuiPaper: {
-      styleOverrides: {
-        root: {
-          backgroundImage: 'none',
-        },
-      },
-    },
-  },
 });
+
+/** 季節イベント ID に対応する MUI テーマを返す */
+export function resolveMuiThemeForEvent(event: SeasonalEvent): Theme {
+  switch (event) {
+    case 'new-year':
+      return newYearTheme;
+    case 'sakura':
+      return sakuraTheme;
+    case 'yui-birthday':
+      return yuiBirthdayTheme;
+    case 'tanabata':
+      return tanabataTheme;
+    case 'halloween':
+      return halloweenTheme;
+    case 'christmas-eve':
+    case 'christmas-day':
+      return christmasTheme;
+    default:
+      return appTheme;
+  }
+}

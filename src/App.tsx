@@ -36,9 +36,9 @@ import {
 } from './features/search/placeSearchProvider.js';
 import { SearchOverlay } from './features/search/SearchOverlay.js';
 import {
-  ChristmasAmbientOverlay,
-  MiniChristmasTree,
-} from './features/seasonal/ChristmasDecorations.js';
+  SeasonalAmbientOverlay,
+  SeasonalMiniIcon,
+} from './features/seasonal/SeasonalDecorations.js';
 import {
   buildNearestSpotTour,
   resolveSpotTourNavigation,
@@ -54,8 +54,8 @@ import type { CompiledSpot, CompiledSpotIndex } from './shared/types/spot-index.
 import { calculateDistanceMeters } from './shared/utils/search-normalize.js';
 import { buildSpotIndexUrl } from './shared/utils/spot-index-url.js';
 import {
-  getChristmasGreetingMessage,
-  isChristmasEvent,
+  getSeasonalGreetingMessage,
+  getSeasonalVisualSpec,
   type SeasonalEvent,
 } from './theme/seasonalTheme.js';
 
@@ -63,7 +63,7 @@ interface AppProps {
   readonly seasonalEvent?: SeasonalEvent;
 }
 
-const CHRISTMAS_GREETING_STORAGE_KEY = 'yuis-map:christmas-greeting-shown';
+const SEASONAL_GREETING_STORAGE_KEY = 'yuis-map:seasonal-greeting-shown';
 
 /**
  * Yui's Map（新垣結衣 聖地巡礼マップ）ルートコンポーネント。
@@ -71,7 +71,7 @@ const CHRISTMAS_GREETING_STORAGE_KEY = 'yuis-map:christmas-greeting-shown';
  * フルスクリーン地図・検索オーバーレイ・ボトムシートを統合制御する。
  */
 export function App({ seasonalEvent = 'none' }: AppProps) {
-  const isChristmas = isChristmasEvent(seasonalEvent);
+  const seasonalSpec = getSeasonalVisualSpec(seasonalEvent);
   const [spotIndex, setSpotIndex] = useState<CompiledSpotIndex | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [filter, setFilter] = useState<FilterState>(() => createInitialFilterState());
@@ -713,14 +713,14 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
     [],
   );
 
-  // クリスマス期間中の初回表示時に1セッション1回だけ控えめな挨拶を表示する
+  // 季節イベント期間中の初回表示時に1セッション1回だけ控えめな挨拶を表示する
   useEffect(() => {
-    const greeting = getChristmasGreetingMessage(seasonalEvent);
+    const greeting = getSeasonalGreetingMessage(seasonalEvent);
     if (!greeting) {
       return;
     }
     try {
-      const storageKey = `${CHRISTMAS_GREETING_STORAGE_KEY}:${seasonalEvent}`;
+      const storageKey = `${SEASONAL_GREETING_STORAGE_KEY}:${seasonalEvent}`;
       if (window.sessionStorage.getItem(storageKey) === '1') {
         return;
       }
@@ -742,7 +742,7 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
         radiusMeters={filter.radiusMeters}
         cameraTarget={cameraTarget}
         showGeoapifyAttribution={usedGeoapify}
-        isChristmas={isChristmas}
+        seasonalEvent={seasonalEvent}
         controlRef={mapControlRef}
         onBearingChange={handleMapBearingChange}
         onUserRotateStart={handleUserRotateStart}
@@ -757,8 +757,8 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
         }}
       />
 
-      {/* クリスマス期間中（JST 12/24〜12/25）のみ重ねる雪・サンタソリ・左下のツリー装飾 */}
-      {isChristmas && <ChristmasAmbientOverlay />}
+      {/* 季節イベント・記念日限定で重ねるパーティクル・飛行モチーフ・左下イラスト */}
+      <SeasonalAmbientOverlay event={seasonalEvent} />
 
       {/* 初回データ読み込みインジケータ */}
       {!spotIndex && !loadError && (
@@ -795,7 +795,7 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
         categoryCounts={categoryCounts}
         placeSearchProvider={placeSearchProvider}
         isLocating={isLocating}
-        isChristmas={isChristmas}
+        seasonalEvent={seasonalEvent}
         onChangeKeyword={(keyword) => setFilter((prev) => ({ ...prev, keyword }))}
         onSelectPlace={handleSelectPlace}
         onSelectSpotFromSearch={handleSelectSpotFromSearch}
@@ -941,7 +941,7 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
           maxYear={spotIndex.maxYear}
           statusCounts={spotIndex.statusCounts}
           categoryCounts={categoryCounts}
-          isChristmas={isChristmas}
+          seasonalEvent={seasonalEvent}
           onChangeMode={(nextMode) => {
             setSheetMode(nextMode);
             if (nextMode === 'closed') {
@@ -982,13 +982,13 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
         <Alert
           severity="info"
           variant="filled"
-          icon={isChristmas ? <MiniChristmasTree size={18} /> : undefined}
+          icon={seasonalSpec ? <SeasonalMiniIcon event={seasonalEvent} size={18} /> : undefined}
           onClose={() => setSnackbarMessage(null)}
           sx={{
             width: '100%',
-            bgcolor: isChristmas ? 'primary.main' : undefined,
-            color: isChristmas ? '#fffdf9' : undefined,
-            border: isChristmas ? '1px solid rgba(212, 175, 95, 0.65)' : undefined,
+            bgcolor: seasonalSpec?.snackbarBg,
+            color: seasonalSpec?.snackbarColor,
+            border: seasonalSpec ? `1px solid ${seasonalSpec.snackbarBorder}` : undefined,
           }}
         >
           {snackbarMessage}

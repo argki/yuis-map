@@ -11,6 +11,7 @@ import MapView, {
   type ViewStateChangeEvent,
 } from 'react-map-gl/maplibre';
 import type { CompiledSpot } from '../../shared/types/spot-index.js';
+import { getSeasonalVisualSpec, type SeasonalEvent } from '../../theme/seasonalTheme.js';
 import type { SpatialOrigin } from '../filter/filterSpots.js';
 import { createHeadingConeImage } from './compassHeading.js';
 import { type LoadedMapStyle, loadJapaneseMapStyle } from './mapStyle.js';
@@ -55,7 +56,7 @@ interface SpotMapViewProps {
   readonly radiusMeters: number | null;
   readonly cameraTarget: MapCameraTarget | null;
   readonly showGeoapifyAttribution: boolean;
-  readonly isChristmas?: boolean;
+  readonly seasonalEvent?: SeasonalEvent;
   readonly controlRef?: RefObject<SpotMapControl | null>;
   readonly onBearingChange?: (bearing: number) => void;
   readonly onUserRotateStart?: () => void;
@@ -111,7 +112,7 @@ export function SpotMapView({
   radiusMeters,
   cameraTarget,
   showGeoapifyAttribution,
-  isChristmas = false,
+  seasonalEvent = 'none',
   controlRef,
   onBearingChange,
   onUserRotateStart,
@@ -120,6 +121,7 @@ export function SpotMapView({
   onClearSelection,
 }: SpotMapViewProps) {
   const mapRef = useRef<MapRef | null>(null);
+  const mapPalette = getSeasonalVisualSpec(seasonalEvent)?.mapPalette ?? null;
   const [loadedStyle, setLoadedStyle] = useState<LoadedMapStyle | null>(null);
   // URL 直リンク等で地図初期化前に cameraTarget がセットされた場合でも、ロード完了直後に確実へ追従するためのフラグ
   const [isMapLoaded, setIsMapLoaded] = useState(false);
@@ -418,7 +420,7 @@ export function SpotMapView({
           id="origin-radius-fill"
           type="fill"
           paint={{
-            'fill-color': isChristmas ? '#1f5c45' : '#1a73e8',
+            'fill-color': mapPalette?.originFill ?? '#1a73e8',
             'fill-opacity': 0.1,
           }}
         />
@@ -426,7 +428,7 @@ export function SpotMapView({
           id="origin-radius-outline"
           type="line"
           paint={{
-            'line-color': isChristmas ? '#1f5c45' : '#1a73e8',
+            'line-color': mapPalette?.originFill ?? '#1a73e8',
             'line-width': 1.5,
             'line-opacity': 0.55,
           }}
@@ -451,11 +453,11 @@ export function SpotMapView({
             'circle-color': [
               'step',
               ['get', 'point_count'],
-              isChristmas ? '#1f5c45' : '#1a73e8',
+              mapPalette?.clusterSmall ?? '#1a73e8',
               10,
-              isChristmas ? '#b88b3a' : '#e37400',
+              mapPalette?.clusterMedium ?? '#e37400',
               50,
-              isChristmas ? '#a62c37' : '#d93025',
+              mapPalette?.clusterLarge ?? '#d93025',
             ],
             'circle-radius': ['step', ['get', 'point_count'], 18, 10, 23, 50, 28],
             'circle-stroke-width': 2.5,
@@ -487,10 +489,10 @@ export function SpotMapView({
           filter={['all', ['!', ['has', 'point_count']], ['==', ['get', 'isSelected'], 1]]}
           paint={{
             'circle-radius': 16,
-            'circle-color': isChristmas ? '#1f5c45' : '#1a73e8',
+            'circle-color': mapPalette?.pinSelected ?? '#1a73e8',
             'circle-opacity': 0.25,
             'circle-stroke-width': 2,
-            'circle-stroke-color': isChristmas ? '#1f5c45' : '#1a73e8',
+            'circle-stroke-color': mapPalette?.pinSelected ?? '#1a73e8',
           }}
         />
 
@@ -503,12 +505,12 @@ export function SpotMapView({
             'circle-color': [
               'case',
               ['==', ['get', 'isSelected'], 1],
-              isChristmas ? '#1f5c45' : '#1a73e8',
+              mapPalette?.pinSelected ?? '#1a73e8',
               ['==', ['get', 'isClosed'], 1],
-              isChristmas ? '#78716c' : '#70757a',
+              mapPalette?.pinClosed ?? '#70757a',
               ['==', ['get', 'status'], '休業中'],
-              isChristmas ? '#b88b3a' : '#e37400',
-              isChristmas ? '#a62c37' : '#ea4335',
+              mapPalette?.pinPaused ?? '#e37400',
+              mapPalette?.pinDefault ?? '#ea4335',
             ],
             'circle-radius': ['case', ['==', ['get', 'isSelected'], 1], 10, 7.5],
             'circle-stroke-width': 2.2,
@@ -546,7 +548,7 @@ export function SpotMapView({
           type="circle"
           paint={{
             'circle-radius': 15,
-            'circle-color': isChristmas ? '#1f5c45' : '#188038',
+            'circle-color': mapPalette?.placeOrigin ?? '#188038',
             'circle-opacity': 0.22,
           }}
         />
@@ -555,7 +557,7 @@ export function SpotMapView({
           type="circle"
           paint={{
             'circle-radius': 7,
-            'circle-color': isChristmas ? '#1f5c45' : '#188038',
+            'circle-color': mapPalette?.placeOrigin ?? '#188038',
             'circle-stroke-width': 2.5,
             'circle-stroke-color': '#ffffff',
           }}

@@ -26,20 +26,20 @@ body,
   display: none;
 }
 
-/* クリスマス期間（JST 12/24〜12/25）限定の軽量アニメーション（transform のみ使用） */
-@keyframes christmas-snow-fall {
+/* 季節イベント・記念日限定の軽量アニメーション（transform のみ使用） */
+@keyframes seasonal-particle-fall {
   0% {
-    transform: translate3d(0, -24px, 0);
+    transform: translate3d(0, -24px, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(var(--snow-drift, 14px), 52dvh, 0);
+    transform: translate3d(var(--particle-drift, 14px), 52dvh, 0) rotate(160deg);
   }
   100% {
-    transform: translate3d(calc(var(--snow-drift, 14px) * -0.4), 108dvh, 0);
+    transform: translate3d(calc(var(--particle-drift, 14px) * -0.4), 108dvh, 0) rotate(320deg);
   }
 }
 
-@keyframes christmas-sleigh-glide {
+@keyframes seasonal-glide-across {
   0% {
     transform: translate3d(-140px, 8px, 0);
   }
@@ -51,30 +51,30 @@ body,
   }
 }
 
-.christmas-snowflake {
-  animation-name: christmas-snow-fall;
+.seasonal-particle {
+  animation-name: seasonal-particle-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform;
 }
 
-.christmas-sleigh {
-  animation: christmas-sleigh-glide 28s linear infinite;
+.seasonal-glide {
+  animation: seasonal-glide-across 28s linear infinite;
   will-change: transform;
 }
 
 /* モーション低減設定（prefers-reduced-motion）の利用者向けにはアニメーションを停止する */
 @media (prefers-reduced-motion: reduce) {
-  .christmas-snowflake,
-  .christmas-sleigh {
+  .seasonal-particle,
+  .seasonal-glide {
     animation: none;
   }
 
-  .christmas-snowflake {
+  .seasonal-particle {
     display: none;
   }
 
-  .christmas-sleigh {
+  .seasonal-glide {
     left: auto;
     right: 16px;
     transform: none;

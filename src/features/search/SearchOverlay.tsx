@@ -33,6 +33,7 @@ import { SPOT_CATEGORIES, type SpotCategory } from '../../shared/schema/spot-sch
 import type { CompiledSpot, CompiledWorkFacet } from '../../shared/types/spot-index.js';
 import { resolveSpotHoursBadge } from '../../shared/utils/opening-hours.js';
 import { normalizeForSearch, tokenizeSearchQuery } from '../../shared/utils/search-normalize.js';
+import { getSeasonalVisualSpec, type SeasonalEvent } from '../../theme/seasonalTheme.js';
 import {
   CAR_ACCESS_PRESETS,
   countActiveFilterGroups,
@@ -40,7 +41,7 @@ import {
   RADIUS_PRESET_METERS,
   TRANSIT_ACCESS_PRESETS,
 } from '../filter/filterSpots.js';
-import { SantaHatAccent } from '../seasonal/ChristmasDecorations.js';
+import { SeasonalSearchAccent } from '../seasonal/SeasonalDecorations.js';
 import type {
   PlaceProviderKind,
   PlaceSearchProvider,
@@ -54,7 +55,7 @@ interface SearchOverlayProps {
   readonly categoryCounts: Readonly<Record<SpotCategory, number>>;
   readonly placeSearchProvider: PlaceSearchProvider;
   readonly isLocating: boolean;
-  readonly isChristmas?: boolean;
+  readonly seasonalEvent?: SeasonalEvent;
   readonly onChangeKeyword: (keyword: string) => void;
   readonly onSelectPlace: (place: PlaceSuggestion) => void;
   readonly onSelectSpotFromSearch: (spot: CompiledSpot) => void;
@@ -82,7 +83,7 @@ export function SearchOverlay({
   categoryCounts,
   placeSearchProvider,
   isLocating,
-  isChristmas = false,
+  seasonalEvent = 'none',
   onChangeKeyword,
   onSelectPlace,
   onSelectSpotFromSearch,
@@ -133,6 +134,7 @@ export function SearchOverlay({
         onChangeKeyword(inputText);
       }
     }, 200);
+
     return () => {
       window.clearTimeout(timer);
     };
@@ -229,6 +231,8 @@ export function SearchOverlay({
       localMatches.matchedWorks.length > 0 ||
       canSearchPlaces);
 
+  const seasonalSpec = getSeasonalVisualSpec(seasonalEvent);
+
   return (
     <ClickAwayListener onClickAway={() => setDropdownOpen(false)}>
       <Box
@@ -254,12 +258,12 @@ export function SearchOverlay({
             px: 1,
             py: 0.5,
             borderRadius: 999,
-            border: isChristmas ? '1px solid rgba(212, 175, 95, 0.55)' : undefined,
+            border: seasonalSpec ? `1px solid ${seasonalSpec.borderAccent}` : undefined,
             pointerEvents: 'auto',
           }}
         >
-          {/* クリスマス期間は検索バーの右上にサンタ帽をちょこんと添える */}
-          {isChristmas && <SantaHatAccent />}
+          {/* 季節イベント期間は検索バーの右上にワンポイント装飾を添える */}
+          <SeasonalSearchAccent event={seasonalEvent} />
           <SearchIcon color="action" sx={{ mx: 1 }} />
           <InputBase
             fullWidth
@@ -714,6 +718,7 @@ export function SearchOverlay({
           >
             {RADIUS_PRESET_METERS.map((preset) => {
               const selected = filter.radiusMeters === preset.value;
+
               return (
                 <Chip
                   key={preset.label}
