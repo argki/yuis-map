@@ -78,20 +78,54 @@ async function main(): Promise<void> {
 
   for (const source of activeSources) {
     try {
+      const requestHeaders: Record<string, string> = {
+        'User-Agent': 'yuis-map-blog-harvester/1.0 (+https://github.com/argk/yuis-map)',
+        Accept:
+          source.種別 === 'wp-rest'
+            ? 'application/json, text/plain, */*'
+            : 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
+        'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8',
+      };
+
       const response = await fetch(source.URL, {
-        headers: {
-          'User-Agent': 'yuis-map-blog-harvester/1.0 (+https://github.com/argk/yuis-map)',
-        },
+        headers: requestHeaders,
         signal: AbortSignal.timeout(15000),
       });
-      if (!response.ok) {
+
+      let items: HarvestedBlogItem[];
+      if (response.ok) {
+        items =
+          source.種別 === 'wp-rest'
+            ? parseWpRestPosts(await response.json(), source, existingUrls, maxPerSource)
+            : parseRssOrAtomFeed(await response.text(), source, existingUrls, maxPerSource);
+      } else if (source.種別 === 'wp-rest' && response.status === 403) {
+        // REST API が制限（HTTP 403）されている WordPress サイト向け: 公開 RSS (/feed/) へ正規フォールバック
+        const origin = new URL(source.URL).origin;
+        const fallbackFeedUrl = `${origin}/feed/`;
+        const fallbackRes = await fetch(fallbackFeedUrl, {
+          headers: {
+            'User-Agent': 'yuis-map-blog-harvester/1.0 (+https://github.com/argk/yuis-map)',
+            Accept:
+              'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8',
+            'Accept-Language': 'ja,en-US;q=0.9,en;q=0.8',
+          },
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!fallbackRes.ok) {
+          throw new Error(
+            `HTTP ${response.status} (RSS fallback ${fallbackFeedUrl}: HTTP ${fallbackRes.status})`,
+          );
+        }
+        items = parseRssOrAtomFeed(
+          await fallbackRes.text(),
+          { ...source, 種別: 'rss' },
+          existingUrls,
+          maxPerSource,
+        );
+        console.log(`  [INFO] ${source.名称}: REST API 403 のため RSS (/feed/) へ切替成功`);
+      } else {
         throw new Error(`HTTP ${response.status}`);
       }
-
-      const items =
-        source.種別 === 'wp-rest'
-          ? parseWpRestPosts(await response.json(), source, existingUrls, maxPerSource)
-          : parseRssOrAtomFeed(await response.text(), source, existingUrls, maxPerSource);
 
       let uniqueAdded = 0;
       for (const item of items) {
