@@ -112,3 +112,8 @@
     概要: ドラマロケ地案内26作品網羅アダプタ・地ムービー/自治体FC/個人ブログ未収録スポット取り込み・個人ブログ巡回台帳・無料API（WP REST API/RSS/Tavily/Firecrawl/Jina Reader/OpenPOI/YouTube Data API v3）自動収集パイプラインの段階的設計
     参照するタイミング:
       - 追加ロケ地ソースの取り込みスクリプトや個人ブログ深掘り・週次自動監視パイプラインを実装・保守するとき
+
+  - ファイルパス: docs/design/nearest-spot-navigation.yml
+    概要: 起点スポットからの最近傍巡回インデックス（Greedy NN）構築・順送り状態管理（tourOriginSpotId）・前／次ナビゲーションUI（SpotBottomSheet）の設計
+    参照するタイミング:
+      - スポット詳細の順送りナビゲーション（前のスポット／次のスポット）を実装・改修するとき
