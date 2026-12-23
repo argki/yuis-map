@@ -1,0 +1,68 @@
+設計領域: 最近接スポット順送り（インデックス付き最近傍巡回ナビゲーション）設計
+作成日: "2026-12-23"
+参照した調査資料:
+  - docs/research/nearest-spot-navigation.yml
+参照した既存設計:
+  - docs/design/opening-hours-yui-filter-and-nearest-spot.yml
+  - docs/design/spot-detail-sources-and-gourmet.yml
+
+1_データ構造と算出ロジック:
+  対象モジュール: src/features/spot-detail/nearestSpot.ts
+  データ型:
+    SpotTourEntry:
+      spot: "CompiledSpot"
+      index: "number（0始まり。UI表示時は index + 1）"
+      distanceFromPrevMeters: "number | null（先頭要素は null、2件目以降は直前スポットからの直線距離）"
+    SpotTourNavigation:
+      originSpotId: "string"
+      currentIndex: "number"
+      totalCount: "number"
+      prev: "{ spot: CompiledSpot; index: number; distanceMeters: number } | null"
+      next: "{ spot: CompiledSpot; index: number; distanceMeters: number } | null"
+  巡回順序生成関数:
+    関数名: "buildNearestSpotTour(originSpot: CompiledSpot, candidates: readonly FilteredSpotItem[]): SpotTourEntry[]"
+    アルゴリズム:
+      - 起点スポットを index 0 として先頭に確定し、訪問済み集合へ追加する。
+      - "`candidates` から起点自身を除外した未訪問リストを作成する。"
+      - 未訪問が残っている間、直前確定スポットに最も近い未訪問スポットを cos(lat) 補正付き2乗距離で高速探索する。
+      - 距離が完全に同値の場合は `spot.id` の辞書順でタイブレークし、決定論的な順序を保証する。
+      - 確定したスポットと直前スポット間の正確な距離（`calculateDistanceMeters`）を `distanceFromPrevMeters` として格納する。
+  ナビゲーション解決関数:
+    関数名: "resolveSpotTourNavigation(tour: readonly SpotTourEntry[], currentSpotId: string): SpotTourNavigation | null"
+    仕様:
+      - "`tour` が 2件未満の場合は `null` を返す。"
+      - "`currentSpotId` の位置を特定し、`prev`（index - 1）・`next`（index + 1）・現在インデックス・総件数を返す。"
+      - "先頭時は `prev: null`、末尾時は `next: null` とし、循環させない。"
+
+2_状態管理（App.tsx）:
+  追加state: "tourOriginSpotId: string | null"
+  更新ルール:
+    通常スポット選択: "`handleSelectSpot(spotId)` 呼び出し時は `selectedSpotId` と `tourOriginSpotId` の両方を `spotId` に更新する。"
+    順送り遷移: "`handleNavigateTourSpot(spotId)` を新設し、`tourOriginSpotId` を維持したまま `selectedSpotId` と地図カメラ・詳細シートのみを更新する。"
+    シートクローズ_リセット: "ボトムシートを閉じたとき・クラスタ一覧/検索場所選択・フィルタリセット時は `tourOriginSpotId` を `null` にクリアする。"
+    共有URL_popstate: "共有URL初回表示時およびブラウザ履歴移動時も対象スポットを起点に設定する。"
+    フィルタ変更時の追従: >-
+      `filteredItems` が変わった際、`tourOriginSpotId` が候補外になっていれば `selectedSpotId` を起点として
+      `useMemo` 内で安全にツアーを再構築する（候補が0件なら null）。
+  メモ化方針: >-
+      `buildNearestSpotTour` は `tourOriginSpot` と `filteredItems` が変わった時のみ実行し、
+      「前のスポット／次のスポット」での移動時には再計算しない。
+
+3_UI設計（SpotBottomSheet.tsx）:
+  配置場所: "スポット詳細の最下部（データ出典の下）。既存の一番近い別スポットセクションを置き換える。"
+  表示要素:
+    - "見出し: NearMeIcon + 「近くのスポットを順送り（X / N）」"
+    - "「前のスポット」ボタン（ArrowBackIcon + スポット名 + 直前距離。先頭時は非活性「先頭スポット」）"
+    - "「次のスポット」ボタン（スポット名 + 距離 + ArrowForwardIcon。末尾時は非活性「最終スポット」）"
+  実装方針:
+    - "MUI v9 標準コンポーネント（Stack, Paper, ListItemButton, Typography, Box）と sx props のみを使用し、カスタム CSS は追加しない。"
+    - "Typography / Stack に直接スタイル props を渡さない。"
+
+4_テスト方針:
+  対象: tests/features/nearest-spot.test.ts
+  検証項目:
+    - "相互最近接（A ↔ B）でも循環せず、A → B → C と順に巡れること"
+    - "前へ／次へのナビゲーションでインデックスと距離が正しく返ること"
+    - "先頭で prev が null、末尾で next が null になること"
+    - "候補が自分自身のみ（1件）のとき null を返すこと"
+    - "既存 `findNearestOtherSpot` との互換（必要なら維持）"
