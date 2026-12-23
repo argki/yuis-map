@@ -315,7 +315,7 @@ async function main(): Promise<void> {
         スクリーンショット: path.relative(repoRoot, shot4g),
       });
 
-      // 検索語をクリアして全件候補がある状態で最下部の「一番近い別のスポット」配置および遷移を確認
+      // 検索語をクリアして全件候補がある状態で最下部の「近くのスポットを順送り」配置および前・次遷移を確認
       await page.getByRole('button', { name: 'スポット概要を閉じる' }).click();
       await page.getByRole('button', { name: '検索語をクリア' }).click();
       await sleep(300);
@@ -323,7 +323,7 @@ async function main(): Promise<void> {
       await initialSummaryLocator.click();
       await sleep(300);
       await page.locator('.MuiListItemButton-root').first().click();
-      const nearestHeader = page.getByText(/一番近い別のスポット（/).first();
+      const nearestHeader = page.getByText('近くのスポットを順送り', { exact: true }).first();
       await nearestHeader.scrollIntoViewIfNeeded();
       await nearestHeader.waitFor({ state: 'visible', timeout: 10_000 });
       const sourcesBox = await page.getByText('データ出典', { exact: true }).first().boundingBox();
@@ -331,13 +331,16 @@ async function main(): Promise<void> {
       const isNearestBelowSources =
         sourcesBox !== null && nearestBox !== null && sourcesBox.y < nearestBox.y;
       const firstSpotTitle = (await page.locator('h6').first().textContent())?.trim() ?? '';
-      await nearestHeader.locator('..').locator('..').locator('.MuiListItemButton-root').click();
+      await page
+        .getByRole('button', { name: /^次のスポット .* へ移動$/ })
+        .first()
+        .click();
       await sleep(500);
       const nextSpotTitle = (await page.locator('h6').first().textContent())?.trim() ?? '';
       const shot4b = path.join(outputDir, '04b-nearest-spot-transition.png');
       await page.screenshot({ path: shot4b });
       checks.push({
-        項目: 'スポット詳細最下部（データ出典の下）への「一番近い別のスポット」配置と1タップ遷移確認',
+        項目: 'スポット詳細最下部（データ出典の下）への「近くのスポットを順送り」配置と1タップ遷移確認',
         結果:
           isNearestBelowSources &&
           firstSpotTitle.length > 0 &&

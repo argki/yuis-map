@@ -713,7 +713,6 @@ export function SpotBottomSheet({
               px: 2,
               pt: 1,
               pb: 'calc(env(safe-area-inset-bottom, 0px) + 12px)',
-              position: 'relative',
               borderTop: isChristmas ? '1px solid rgba(212, 175, 95, 0.45)' : undefined,
             },
           },
