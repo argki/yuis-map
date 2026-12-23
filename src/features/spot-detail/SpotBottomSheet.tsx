@@ -498,133 +498,133 @@ export function SpotBottomSheet({
             </Box>
           </>
         )}
-
-        {/* 選択中スポットとの誤認を防ぐため、近接スポット順送りリンクは最下部へ控えめに配置する */}
-        {spotTourNavigation && (
-          <>
-            <Divider />
-            <Box>
-              <Stack
-                direction="row"
-                spacing={0.5}
-                sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 0.75 }}
-              >
-                <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
-                  <NearMeIcon sx={{ fontSize: 14, color: 'text.secondary' }} />
-                  <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
-                    近くのスポットを順送り
-                  </Typography>
-                </Stack>
-                <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
-                  {spotTourNavigation.currentIndex + 1} / {spotTourNavigation.totalCount}
-                </Typography>
-              </Stack>
-              <Stack direction="row" spacing={1}>
-                <Paper
-                  variant="outlined"
-                  sx={{
-                    flex: 1,
-                    minWidth: 0,
-                    borderRadius: 1.5,
-                    overflow: 'hidden',
-                    opacity: spotTourNavigation.prev ? 1 : 0.6,
-                  }}
-                >
-                  <ListItemButton
-                    disabled={!spotTourNavigation.prev}
-                    onClick={() => {
-                      if (spotTourNavigation.prev) {
-                        onNavigateTourSpot(spotTourNavigation.prev.spot.id);
-                      }
-                    }}
-                    aria-label={
-                      spotTourNavigation.prev
-                        ? `前のスポット ${spotTourNavigation.prev.spot.name} へ移動`
-                        : '前のスポットはありません'
-                    }
-                    sx={{ py: 0.75, px: 1, height: '100%' }}
-                  >
-                    <Stack
-                      direction="row"
-                      spacing={0.75}
-                      sx={{ width: '100%', alignItems: 'center' }}
-                    >
-                      <ArrowBackIcon color="action" fontSize="small" sx={{ flexShrink: 0 }} />
-                      <Box sx={{ minWidth: 0, flex: 1 }}>
-                        <Typography
-                          variant="caption"
-                          color="text.secondary"
-                          noWrap
-                          sx={{ display: 'block', lineHeight: 1.2 }}
-                        >
-                          {spotTourNavigation.prev
-                            ? `前（${formatDistanceLabel(spotTourNavigation.prev.distanceMeters)}）`
-                            : '前'}
-                        </Typography>
-                        <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
-                          {spotTourNavigation.prev
-                            ? spotTourNavigation.prev.spot.name
-                            : '先頭スポット'}
-                        </Typography>
-                      </Box>
-                    </Stack>
-                  </ListItemButton>
-                </Paper>
-                <Paper
-                  variant="outlined"
-                  sx={{
-                    flex: 1,
-                    minWidth: 0,
-                    borderRadius: 1.5,
-                    overflow: 'hidden',
-                    opacity: spotTourNavigation.next ? 1 : 0.6,
-                  }}
-                >
-                  <ListItemButton
-                    disabled={!spotTourNavigation.next}
-                    onClick={() => {
-                      if (spotTourNavigation.next) {
-                        onNavigateTourSpot(spotTourNavigation.next.spot.id);
-                      }
-                    }}
-                    aria-label={
-                      spotTourNavigation.next
-                        ? `次のスポット ${spotTourNavigation.next.spot.name} へ移動`
-                        : '次のスポットはありません'
-                    }
-                    sx={{ py: 0.75, px: 1, height: '100%' }}
-                  >
-                    <Stack
-                      direction="row"
-                      spacing={0.75}
-                      sx={{ width: '100%', alignItems: 'center' }}
-                    >
-                      <Box sx={{ minWidth: 0, flex: 1, textAlign: 'right' }}>
-                        <Typography
-                          variant="caption"
-                          color="text.secondary"
-                          noWrap
-                          sx={{ display: 'block', lineHeight: 1.2 }}
-                        >
-                          {spotTourNavigation.next
-                            ? `次（${formatDistanceLabel(spotTourNavigation.next.distanceMeters)}）`
-                            : '次'}
-                        </Typography>
-                        <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
-                          {spotTourNavigation.next
-                            ? spotTourNavigation.next.spot.name
-                            : '最終スポット'}
-                        </Typography>
-                      </Box>
-                      <ArrowForwardIcon color="action" fontSize="small" sx={{ flexShrink: 0 }} />
-                    </Stack>
-                  </ListItemButton>
-                </Paper>
-              </Stack>
-            </Box>
-          </>
-        )}
       </Stack>
+    );
+  };
+
+  /** スポット詳細の下端に常時固定表示する近接スポット順送りナビゲーション */
+  const renderSpotTourNavigationFooter = () => {
+    if (!spotTourNavigation) {
+      return null;
+    }
+
+    return (
+      <Box
+        sx={{
+          flexShrink: 0,
+          pt: 1,
+          mt: 1,
+          borderTop: 1,
+          borderColor: 'divider',
+          bgcolor: 'background.paper',
+        }}
+      >
+        <Stack
+          direction="row"
+          spacing={0.5}
+          sx={{ alignItems: 'center', justifyContent: 'space-between', mb: 0.75 }}
+        >
+          <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+            <NearMeIcon sx={{ fontSize: 14, color: 'text.secondary' }} />
+            <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
+              近くのスポットを順送り
+            </Typography>
+          </Stack>
+          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600 }}>
+            {spotTourNavigation.currentIndex + 1} / {spotTourNavigation.totalCount}
+          </Typography>
+        </Stack>
+        <Stack direction="row" spacing={1}>
+          <Paper
+            variant="outlined"
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              borderRadius: 1.5,
+              overflow: 'hidden',
+              opacity: spotTourNavigation.prev ? 1 : 0.6,
+            }}
+          >
+            <ListItemButton
+              disabled={!spotTourNavigation.prev}
+              onClick={() => {
+                if (spotTourNavigation.prev) {
+                  onNavigateTourSpot(spotTourNavigation.prev.spot.id);
+                }
+              }}
+              aria-label={
+                spotTourNavigation.prev
+                  ? `前のスポット ${spotTourNavigation.prev.spot.name} へ移動`
+                  : '前のスポットはありません'
+              }
+              sx={{ py: 0.75, px: 1, height: '100%' }}
+            >
+              <Stack direction="row" spacing={0.75} sx={{ width: '100%', alignItems: 'center' }}>
+                <ArrowBackIcon color="action" fontSize="small" sx={{ flexShrink: 0 }} />
+                <Box sx={{ minWidth: 0, flex: 1 }}>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    noWrap
+                    sx={{ display: 'block', lineHeight: 1.2 }}
+                  >
+                    {spotTourNavigation.prev
+                      ? `前（${formatDistanceLabel(spotTourNavigation.prev.distanceMeters)}）`
+                      : '前'}
+                  </Typography>
+                  <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
+                    {spotTourNavigation.prev ? spotTourNavigation.prev.spot.name : '先頭スポット'}
+                  </Typography>
+                </Box>
+              </Stack>
+            </ListItemButton>
+          </Paper>
+          <Paper
+            variant="outlined"
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              borderRadius: 1.5,
+              overflow: 'hidden',
+              opacity: spotTourNavigation.next ? 1 : 0.6,
+            }}
+          >
+            <ListItemButton
+              disabled={!spotTourNavigation.next}
+              onClick={() => {
+                if (spotTourNavigation.next) {
+                  onNavigateTourSpot(spotTourNavigation.next.spot.id);
+                }
+              }}
+              aria-label={
+                spotTourNavigation.next
+                  ? `次のスポット ${spotTourNavigation.next.spot.name} へ移動`
+                  : '次のスポットはありません'
+              }
+              sx={{ py: 0.75, px: 1, height: '100%' }}
+            >
+              <Stack direction="row" spacing={0.75} sx={{ width: '100%', alignItems: 'center' }}>
+                <Box sx={{ minWidth: 0, flex: 1, textAlign: 'right' }}>
+                  <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    noWrap
+                    sx={{ display: 'block', lineHeight: 1.2 }}
+                  >
+                    {spotTourNavigation.next
+                      ? `次（${formatDistanceLabel(spotTourNavigation.next.distanceMeters)}）`
+                      : '次'}
+                  </Typography>
+                  <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
+                    {spotTourNavigation.next ? spotTourNavigation.next.spot.name : '最終スポット'}
+                  </Typography>
+                </Box>
+                <ArrowForwardIcon color="action" fontSize="small" sx={{ flexShrink: 0 }} />
+              </Stack>
+            </ListItemButton>
+          </Paper>
+        </Stack>
+      </Box>
     );
   };
 
@@ -708,6 +708,9 @@ export function SpotBottomSheet({
         slotProps={{
           paper: {
             sx: {
+              display: 'flex',
+              flexDirection: 'column',
+              overflow: 'hidden',
               borderTopLeftRadius: 20,
               borderTopRightRadius: 20,
               maxHeight: mode === 'spot' ? '68dvh' : '82dvh',
@@ -735,7 +738,7 @@ export function SpotBottomSheet({
           }}
         />
 
-        <Box sx={{ overflowY: 'auto' }}>
+        <Box sx={{ overflowY: 'auto', flex: 1, minHeight: 0, pb: mode === 'spot' ? 1 : 0 }}>
           {mode === 'spot' && selectedSpotItem && renderSpotDetail(selectedSpotItem)}
 
           {mode === 'filter' && (
@@ -914,6 +917,9 @@ export function SpotBottomSheet({
             </>
           )}
         </Box>
+
+        {/* スポット詳細表示中は順送りボタンをスクロールせず常に操作できるよう最下部に固定する */}
+        {mode === 'spot' && selectedSpotItem && renderSpotTourNavigationFooter()}
       </SwipeableDrawer>
     </>
   );
