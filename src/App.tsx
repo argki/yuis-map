@@ -35,6 +35,10 @@ import {
   type PlaceSuggestion,
 } from './features/search/placeSearchProvider.js';
 import { SearchOverlay } from './features/search/SearchOverlay.js';
+import {
+  buildNearestSpotTour,
+  resolveSpotTourNavigation,
+} from './features/spot-detail/nearestSpot.js';
 import { type SheetMode, SpotBottomSheet } from './features/spot-detail/SpotBottomSheet.js';
 import {
   buildUrlWithSpotParam,
@@ -56,6 +60,8 @@ export function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [filter, setFilter] = useState<FilterState>(() => createInitialFilterState());
   const [selectedSpotId, setSelectedSpotId] = useState<string | null>(null);
+  // 近接スポット順送りの起点スポット ID（順送り中は維持し、循環を防ぐ）
+  const [tourOriginSpotId, setTourOriginSpotId] = useState<string | null>(null);
   const [clusterSpotIds, setClusterSpotIds] = useState<readonly string[]>([]);
   const [sheetMode, setSheetMode] = useState<SheetMode>('closed');
   const [cameraTarget, setCameraTarget] = useState<MapCameraTarget | null>(null);
@@ -157,6 +163,28 @@ export function App() {
     return fallbackSpot ? { spot: fallbackSpot, distanceMeters: null } : null;
   }, [selectedSpotId, itemBySpotId, allSpots]);
 
+  // 起点スポットを基準にした最近傍巡回ルートを構築し、順送り移動中の再計算を防ぐ
+  const spotTour = useMemo(() => {
+    if (!tourOriginSpotId) {
+      return [];
+    }
+    const originSpot =
+      itemBySpotId.get(tourOriginSpotId)?.spot ??
+      allSpots.find((s) => s.id === tourOriginSpotId) ??
+      null;
+    if (!originSpot) {
+      return [];
+    }
+    return buildNearestSpotTour(originSpot, filteredItems);
+  }, [tourOriginSpotId, itemBySpotId, allSpots, filteredItems]);
+
+  const spotTourNavigation = useMemo(() => {
+    if (!selectedSpotId || spotTour.length < 2) {
+      return null;
+    }
+    return resolveSpotTourNavigation(spotTour, selectedSpotId);
+  }, [spotTour, selectedSpotId]);
+
   const clusterItems = useMemo<FilteredSpotItem[]>(() => {
     const result: FilteredSpotItem[] = [];
     for (const id of clusterSpotIds) {
@@ -174,9 +202,29 @@ export function App() {
     (spotId: string) => {
       const target = allSpots.find((s) => s.id === spotId);
       setSelectedSpotId(spotId);
+      setTourOriginSpotId(spotId);
       setSheetMode('spot');
       if (target) {
         // ボトムシートでピンが隠れないよう下部パディングを付けて画面上半分の中央へ寄せる
+        setCameraTarget({
+          lat: target.lat,
+          lng: target.lng,
+          zoom: 15,
+          paddingBottom: 280,
+          timestamp: Date.now(),
+        });
+      }
+    },
+    [allSpots],
+  );
+
+  // 順送りボタンでの移動時はツアー起点を維持したまま選択スポットとカメラのみを更新する
+  const handleNavigateTourSpot = useCallback(
+    (spotId: string) => {
+      const target = allSpots.find((s) => s.id === spotId);
+      setSelectedSpotId(spotId);
+      setSheetMode('spot');
+      if (target) {
         setCameraTarget({
           lat: target.lat,
           lng: target.lng,
@@ -224,6 +272,7 @@ export function App() {
     }
 
     setSelectedSpotId(target.id);
+    setTourOriginSpotId(target.id);
     setSheetMode('spot');
     setCameraTarget({
       lat: target.lat,
@@ -256,6 +305,7 @@ export function App() {
       const spotIdFromUrl = readSpotIdFromSearch(window.location.search);
       if (!spotIdFromUrl) {
         setSelectedSpotId(null);
+        setTourOriginSpotId(null);
         setSheetMode((prev) => (prev === 'spot' ? 'closed' : prev));
         return;
       }
@@ -293,6 +343,7 @@ export function App() {
   const handleSelectClusterLeaves = useCallback((spotIds: readonly string[]) => {
     setClusterSpotIds(spotIds);
     setSelectedSpotId(null);
+    setTourOriginSpotId(null);
     setSheetMode('cluster');
   }, []);
 
@@ -308,6 +359,7 @@ export function App() {
       radiusMeters: prev.radiusMeters ?? 3000,
     }));
     setSelectedSpotId(null);
+    setTourOriginSpotId(null);
     setSheetMode('list');
     setCameraTarget({
       lat: place.lat,
@@ -404,6 +456,7 @@ export function App() {
           radiusMeters: prev.radiusMeters ?? 3000,
         }));
         setSelectedSpotId(null);
+        setTourOriginSpotId(null);
         setSheetMode('list');
         setCameraTarget({
           lat: latitude,
@@ -436,6 +489,7 @@ export function App() {
   const handleResetFilters = useCallback(() => {
     setFilter(createInitialFilterState());
     setSelectedSpotId(null);
+    setTourOriginSpotId(null);
     setSnackbarMessage('フィルタ条件をリセットしました。');
   }, []);
 
@@ -661,6 +715,7 @@ export function App() {
         onSelectClusterLeaves={handleSelectClusterLeaves}
         onClearSelection={() => {
           setSelectedSpotId(null);
+          setTourOriginSpotId(null);
           if (sheetMode === 'spot') {
             setSheetMode('closed');
           }
@@ -838,6 +893,7 @@ export function App() {
         <SpotBottomSheet
           mode={sheetMode}
           selectedSpotItem={selectedSpotItem}
+          spotTourNavigation={spotTourNavigation}
           filteredItems={filteredItems}
           clusterItems={clusterItems}
           filter={filter}
@@ -850,9 +906,11 @@ export function App() {
             setSheetMode(nextMode);
             if (nextMode === 'closed') {
               setSelectedSpotId(null);
+              setTourOriginSpotId(null);
             }
           }}
           onSelectSpot={handleSelectSpot}
+          onNavigateTourSpot={handleNavigateTourSpot}
           onShareSpot={handleShareSpot}
           onSelectWorkFilter={(workId) => {
             setFilter((prev) => ({
