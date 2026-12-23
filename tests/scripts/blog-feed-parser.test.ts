@@ -78,14 +78,35 @@ describe('blog-feed-parser', () => {
     expect(md).toContain('逃げ恥のロケ地巡り');
   });
 
-  it('関連度フィルタで無関係記事・ゴシップ・不要ドメインを除外できる', () => {
+  it('関連度フィルタで無関係記事・ゴシップ・舞台挨拶・不要ドメインを除外できる', () => {
+    expect(
+      isRelevantYuiLocationItem({
+        title: '新垣結衣＆磯村勇斗が広島ロケ、映画「正欲」ロケ地情報',
+        excerpt: '福山市のベーカリーなどを紹介',
+        url: 'https://example.com/seiyoku',
+      }),
+    ).toBe(true);
     expect(
       isRelevantYuiLocationItem({
         title: '新垣結衣と磯村勇斗が登壇、映画『正欲』広島バルト11舞台挨拶',
         excerpt: '福山ロケを振り返る',
-        url: 'https://example.com/seiyoku',
+        url: 'https://example.com/seiyoku-greeting',
       }),
-    ).toBe(true);
+    ).toBe(false);
+    expect(
+      isRelevantYuiLocationItem({
+        title: '逃げ恥＋どん兵衛の聖地巡礼・ロケ地',
+        excerpt: '星野源・新垣結衣',
+        url: 'https://example.com/donbei',
+      }),
+    ).toBe(false);
+    expect(
+      isRelevantYuiLocationItem({
+        title: '映画『違国日記』完成披露試写会 新垣結衣が登壇',
+        excerpt: 'TOHOシネマズ日比谷',
+        url: 'https://example.com/premiere',
+      }),
+    ).toBe(false);
     expect(
       isRelevantYuiLocationItem({
         title: 'Snow Man目黒蓮「午後の紅茶」CMロケ地はカナダ',
