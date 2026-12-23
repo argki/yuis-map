@@ -1,0 +1,35 @@
+調査テーマ: 現在地マークとクラスター円の重なり順および移動時追従アニメーションの改善
+作成日: "2026-12-24"
+
+課題1_現在地マークとクラスター円の重なり順:
+  現象: >-
+    現在地取得後、現在地マーク（青いドット・ハロー・方位扇形ビーム）が
+    スポット数を示すクラスター円（clusters-circle / clusters-count）の上に覆い被さって描画され、
+    スポット数の視認性とクラスター円のタップ操作性を損ねる。
+  原因:
+    - "src/features/map/SpotMapView.tsx で `current-location-source` が `yuis-spots-source` より後（前面）に定義されている。"
+    - "クラスター円（`clusters-circle`）の `circle-opacity` が `0.92` とほぼ不透明であり、背面配置時に現在地の気配を把握しづらい。"
+  関連箇所:
+    - src/features/map/SpotMapView.tsx:440-601
+
+課題2_端末移動時の現在地マーク追従のカクつき:
+  現象: >-
+    物理的に端末を移動させた際、現在地マークが離散的に飛んでカクカクして見える。
+  原因:
+    - "Geolocation API の `watchPosition` は通常 1Hz 程度の間隔で離散座標を返す。"
+    - "現状は `src/App.tsx` の `watchPosition` で `maximumAge: 5_000` が指定されており、最大5秒前のキャッシュ座標が返る場合がある。"
+    - "`src/features/map/SpotMapView.tsx` は `currentLocation` prop の更新を `<Source data={currentLocationGeoJson}>` へ直接渡しており、MapLibre GL JS の GeoJSONSource には座標変更時の自動補間がないため毎回瞬間移動する。"
+  技術的アプローチ比較:
+    案A_ReactState毎フレーム更新:
+      評価: 不採用
+      理由: "60fps で React ツリー再レンダリングが発生し、スマホで負荷・発熱・フレームドロップを招く。"
+    案B_requestAnimationFrameとGeoJSONSource直接更新:
+      評価: 採用
+      理由: >-
+        コンパス方位ビーム更新（`applyHeadingConeToMap`）と同様に、
+        MapLibre の `GeoJSONSource.setData()` を `requestAnimationFrame` で直接補間更新すれば、
+        React の再レンダリングを一切発生させずに滑らかな 60fps 追従が可能。
+    補間時間とエッジケース:
+      - "前回座標受信からの経過時間に基づき補間時間（duration）を 400〜1200ms の範囲で適応調整する（初回や長時間間隔時は 900ms 基準）。"
+      - "移動距離が極端に大きい場合（例: 500m 超、トンネル復帰等）は不自然な横断を避けて即座にスナップ移動する。"
+      - "`prefers-reduced-motion: reduce` 設定時はアニメーションを行わず即座に座標を更新する。"
