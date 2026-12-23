@@ -118,7 +118,8 @@
     理由: 記事上の具体会場は未特定（第36回東京国際映画祭の開催エリアは日比谷・有楽町・丸の内・銀座地区だが、単一スポット化は要判断）
 
 巡回エラー（未解決制約）:
-  - wp-asikotz: HTTP 403
-  - wp-nurarikurari: HTTP 403
-  - wp-ma-manger: HTTP 403
+  対象ソース一覧:
+    - wp-asikotz: HTTP 403
+    - wp-nurarikurari: HTTP 403
+    - wp-ma-manger: HTTP 403
   対応メモ: GitHub Actions 等のデータセンターIPに対するWAF/Botブロックの可能性が高い。必要であればブラウザ等での手動確認または収集方式の見直しが必要。
