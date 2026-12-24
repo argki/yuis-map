@@ -83,6 +83,13 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
   const [cameraTarget, setCameraTarget] = useState<MapCameraTarget | null>(null);
   // フィルタの基準点（filter.origin）とは独立して現在地を保持し、現在地周辺解除後もアイコンを残す
   const [currentLocation, setCurrentLocation] = useState<CurrentLocation | null>(null);
+  // 現在地ボタンでオンにした後、ユーザーが手動でマップ移動するまで画面外オートパンを有効にする
+  const [isLocationAutoPanEnabled, setIsLocationAutoPanEnabled] = useState(false);
+  // ボトムシートの実測高さ（px）。順送り時・選択時の可視領域中心センタリングと現在地オートパンに利用する
+  const [sheetHeightPx, setSheetHeightPx] = useState(0);
+  const sheetHeightRef = useRef(0);
+  const pendingRecenterSpotIdRef = useRef<string | null>(null);
+  const lastCenteredHeightRef = useRef(0);
   const [isLocating, setIsLocating] = useState(false);
   const [compassMode, setCompassMode] = useState<CompassMode>('north-up');
   const [isMapRotated, setIsMapRotated] = useState(false);
@@ -214,6 +221,16 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
 
   const activeFilterCount = countActiveFilterGroups(filter);
 
+  const getInitialSpotPaddingBottom = useCallback(() => {
+    if (sheetHeightRef.current > 0) {
+      return sheetHeightRef.current;
+    }
+    if (typeof window !== 'undefined' && window.innerHeight > 0) {
+      return Math.round(window.innerHeight * 0.55);
+    }
+    return 360;
+  }, []);
+
   const handleSelectSpot = useCallback(
     (spotId: string) => {
       const target = allSpots.find((s) => s.id === spotId);
@@ -221,17 +238,20 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
       setTourOriginSpotId(spotId);
       setSheetMode('spot');
       if (target) {
-        // ボトムシートでピンが隠れないよう下部パディングを付けて画面上半分の中央へ寄せる
+        const paddingBottom = getInitialSpotPaddingBottom();
+        pendingRecenterSpotIdRef.current = target.id;
+        lastCenteredHeightRef.current = paddingBottom;
+        // ボトムシートの実高さ（未計測時は画面高の 55% 目安）を下部パディングにして上部可視エリアの中心へ寄せる
         setCameraTarget({
           lat: target.lat,
           lng: target.lng,
           zoom: 15,
-          paddingBottom: 280,
+          paddingBottom,
           timestamp: Date.now(),
         });
       }
     },
-    [allSpots],
+    [allSpots, getInitialSpotPaddingBottom],
   );
 
   // 順送りボタンでの移動時はツアー起点を維持したまま選択スポットとカメラのみを更新する
@@ -241,16 +261,54 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
       setSelectedSpotId(spotId);
       setSheetMode('spot');
       if (target) {
+        const paddingBottom = getInitialSpotPaddingBottom();
+        pendingRecenterSpotIdRef.current = target.id;
+        lastCenteredHeightRef.current = paddingBottom;
         setCameraTarget({
           lat: target.lat,
           lng: target.lng,
           zoom: 15,
-          paddingBottom: 280,
+          paddingBottom,
           timestamp: Date.now(),
         });
       }
     },
-    [allSpots],
+    [allSpots, getInitialSpotPaddingBottom],
+  );
+
+  // 詳細シートの実測高さが確定したとき、順送り・選択直後であれば最新高さで可視領域中心へ再センタリングする
+  const handleSheetHeightChange = useCallback(
+    (heightPx: number) => {
+      const rounded = Math.max(0, Math.round(heightPx));
+      sheetHeightRef.current = rounded;
+      setSheetHeightPx((prev) => (prev === rounded ? prev : rounded));
+
+      const recenterId = pendingRecenterSpotIdRef.current;
+      if (
+        !recenterId ||
+        sheetMode !== 'spot' ||
+        selectedSpotId !== recenterId ||
+        rounded <= 0 ||
+        Math.abs(rounded - lastCenteredHeightRef.current) < 12
+      ) {
+        return;
+      }
+
+      const target = allSpots.find((s) => s.id === recenterId);
+      if (!target) {
+        return;
+      }
+
+      lastCenteredHeightRef.current = rounded;
+      setCameraTarget({
+        lat: target.lat,
+        lng: target.lng,
+        zoom: 15,
+        paddingBottom: rounded,
+        timestamp: Date.now(),
+      });
+    },
+    [allSpots, selectedSpotId, sheetMode],
   );
 
   // 共有 URL（?spot=<id>）経由の初回アクセス時に該当スポットの詳細シートと地図位置を自動表示する
@@ -460,6 +518,8 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
           lng: longitude,
           accuracyMeters: accuracy,
         });
+        // 明示的に現在位置をオンにしたため、画面外へ出た際の自動位置調整を有効化する
+        setIsLocationAutoPanEnabled(true);
         setFilter((prev) => ({
           ...prev,
           origin: {
@@ -528,6 +588,12 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
       }
       return prev;
     });
+  }, []);
+
+  // ユーザーがマップ表示位置を手動でずらしたら、現在地の画面外オートパンと保留中の再センタリングを無効化する
+  const handleUserMoveStart = useCallback(() => {
+    setIsLocationAutoPanEnabled(false);
+    pendingRecenterSpotIdRef.current = null;
   }, []);
 
   // 位置情報が一度取得できたら watchPosition で端末の移動を継続監視し、現在地アイコンをリアルタイム追従させる
@@ -745,8 +811,11 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
         showGeoapifyAttribution={usedGeoapify}
         seasonalEvent={seasonalEvent}
         controlRef={mapControlRef}
+        autoPanCurrentLocation={isLocationAutoPanEnabled}
+        bottomInsetPx={sheetHeightPx}
         onBearingChange={handleMapBearingChange}
         onUserRotateStart={handleUserRotateStart}
+        onUserMoveStart={handleUserMoveStart}
         onSelectSpot={handleSelectSpot}
         onSelectClusterLeaves={handleSelectClusterLeaves}
         onClearSelection={() => {
@@ -969,6 +1038,7 @@ export function App({ seasonalEvent = 'none' }: AppProps) {
           }}
           onUpdateFilter={setFilter}
           onResetFilters={handleResetFilters}
+          onSheetHeightChange={handleSheetHeightChange}
         />
       )}
 

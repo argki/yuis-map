@@ -1,0 +1,44 @@
+設計領域: 順送り時の実測可視領域センタリングおよび現在地の画面外オートパン
+作成日: "2026-12-24"
+参照した調査資料:
+  - docs/research/tour-centering-and-location-autopan.yml
+参照した既存設計:
+  - docs/design/nearest-spot-navigation.yml
+  - docs/design/current-location-layer-and-smoothing.yml
+
+1_ビューポート計算純粋モジュール設計:
+  ファイルパス: src/features/map/viewportUtils.ts
+  責務:
+    - "`computeSafeCameraPadding(mapHeight, topInset, bottomInset)`: 地図高さを超えてパディングが破綻しないよう安全な `top` / `bottom` / `left` / `right` パディングを算出する。"
+    - "`isPointOutsideSafeViewport(point, viewportWidth, viewportHeight, padding)`: スクリーン投影座標が安全可視領域（上下左右パディング内側）からはみ出しているか判定する。"
+
+2_順送り時の可視領域中心センタリング設計:
+  ボトムシート実高さ計測:
+    ファイルパス: src/features/spot-detail/SpotBottomSheet.tsx
+    変更内容:
+      - "追加 Prop: `onSheetHeightChange?: (heightPx: number) => void`"
+      - "`SwipeableDrawer` の `slotProps.paper.ref` でシート Paper 要素を参照し、`ResizeObserver` および `mode`・`selectedSpotItem?.spot.id` 変化時に実測高さ（`mode === 'closed'` 時は 0）を通知する。"
+  カメラ再センタリング連動:
+    ファイルパス: src/App.tsx
+    変更内容:
+      - "`sheetHeightPx` を `useRef` で保持しつつ、スポット選択・順送り時は `paddingBottom` に実測高さ（未計測時は `Math.round(window.innerHeight * 0.55)` のフォールバック）を渡す。"
+      - "順送り・選択直後に詳細シートの内容量変化で高さが確定した際（`pendingRecenterSpotRef` が一致かつ高さ差が 12px 以上）、最新の実測高さで `cameraTarget` を更新して画面上部可視エリアの中心へピタッと合わせる。"
+      - "ユーザーがマップを手動操作した場合は `pendingRecenterSpotRef` をクリアし、勝手にカメラを引き戻さない。"
+
+3_現在地画面外オートパン設計:
+  状態管理（src/App.tsx）:
+    - "`isLocationAutoPanEnabled` state（初期値 `false`）を追加。"
+    - "`handleRequestCurrentLocation` 成功時のみ `true` に設定。"
+    - "初回マウント時のサイレント位置取得では `false` のまま維持。"
+    - "ユーザーによるマップ移動操作検知時（`onUserMoveStart`）に `false` へ解除。"
+  画面外判定と移動（src/features/map/SpotMapView.tsx）:
+    - "追加 Props: `autoPanCurrentLocation?: boolean`, `bottomInsetPx?: number`, `onUserMoveStart?: () => void`"
+    - "`onMoveStart` で `event.originalEvent` が存在するときのみ `onUserMoveStart?.()` を呼び出す。"
+    - "`autoPanCurrentLocation` が `true` かつ `currentLocation` 更新時に、`map.project([lng, lat])` でスクリーン座標を取得し、`isPointOutsideSafeViewport(...)` が `true` の場合のみ `map.easeTo({ center, padding, duration: 500 })` で画面内へ収める。"
+    - "可視領域内に収まっている場合はカメラを動かさない。"
+
+4_テスト設計:
+  ファイルパス: tests/features/viewport-utils.test.ts
+  検証内容:
+    - "通常画面・極小画面での安全パディングクランプ計算"
+    - "スクリーン投影座標が可視領域内／上下左右外・シート裏側にある場合の判定"

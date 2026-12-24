@@ -24,6 +24,7 @@ import {
   shouldSnapImmediately,
 } from './locationAnimation.js';
 import { type LoadedMapStyle, loadJapaneseMapStyle } from './mapStyle.js';
+import { computeSafeCameraPadding, isPointOutsideSafeViewport } from './viewportUtils.js';
 
 // MapLibre GL JS v6 は別ファイルの ES Module Worker を動的ロードするため、
 // Vite の ?url インポートで解決した配信 URL を明示設定して 404 を防ぐ。
@@ -67,8 +68,11 @@ interface SpotMapViewProps {
   readonly showGeoapifyAttribution: boolean;
   readonly seasonalEvent?: SeasonalEvent;
   readonly controlRef?: RefObject<SpotMapControl | null>;
+  readonly autoPanCurrentLocation?: boolean;
+  readonly bottomInsetPx?: number;
   readonly onBearingChange?: (bearing: number) => void;
   readonly onUserRotateStart?: () => void;
+  readonly onUserMoveStart?: () => void;
   readonly onSelectSpot: (spotId: string) => void;
   readonly onSelectClusterLeaves: (spotIds: readonly string[]) => void;
   readonly onClearSelection: () => void;
@@ -124,8 +128,11 @@ export function SpotMapView({
   showGeoapifyAttribution,
   seasonalEvent = 'none',
   controlRef,
+  autoPanCurrentLocation = false,
+  bottomInsetPx = 0,
   onBearingChange,
   onUserRotateStart,
+  onUserMoveStart,
   onSelectSpot,
   onSelectClusterLeaves,
   onClearSelection,
@@ -204,24 +211,49 @@ export function SpotMapView({
     };
   }, []);
 
-  // 外部からのカメラ移動指示（現在地・キーワード検索・一覧選択・URL直リンク）に滑らかに追従する
+  // 外部からのカメラ移動指示（現在地・キーワード検索・一覧選択・順送り・URL直リンク）に滑らかに追従する
   useEffect(() => {
     if (!cameraTarget || !isMapLoaded || !mapRef.current) {
       return;
     }
+    const map = mapRef.current.getMap();
+    const mapHeight = map.getContainer().clientHeight;
     const currentZoom = mapRef.current.getZoom();
+    const safePadding = computeSafeCameraPadding(
+      mapHeight,
+      120,
+      cameraTarget.paddingBottom ?? 0,
+      16,
+    );
     mapRef.current.easeTo({
       center: [cameraTarget.lng, cameraTarget.lat],
       zoom: cameraTarget.zoom ?? Math.max(currentZoom, 14.5),
-      padding: {
-        top: 120,
-        bottom: cameraTarget.paddingBottom ?? 0,
-        left: 16,
-        right: 16,
-      },
+      padding: safePadding,
       duration: 650,
     });
   }, [cameraTarget, isMapLoaded]);
+
+  // 現在地オートパン有効時に、現在地マークが安全可視領域外へはみ出した場合のみ画面内へ収める
+  useEffect(() => {
+    if (!autoPanCurrentLocation || !currentLocation || !isMapLoaded || !mapRef.current) {
+      return;
+    }
+    const map = mapRef.current.getMap();
+    const container = map.getContainer();
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+    const desiredBottom = bottomInsetPx > 0 ? bottomInsetPx + 16 : 48;
+    const safePadding = computeSafeCameraPadding(height, 110, desiredBottom, 16);
+    const projected = map.project([currentLocation.lng, currentLocation.lat]);
+
+    if (isPointOutsideSafeViewport(projected, width, height, safePadding, 20)) {
+      map.easeTo({
+        center: [currentLocation.lng, currentLocation.lat],
+        padding: safePadding,
+        duration: 500,
+      });
+    }
+  }, [autoPanCurrentLocation, currentLocation, isMapLoaded, bottomInsetPx]);
 
   // フィルタ済みスポット一覧を WebGL クラスタリング用 GeoJSON へメモ化変換する
   const spotsGeoJson = useMemo<FeatureCollection<Point>>(() => {
@@ -433,6 +465,16 @@ export function SpotMapView({
     [onUserRotateStart],
   );
 
+  const handleMoveStart = useCallback(
+    (event: ViewStateChangeEvent) => {
+      // プログラムからの easeTo では originalEvent が付かないため、ユーザー手動操作時のみ追従を解除する
+      if (event.originalEvent) {
+        onUserMoveStart?.();
+      }
+    },
+    [onUserMoveStart],
+  );
+
   const handleRotate = useCallback(
     (event: ViewStateChangeEvent) => {
       onBearingChange?.(event.viewState.bearing);
@@ -465,6 +507,7 @@ export function SpotMapView({
       attributionControl={false}
       interactiveLayerIds={[CLUSTER_CIRCLE_LAYER_ID, UNCLUSTERED_POINT_LAYER_ID]}
       onLoad={handleMapLoad}
+      onMoveStart={handleMoveStart}
       onRotateStart={handleRotateStart}
       onRotate={handleRotate}
       onRotateEnd={handleRotate}
