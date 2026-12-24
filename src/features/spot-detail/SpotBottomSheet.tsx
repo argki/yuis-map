@@ -29,7 +29,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   type BusinessStatus,
   formatNearestStationSummary,
@@ -74,6 +74,7 @@ interface SpotBottomSheetProps {
   readonly onSelectCategoryFilter: (category: SpotCategory) => void;
   readonly onUpdateFilter: (updater: (prev: FilterState) => FilterState) => void;
   readonly onResetFilters: () => void;
+  readonly onSheetHeightChange?: (heightPx: number) => void;
 }
 
 const LIST_PAGE_SIZE = 40;
@@ -104,7 +105,9 @@ export function SpotBottomSheet({
   onSelectCategoryFilter,
   onUpdateFilter,
   onResetFilters,
+  onSheetHeightChange,
 }: SpotBottomSheetProps) {
+  const sheetPaperRef = useRef<HTMLDivElement | null>(null);
   // リスト種別や件数が変わった際に自動でページネーションを初期化するキー付き状態
   const listScopeKey = `${mode}:${filteredItems.length}:${clusterItems.length}`;
   const [paginationState, setPaginationState] = useState<{
@@ -118,6 +121,40 @@ export function SpotBottomSheet({
   const isIosDevice = isAppleMobileDevice();
   const showAppleMapsButton = isIosDevice;
   const isOpen = mode !== 'closed';
+
+  // ボトムシートの実測高さを地図側へ通知し、順送り時・選択時に可視領域の中心へピンを合わせられるようにする
+  useEffect(() => {
+    if (!onSheetHeightChange) {
+      return;
+    }
+    if (!isOpen) {
+      onSheetHeightChange(0);
+      return;
+    }
+
+    const reportHeight = () => {
+      const el = sheetPaperRef.current;
+      if (!el) {
+        return;
+      }
+      onSheetHeightChange(Math.round(el.getBoundingClientRect().height));
+    };
+
+    const frameId = requestAnimationFrame(reportHeight);
+    const el = sheetPaperRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') {
+      return () => {
+        cancelAnimationFrame(frameId);
+      };
+    }
+
+    const observer = new ResizeObserver(reportHeight);
+    observer.observe(el);
+    return () => {
+      cancelAnimationFrame(frameId);
+      observer.disconnect();
+    };
+  }, [isOpen, onSheetHeightChange]);
   const activeListItems = mode === 'cluster' ? clusterItems : filteredItems;
   const visibleItems = activeListItems.slice(0, visibleListCount);
 
@@ -707,6 +744,7 @@ export function SpotBottomSheet({
         disableSwipeToOpen
         slotProps={{
           paper: {
+            ref: sheetPaperRef,
             sx: {
               display: 'flex',
               flexDirection: 'column',
